@@ -4,19 +4,19 @@
 
 -	[`odoo:18`](#odoo18)
 -	[`odoo:18.0`](#odoo180)
--	[`odoo:18.0-20261215`](#odoo180-20261215)
+-	[`odoo:18.0-20261223`](#odoo180-20261223)
 -	[`odoo:19`](#odoo19)
 -	[`odoo:19.0`](#odoo190)
--	[`odoo:19.0-20261215`](#odoo190-20261215)
+-	[`odoo:19.0-20261223`](#odoo190-20261223)
 -	[`odoo:20`](#odoo20)
 -	[`odoo:20.0`](#odoo200)
--	[`odoo:20.0-20261215`](#odoo200-20261215)
+-	[`odoo:20.0-20261223`](#odoo200-20261223)
 -	[`odoo:latest`](#odoolatest)
 
 ## `odoo:18`
 
 ```console
-$ docker pull odoo@sha256:e8a19805ceb349f5b0755516a49adb367b95e40be1f479dd49a5c431c632a2aa
+$ docker pull odoo@sha256:ab5b3f619bb465b4474277ceb0f66e24a4b2c367e9c23e63a738eac49a76e8f4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -31,13 +31,13 @@ $ docker pull odoo@sha256:e8a19805ceb349f5b0755516a49adb367b95e40be1f479dd49a5c4
 ### `odoo:18` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:352d71086028309b16f44895c8cdde009ce0879368772cd1318865b3de65e154
+$ docker pull odoo@sha256:c2140ee745b4f9dec6ca0e3aab146c3bfc0c9f20e2650bb4768344d439fbeb5d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **676.6 MB (676608921 bytes)**  
+-	Total Size: **679.2 MB (679237574 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0fe45fa683ff1e5a03c9356fec0cb8756dd10463437c4f9d0dc967276900417`
+-	Image ID: `sha256:e382e0278e0441e36dc3a9b97beaf68c225a337f899bb97b631111779399f351`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -53,52 +53,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:57 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:54 GMT
+# Sat, 26 Dec 2026 23:00:54 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:54 GMT
+# Sat, 26 Dec 2026 23:00:54 GMT
 ENV ODOO_VERSION=18.0
-# Wed, 16 Dec 2026 02:50:54 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:54 GMT
-ARG ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
-# Wed, 16 Dec 2026 02:52:10 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:00:54 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:54 GMT
+ARG ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
+# Sat, 26 Dec 2026 23:02:10 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:02:10 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 CMD ["odoo"]
 ```
 
@@ -107,73 +107,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d4f9527371da5e551e3b6395de8e8d17d2cc79f2ac56a9265becb49db4f2fa`  
-		Last Modified: Wed, 16 Dec 2026 02:53:36 GMT  
-		Size: 238.7 MB (238736305 bytes)  
+	-	`sha256:2f8ece63f2de9681578c48ec303d1d07aae7bc8f81d47475bed6e2e6cb58d288`  
+		Last Modified: Sat, 26 Dec 2026 23:03:42 GMT  
+		Size: 238.8 MB (238758846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b56efec22fcb1d09af396ca6f2f6aac4521e781bd95b20c8e12be8e5d2e5a1b`  
-		Last Modified: Wed, 16 Dec 2026 02:53:26 GMT  
-		Size: 14.2 MB (14228475 bytes)  
+	-	`sha256:c6daff202b6aa9e62a2a8e764f40bb863e77fd179c196700b43ddf6d3e4fd947`  
+		Last Modified: Sat, 26 Dec 2026 23:03:34 GMT  
+		Size: 16.7 MB (16675150 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5325d68e10de20db5fd575cd2cca2b1309dd7ec6ddb83d8f43c62ac9154e1583`  
-		Last Modified: Wed, 16 Dec 2026 02:53:25 GMT  
-		Size: 883.0 KB (882995 bytes)  
+	-	`sha256:15dbce269956580c661f317b31de607096780e695f56ca26b62b02954ffc1e51`  
+		Last Modified: Sat, 26 Dec 2026 23:03:33 GMT  
+		Size: 886.1 KB (886124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95e667529ce4a256176b7f6dee0563ee34dcde13c07fe88c50fd975b6dc26259`  
-		Last Modified: Wed, 16 Dec 2026 02:53:40 GMT  
-		Size: 393.0 MB (392962524 bytes)  
+	-	`sha256:9e8591b3fe1965440d45d76179ddc493e76ef9c463b701fda5c2c71e25038cc7`  
+		Last Modified: Sat, 26 Dec 2026 23:03:44 GMT  
+		Size: 393.1 MB (393118832 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d61af81b2cd28e4ce90c2e2e5b8d8a5b7a6d9d96c175ca9ea624b5908556eff9`  
-		Last Modified: Wed, 16 Dec 2026 02:53:26 GMT  
-		Size: 767.0 B  
+	-	`sha256:979ff04847f25d8266fc10eae5799a50fd0fcbe53ce337a4bfcf10bcfc6a7026`  
+		Last Modified: Sat, 26 Dec 2026 23:03:34 GMT  
+		Size: 766.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e1b272c15b83f7efc90844ce0f2c91d2d3dff9a952f4f8118cfb84baa6a18cde`  
-		Last Modified: Wed, 16 Dec 2026 02:53:27 GMT  
-		Size: 556.0 B  
+	-	`sha256:a822996c28f5ceecfaa2b1a886823f8b3794684c1586ce1205926c0045f8f435`  
+		Last Modified: Sat, 26 Dec 2026 23:03:35 GMT  
+		Size: 557.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48c540180802bb74f709fda0ec5cd2684c73948bb618f24ae9d316a8625e1ec3`  
-		Last Modified: Wed, 16 Dec 2026 02:53:28 GMT  
+	-	`sha256:30838bb5827dbf8e53a9f846139a363170f9ecdefacca5bed3a920a6ba886300`  
+		Last Modified: Sat, 26 Dec 2026 23:03:36 GMT  
 		Size: 596.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b4a2dafde4fab897b3d1ee579a7249dfc97460c070d407f1a1fff8b68d0fef14`  
-		Last Modified: Wed, 16 Dec 2026 02:53:28 GMT  
+	-	`sha256:c6001eed680c92775c27ad2bc50bc9ed58b9775713ab0c2e98519e127a583cbc`  
+		Last Modified: Sat, 26 Dec 2026 23:03:37 GMT  
 		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:18` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:8ed50ea6aeda6aa98f4b6a07ff3092220c48ca8478ff358d85a408a0966014d4
+$ docker pull odoo@sha256:9b5abfd112e60ea4289d396c1d7380e4d1c3bd992ecd9de1ce362eca0abb2bcd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **44.2 MB (44197157 bytes)**  
+-	Total Size: **44.2 MB (44204631 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:222fd5a3f91c9594993c467ca729cfb2f24ced02fac25a37ab5ad82a9a12e36b`
+-	Image ID: `sha256:018bea7f3b3718b878cbf990eabd3e4ebe16452c593f2690cb89f0ec7cb18ede`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cd13cfeb04402f0e28875ba0c305f794c034871106b0d071be253683edf53ba1`  
-		Last Modified: Wed, 16 Dec 2026 02:53:28 GMT  
-		Size: 44.2 MB (44169960 bytes)  
+	-	`sha256:9f6327750a59540c6320436e6aadda8ea0976a660c5243010ed7d9444340594c`  
+		Last Modified: Sat, 26 Dec 2026 23:03:35 GMT  
+		Size: 44.2 MB (44177434 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:508b3f8ff96c7ef5079e2223e262539e960e148d55aaea735200ffa942230225`  
-		Last Modified: Wed, 16 Dec 2026 02:53:25 GMT  
+	-	`sha256:0e264d939334790f22d443565ad2df4249fe0259640e086cd584bb598e8bfa60`  
+		Last Modified: Sat, 26 Dec 2026 23:03:33 GMT  
 		Size: 27.2 KB (27197 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:18` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:7beeca07c091d9e1b32775bd520901539786e23cd7416442347d658cc12a2175
+$ docker pull odoo@sha256:2af026eb2fbf19a8932512ee9dc2b1c12d94b39d20c0c75eadba4acbf773bcf5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **673.1 MB (673086560 bytes)**  
+-	Total Size: **675.7 MB (675675626 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db9267620d4713e89844e8f2a7e6da8cb753455852e60622cebeaa67adf18f06`
+-	Image ID: `sha256:ae54a61540ae1879627dd5b829995b41683d5b778fa6633f361a1d0cd5765fa3`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -189,52 +189,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:23 GMT
+# Sat, 26 Dec 2026 22:59:38 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:16 GMT
+# Sat, 26 Dec 2026 23:02:22 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:16 GMT
+# Sat, 26 Dec 2026 23:02:22 GMT
 ENV ODOO_VERSION=18.0
-# Wed, 16 Dec 2026 02:52:16 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:16 GMT
-ARG ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
-# Wed, 16 Dec 2026 02:53:40 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:02:22 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:22 GMT
+ARG ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
+# Sat, 26 Dec 2026 23:03:47 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:47 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:47 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:03:48 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 CMD ["odoo"]
 ```
 
@@ -243,73 +243,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:044d9735dda8ddcd351af30cd7b39b5958527c8931e5ddf3e03554d2e04a3367`  
-		Last Modified: Wed, 16 Dec 2026 02:55:16 GMT  
-		Size: 236.2 MB (236198917 bytes)  
+	-	`sha256:ac25baf96bee804a69ad44570a24c11ed50d4a50219fce56cce90202330770bf`  
+		Last Modified: Sat, 26 Dec 2026 23:05:19 GMT  
+		Size: 236.2 MB (236227109 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a267999c8a1e19d61cb24b66f0e04cdd99fab3a9dade8146fbdca7862c82021b`  
-		Last Modified: Wed, 16 Dec 2026 02:55:04 GMT  
-		Size: 14.2 MB (14206266 bytes)  
+	-	`sha256:61fe720e2dd4fc2efa3ec6d8bf374128b494f989edeea2eaa0df8a09a41b8267`  
+		Last Modified: Sat, 26 Dec 2026 23:05:10 GMT  
+		Size: 16.6 MB (16620166 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7375ae5432d6a30210de7838f6b14325bb2d90ccfaa0b417fb714f3801ddc3c3`  
-		Last Modified: Wed, 16 Dec 2026 02:55:03 GMT  
-		Size: 883.0 KB (882972 bytes)  
+	-	`sha256:ff6219035249e66cbdb42a65b9495999be1a2402b176251027d1bb06aee1821c`  
+		Last Modified: Sat, 26 Dec 2026 23:05:09 GMT  
+		Size: 886.2 KB (886185 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ae9f7535a99fffa031ae2178179d35b513896420ef34e4b048a36ed38875ebe`  
-		Last Modified: Wed, 16 Dec 2026 02:55:19 GMT  
-		Size: 392.8 MB (392827895 bytes)  
+	-	`sha256:a83c58e3d527f0e0e950262069d17c68ef64af27d22d39c2fd10aa7ed46b1c44`  
+		Last Modified: Sat, 26 Dec 2026 23:05:22 GMT  
+		Size: 393.0 MB (392971654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9a020fb9cd471b180e36db0e0479becbf518bdf687fd33da8acb55388ab96fbb`  
-		Last Modified: Wed, 16 Dec 2026 02:55:04 GMT  
-		Size: 767.0 B  
+	-	`sha256:30d5097d9678d4100999dcce115e6a756f935d3e106ac8f991da1bd07ba78bbd`  
+		Last Modified: Sat, 26 Dec 2026 23:05:11 GMT  
+		Size: 766.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6706ce18d32d8631930a08d9f43c0c055bcaecdbb792823f31d4413859acbe9`  
-		Last Modified: Wed, 16 Dec 2026 02:55:06 GMT  
-		Size: 556.0 B  
+	-	`sha256:8910e9f6add4fb581e52363bcd58203486b447dbf39aa97112609af4a86f5602`  
+		Last Modified: Sat, 26 Dec 2026 23:05:12 GMT  
+		Size: 555.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:601157bde3d17f60dcd59cdf6e5c7ddccf718b7286ecea7e5e402562fd18a7b3`  
-		Last Modified: Wed, 16 Dec 2026 02:55:06 GMT  
-		Size: 596.0 B  
+	-	`sha256:8636c9a32c56c7d4e854b31b2630fbbf98253b88d36943aab39165d63091e96c`  
+		Last Modified: Sat, 26 Dec 2026 23:05:12 GMT  
+		Size: 599.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:09841c9837cbd24730820cc4562b21b63538d305440a58c92013b5c57ad9015f`  
-		Last Modified: Wed, 16 Dec 2026 02:55:07 GMT  
-		Size: 875.0 B  
+	-	`sha256:0d2970ee8fbcb714dbfae49da824de4882cb29e974c80cff34b3b8ba00408b88`  
+		Last Modified: Sat, 26 Dec 2026 23:05:13 GMT  
+		Size: 876.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:18` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:449e8f39a609cf107fba9338a920b2c000dfdee6eed2915abe27ddf26b046f5e
+$ docker pull odoo@sha256:0df22795603b103f2b27bf3c0668a8f6a07353e2462271d114237eba70a0a207
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **44.2 MB (44204581 bytes)**  
+-	Total Size: **44.2 MB (44212055 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a35eb6efb8bc502e8a2a3082d839be42d667c5d6f065787b63e9393dc63165be`
+-	Image ID: `sha256:2590a2b37fe59638cc446bebcd58248248b963ecf08c590e38d33f1cf82129ae`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1dec6730aa2ec338722179ed235a32f690f760ea8b3f8757ba1b7fe6efa8cb53`  
-		Last Modified: Wed, 16 Dec 2026 02:55:07 GMT  
-		Size: 44.2 MB (44177232 bytes)  
+	-	`sha256:4841dec7af3d8d0eb4ae07dd1857bb81542279f02285a58f88f2161c96709888`  
+		Last Modified: Sat, 26 Dec 2026 23:05:12 GMT  
+		Size: 44.2 MB (44184706 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:084155b2b838c1051be72f112596b1a4970c96a34d8f8ae6ac07aa18389950eb`  
-		Last Modified: Wed, 16 Dec 2026 02:55:03 GMT  
+	-	`sha256:2356e70a8095bc93413c256e690b1babc387d74aa0249fbf1946f888323061b4`  
+		Last Modified: Sat, 26 Dec 2026 23:05:09 GMT  
 		Size: 27.3 KB (27349 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:18` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:3d8ca8a97923f60adb7be7fa68d4aeaf42fb38c96e8e7e3d79a245ca02d41d88
+$ docker pull odoo@sha256:b4c1088d50c2adf48418ef4dd2dcbe9705606b8d1e00273e5460939d866f4eec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **695.6 MB (695642460 bytes)**  
+-	Total Size: **695.8 MB (695819128 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:06d91c6b0c4c3749b5d8f4650305c0b9f341c4d65bf4a8a51a7b5a6b5be44f31`
+-	Image ID: `sha256:6245211036df082570599e06b4460771f16bbe1d05c1e5fc2163234a715aa251`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -325,52 +325,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=18.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
-# Wed, 16 Dec 2026 05:09:12 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
+# Sat, 26 Dec 2026 23:32:22 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:09:13 GMT
+# Sat, 26 Dec 2026 23:32:23 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:09:13 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:09:14 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:32:24 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 CMD ["odoo"]
 ```
 
@@ -379,67 +379,67 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0dfd68013c2c59037631d00acd38b41f4deeeb9011dc8ce9ee7426fe0a908d56`  
-		Last Modified: Wed, 16 Dec 2026 05:12:55 GMT  
-		Size: 393.6 MB (393624728 bytes)  
+	-	`sha256:56fcba948993f339940edb39fcaa88e07142be3d7b5f7b639c8869362763b240`  
+		Last Modified: Sat, 26 Dec 2026 23:35:38 GMT  
+		Size: 393.8 MB (393765741 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ba8f47b75e4f1399ac4a70ef5052b9f6fc846ce118153f35718f10055a619a4`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
-		Size: 766.0 B  
+	-	`sha256:d254a0407f46f383a29ca7a34cb6e8b94fea58272124eeede98f107fd0394bff`  
+		Last Modified: Sat, 26 Dec 2026 23:35:30 GMT  
+		Size: 767.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f97c2512b08596b7645c7dc20f4e097f3b5a76cdf84b2c208d10d281342ace8`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
-		Size: 554.0 B  
+	-	`sha256:75931cda5b2ff246683080f981fae149ae0a099f0b3e2beea0f86854cef92aa2`  
+		Last Modified: Sat, 26 Dec 2026 23:35:29 GMT  
+		Size: 556.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b7dd28b13d4b9556d35e97b4bbc620f3723c80288192938d0d2fc7fec3ad603`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
-		Size: 597.0 B  
+	-	`sha256:96f6134ebf4cdf97588da0c98b8898067ab8e2fc36124c02526f6fbd488af633`  
+		Last Modified: Sat, 26 Dec 2026 23:35:30 GMT  
+		Size: 599.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c1216c977547fbfb9382a952e7324c56664e85e79984216709b34d6494cbeb7`  
-		Last Modified: Wed, 16 Dec 2026 05:12:48 GMT  
-		Size: 877.0 B  
+	-	`sha256:9cf704caa593efb194350bdf76966a5d6ab15ab3f63395317211a73214284b13`  
+		Last Modified: Sat, 26 Dec 2026 23:35:31 GMT  
+		Size: 875.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:18` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:8e2ca6accfedb61085fdab3ee041aee7737aed903d0c25d66a96402df23c95a2
+$ docker pull odoo@sha256:76b2125d8c469691903db6d0ccdf90b64ac14054438015443cd61e9cc868bb5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **44.2 MB (44205577 bytes)**  
+-	Total Size: **44.2 MB (44213051 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8c6aeb59faa6daeff8287fc6bce34199d6a31ec19f5ea9a32da046a7c7415f1e`
+-	Image ID: `sha256:8f7db7d3275344a4a5d63683bf18aa9e8dfd7e2bbf1f7f44c46139a83071397b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:77199f3f1c81e9711ac0a2eb6d7b3a74d8da34adfe00288218fca3e43bfbf223`  
-		Last Modified: Wed, 16 Dec 2026 05:12:49 GMT  
-		Size: 44.2 MB (44178324 bytes)  
+	-	`sha256:fa623b94838cda71b4b052d170c45ea426d477e006ebf8e26d49b482d72f6c57`  
+		Last Modified: Sat, 26 Dec 2026 23:35:32 GMT  
+		Size: 44.2 MB (44185798 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a9752ba938ec7e845b93015d30d2f6f2ccdf88b7b56cbcd3f1a9961bbf9ce4e`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
+	-	`sha256:766df2ee3b24266f1439f24b062782bec6109c042312f63beab1f2bc0dba5f2a`  
+		Last Modified: Sat, 26 Dec 2026 23:35:30 GMT  
 		Size: 27.3 KB (27253 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `odoo:18.0`
 
 ```console
-$ docker pull odoo@sha256:e8a19805ceb349f5b0755516a49adb367b95e40be1f479dd49a5c431c632a2aa
+$ docker pull odoo@sha256:ab5b3f619bb465b4474277ceb0f66e24a4b2c367e9c23e63a738eac49a76e8f4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -454,13 +454,13 @@ $ docker pull odoo@sha256:e8a19805ceb349f5b0755516a49adb367b95e40be1f479dd49a5c4
 ### `odoo:18.0` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:352d71086028309b16f44895c8cdde009ce0879368772cd1318865b3de65e154
+$ docker pull odoo@sha256:c2140ee745b4f9dec6ca0e3aab146c3bfc0c9f20e2650bb4768344d439fbeb5d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **676.6 MB (676608921 bytes)**  
+-	Total Size: **679.2 MB (679237574 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0fe45fa683ff1e5a03c9356fec0cb8756dd10463437c4f9d0dc967276900417`
+-	Image ID: `sha256:e382e0278e0441e36dc3a9b97beaf68c225a337f899bb97b631111779399f351`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -476,52 +476,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:57 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:54 GMT
+# Sat, 26 Dec 2026 23:00:54 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:54 GMT
+# Sat, 26 Dec 2026 23:00:54 GMT
 ENV ODOO_VERSION=18.0
-# Wed, 16 Dec 2026 02:50:54 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:54 GMT
-ARG ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
-# Wed, 16 Dec 2026 02:52:10 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:00:54 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:54 GMT
+ARG ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
+# Sat, 26 Dec 2026 23:02:10 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:02:10 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 CMD ["odoo"]
 ```
 
@@ -530,73 +530,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d4f9527371da5e551e3b6395de8e8d17d2cc79f2ac56a9265becb49db4f2fa`  
-		Last Modified: Wed, 16 Dec 2026 02:53:36 GMT  
-		Size: 238.7 MB (238736305 bytes)  
+	-	`sha256:2f8ece63f2de9681578c48ec303d1d07aae7bc8f81d47475bed6e2e6cb58d288`  
+		Last Modified: Sat, 26 Dec 2026 23:03:42 GMT  
+		Size: 238.8 MB (238758846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b56efec22fcb1d09af396ca6f2f6aac4521e781bd95b20c8e12be8e5d2e5a1b`  
-		Last Modified: Wed, 16 Dec 2026 02:53:26 GMT  
-		Size: 14.2 MB (14228475 bytes)  
+	-	`sha256:c6daff202b6aa9e62a2a8e764f40bb863e77fd179c196700b43ddf6d3e4fd947`  
+		Last Modified: Sat, 26 Dec 2026 23:03:34 GMT  
+		Size: 16.7 MB (16675150 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5325d68e10de20db5fd575cd2cca2b1309dd7ec6ddb83d8f43c62ac9154e1583`  
-		Last Modified: Wed, 16 Dec 2026 02:53:25 GMT  
-		Size: 883.0 KB (882995 bytes)  
+	-	`sha256:15dbce269956580c661f317b31de607096780e695f56ca26b62b02954ffc1e51`  
+		Last Modified: Sat, 26 Dec 2026 23:03:33 GMT  
+		Size: 886.1 KB (886124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95e667529ce4a256176b7f6dee0563ee34dcde13c07fe88c50fd975b6dc26259`  
-		Last Modified: Wed, 16 Dec 2026 02:53:40 GMT  
-		Size: 393.0 MB (392962524 bytes)  
+	-	`sha256:9e8591b3fe1965440d45d76179ddc493e76ef9c463b701fda5c2c71e25038cc7`  
+		Last Modified: Sat, 26 Dec 2026 23:03:44 GMT  
+		Size: 393.1 MB (393118832 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d61af81b2cd28e4ce90c2e2e5b8d8a5b7a6d9d96c175ca9ea624b5908556eff9`  
-		Last Modified: Wed, 16 Dec 2026 02:53:26 GMT  
-		Size: 767.0 B  
+	-	`sha256:979ff04847f25d8266fc10eae5799a50fd0fcbe53ce337a4bfcf10bcfc6a7026`  
+		Last Modified: Sat, 26 Dec 2026 23:03:34 GMT  
+		Size: 766.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e1b272c15b83f7efc90844ce0f2c91d2d3dff9a952f4f8118cfb84baa6a18cde`  
-		Last Modified: Wed, 16 Dec 2026 02:53:27 GMT  
-		Size: 556.0 B  
+	-	`sha256:a822996c28f5ceecfaa2b1a886823f8b3794684c1586ce1205926c0045f8f435`  
+		Last Modified: Sat, 26 Dec 2026 23:03:35 GMT  
+		Size: 557.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48c540180802bb74f709fda0ec5cd2684c73948bb618f24ae9d316a8625e1ec3`  
-		Last Modified: Wed, 16 Dec 2026 02:53:28 GMT  
+	-	`sha256:30838bb5827dbf8e53a9f846139a363170f9ecdefacca5bed3a920a6ba886300`  
+		Last Modified: Sat, 26 Dec 2026 23:03:36 GMT  
 		Size: 596.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b4a2dafde4fab897b3d1ee579a7249dfc97460c070d407f1a1fff8b68d0fef14`  
-		Last Modified: Wed, 16 Dec 2026 02:53:28 GMT  
+	-	`sha256:c6001eed680c92775c27ad2bc50bc9ed58b9775713ab0c2e98519e127a583cbc`  
+		Last Modified: Sat, 26 Dec 2026 23:03:37 GMT  
 		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:18.0` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:8ed50ea6aeda6aa98f4b6a07ff3092220c48ca8478ff358d85a408a0966014d4
+$ docker pull odoo@sha256:9b5abfd112e60ea4289d396c1d7380e4d1c3bd992ecd9de1ce362eca0abb2bcd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **44.2 MB (44197157 bytes)**  
+-	Total Size: **44.2 MB (44204631 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:222fd5a3f91c9594993c467ca729cfb2f24ced02fac25a37ab5ad82a9a12e36b`
+-	Image ID: `sha256:018bea7f3b3718b878cbf990eabd3e4ebe16452c593f2690cb89f0ec7cb18ede`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cd13cfeb04402f0e28875ba0c305f794c034871106b0d071be253683edf53ba1`  
-		Last Modified: Wed, 16 Dec 2026 02:53:28 GMT  
-		Size: 44.2 MB (44169960 bytes)  
+	-	`sha256:9f6327750a59540c6320436e6aadda8ea0976a660c5243010ed7d9444340594c`  
+		Last Modified: Sat, 26 Dec 2026 23:03:35 GMT  
+		Size: 44.2 MB (44177434 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:508b3f8ff96c7ef5079e2223e262539e960e148d55aaea735200ffa942230225`  
-		Last Modified: Wed, 16 Dec 2026 02:53:25 GMT  
+	-	`sha256:0e264d939334790f22d443565ad2df4249fe0259640e086cd584bb598e8bfa60`  
+		Last Modified: Sat, 26 Dec 2026 23:03:33 GMT  
 		Size: 27.2 KB (27197 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:18.0` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:7beeca07c091d9e1b32775bd520901539786e23cd7416442347d658cc12a2175
+$ docker pull odoo@sha256:2af026eb2fbf19a8932512ee9dc2b1c12d94b39d20c0c75eadba4acbf773bcf5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **673.1 MB (673086560 bytes)**  
+-	Total Size: **675.7 MB (675675626 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db9267620d4713e89844e8f2a7e6da8cb753455852e60622cebeaa67adf18f06`
+-	Image ID: `sha256:ae54a61540ae1879627dd5b829995b41683d5b778fa6633f361a1d0cd5765fa3`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -612,52 +612,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:23 GMT
+# Sat, 26 Dec 2026 22:59:38 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:16 GMT
+# Sat, 26 Dec 2026 23:02:22 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:16 GMT
+# Sat, 26 Dec 2026 23:02:22 GMT
 ENV ODOO_VERSION=18.0
-# Wed, 16 Dec 2026 02:52:16 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:16 GMT
-ARG ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
-# Wed, 16 Dec 2026 02:53:40 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:02:22 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:22 GMT
+ARG ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
+# Sat, 26 Dec 2026 23:03:47 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:47 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:47 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:03:48 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 CMD ["odoo"]
 ```
 
@@ -666,73 +666,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:044d9735dda8ddcd351af30cd7b39b5958527c8931e5ddf3e03554d2e04a3367`  
-		Last Modified: Wed, 16 Dec 2026 02:55:16 GMT  
-		Size: 236.2 MB (236198917 bytes)  
+	-	`sha256:ac25baf96bee804a69ad44570a24c11ed50d4a50219fce56cce90202330770bf`  
+		Last Modified: Sat, 26 Dec 2026 23:05:19 GMT  
+		Size: 236.2 MB (236227109 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a267999c8a1e19d61cb24b66f0e04cdd99fab3a9dade8146fbdca7862c82021b`  
-		Last Modified: Wed, 16 Dec 2026 02:55:04 GMT  
-		Size: 14.2 MB (14206266 bytes)  
+	-	`sha256:61fe720e2dd4fc2efa3ec6d8bf374128b494f989edeea2eaa0df8a09a41b8267`  
+		Last Modified: Sat, 26 Dec 2026 23:05:10 GMT  
+		Size: 16.6 MB (16620166 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7375ae5432d6a30210de7838f6b14325bb2d90ccfaa0b417fb714f3801ddc3c3`  
-		Last Modified: Wed, 16 Dec 2026 02:55:03 GMT  
-		Size: 883.0 KB (882972 bytes)  
+	-	`sha256:ff6219035249e66cbdb42a65b9495999be1a2402b176251027d1bb06aee1821c`  
+		Last Modified: Sat, 26 Dec 2026 23:05:09 GMT  
+		Size: 886.2 KB (886185 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ae9f7535a99fffa031ae2178179d35b513896420ef34e4b048a36ed38875ebe`  
-		Last Modified: Wed, 16 Dec 2026 02:55:19 GMT  
-		Size: 392.8 MB (392827895 bytes)  
+	-	`sha256:a83c58e3d527f0e0e950262069d17c68ef64af27d22d39c2fd10aa7ed46b1c44`  
+		Last Modified: Sat, 26 Dec 2026 23:05:22 GMT  
+		Size: 393.0 MB (392971654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9a020fb9cd471b180e36db0e0479becbf518bdf687fd33da8acb55388ab96fbb`  
-		Last Modified: Wed, 16 Dec 2026 02:55:04 GMT  
-		Size: 767.0 B  
+	-	`sha256:30d5097d9678d4100999dcce115e6a756f935d3e106ac8f991da1bd07ba78bbd`  
+		Last Modified: Sat, 26 Dec 2026 23:05:11 GMT  
+		Size: 766.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6706ce18d32d8631930a08d9f43c0c055bcaecdbb792823f31d4413859acbe9`  
-		Last Modified: Wed, 16 Dec 2026 02:55:06 GMT  
-		Size: 556.0 B  
+	-	`sha256:8910e9f6add4fb581e52363bcd58203486b447dbf39aa97112609af4a86f5602`  
+		Last Modified: Sat, 26 Dec 2026 23:05:12 GMT  
+		Size: 555.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:601157bde3d17f60dcd59cdf6e5c7ddccf718b7286ecea7e5e402562fd18a7b3`  
-		Last Modified: Wed, 16 Dec 2026 02:55:06 GMT  
-		Size: 596.0 B  
+	-	`sha256:8636c9a32c56c7d4e854b31b2630fbbf98253b88d36943aab39165d63091e96c`  
+		Last Modified: Sat, 26 Dec 2026 23:05:12 GMT  
+		Size: 599.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:09841c9837cbd24730820cc4562b21b63538d305440a58c92013b5c57ad9015f`  
-		Last Modified: Wed, 16 Dec 2026 02:55:07 GMT  
-		Size: 875.0 B  
+	-	`sha256:0d2970ee8fbcb714dbfae49da824de4882cb29e974c80cff34b3b8ba00408b88`  
+		Last Modified: Sat, 26 Dec 2026 23:05:13 GMT  
+		Size: 876.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:18.0` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:449e8f39a609cf107fba9338a920b2c000dfdee6eed2915abe27ddf26b046f5e
+$ docker pull odoo@sha256:0df22795603b103f2b27bf3c0668a8f6a07353e2462271d114237eba70a0a207
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **44.2 MB (44204581 bytes)**  
+-	Total Size: **44.2 MB (44212055 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a35eb6efb8bc502e8a2a3082d839be42d667c5d6f065787b63e9393dc63165be`
+-	Image ID: `sha256:2590a2b37fe59638cc446bebcd58248248b963ecf08c590e38d33f1cf82129ae`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1dec6730aa2ec338722179ed235a32f690f760ea8b3f8757ba1b7fe6efa8cb53`  
-		Last Modified: Wed, 16 Dec 2026 02:55:07 GMT  
-		Size: 44.2 MB (44177232 bytes)  
+	-	`sha256:4841dec7af3d8d0eb4ae07dd1857bb81542279f02285a58f88f2161c96709888`  
+		Last Modified: Sat, 26 Dec 2026 23:05:12 GMT  
+		Size: 44.2 MB (44184706 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:084155b2b838c1051be72f112596b1a4970c96a34d8f8ae6ac07aa18389950eb`  
-		Last Modified: Wed, 16 Dec 2026 02:55:03 GMT  
+	-	`sha256:2356e70a8095bc93413c256e690b1babc387d74aa0249fbf1946f888323061b4`  
+		Last Modified: Sat, 26 Dec 2026 23:05:09 GMT  
 		Size: 27.3 KB (27349 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:18.0` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:3d8ca8a97923f60adb7be7fa68d4aeaf42fb38c96e8e7e3d79a245ca02d41d88
+$ docker pull odoo@sha256:b4c1088d50c2adf48418ef4dd2dcbe9705606b8d1e00273e5460939d866f4eec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **695.6 MB (695642460 bytes)**  
+-	Total Size: **695.8 MB (695819128 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:06d91c6b0c4c3749b5d8f4650305c0b9f341c4d65bf4a8a51a7b5a6b5be44f31`
+-	Image ID: `sha256:6245211036df082570599e06b4460771f16bbe1d05c1e5fc2163234a715aa251`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -748,52 +748,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=18.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
-# Wed, 16 Dec 2026 05:09:12 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
+# Sat, 26 Dec 2026 23:32:22 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:09:13 GMT
+# Sat, 26 Dec 2026 23:32:23 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:09:13 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:09:14 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:32:24 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 CMD ["odoo"]
 ```
 
@@ -802,67 +802,67 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0dfd68013c2c59037631d00acd38b41f4deeeb9011dc8ce9ee7426fe0a908d56`  
-		Last Modified: Wed, 16 Dec 2026 05:12:55 GMT  
-		Size: 393.6 MB (393624728 bytes)  
+	-	`sha256:56fcba948993f339940edb39fcaa88e07142be3d7b5f7b639c8869362763b240`  
+		Last Modified: Sat, 26 Dec 2026 23:35:38 GMT  
+		Size: 393.8 MB (393765741 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ba8f47b75e4f1399ac4a70ef5052b9f6fc846ce118153f35718f10055a619a4`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
-		Size: 766.0 B  
+	-	`sha256:d254a0407f46f383a29ca7a34cb6e8b94fea58272124eeede98f107fd0394bff`  
+		Last Modified: Sat, 26 Dec 2026 23:35:30 GMT  
+		Size: 767.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f97c2512b08596b7645c7dc20f4e097f3b5a76cdf84b2c208d10d281342ace8`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
-		Size: 554.0 B  
+	-	`sha256:75931cda5b2ff246683080f981fae149ae0a099f0b3e2beea0f86854cef92aa2`  
+		Last Modified: Sat, 26 Dec 2026 23:35:29 GMT  
+		Size: 556.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b7dd28b13d4b9556d35e97b4bbc620f3723c80288192938d0d2fc7fec3ad603`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
-		Size: 597.0 B  
+	-	`sha256:96f6134ebf4cdf97588da0c98b8898067ab8e2fc36124c02526f6fbd488af633`  
+		Last Modified: Sat, 26 Dec 2026 23:35:30 GMT  
+		Size: 599.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c1216c977547fbfb9382a952e7324c56664e85e79984216709b34d6494cbeb7`  
-		Last Modified: Wed, 16 Dec 2026 05:12:48 GMT  
-		Size: 877.0 B  
+	-	`sha256:9cf704caa593efb194350bdf76966a5d6ab15ab3f63395317211a73214284b13`  
+		Last Modified: Sat, 26 Dec 2026 23:35:31 GMT  
+		Size: 875.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:18.0` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:8e2ca6accfedb61085fdab3ee041aee7737aed903d0c25d66a96402df23c95a2
+$ docker pull odoo@sha256:76b2125d8c469691903db6d0ccdf90b64ac14054438015443cd61e9cc868bb5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **44.2 MB (44205577 bytes)**  
+-	Total Size: **44.2 MB (44213051 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8c6aeb59faa6daeff8287fc6bce34199d6a31ec19f5ea9a32da046a7c7415f1e`
+-	Image ID: `sha256:8f7db7d3275344a4a5d63683bf18aa9e8dfd7e2bbf1f7f44c46139a83071397b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:77199f3f1c81e9711ac0a2eb6d7b3a74d8da34adfe00288218fca3e43bfbf223`  
-		Last Modified: Wed, 16 Dec 2026 05:12:49 GMT  
-		Size: 44.2 MB (44178324 bytes)  
+	-	`sha256:fa623b94838cda71b4b052d170c45ea426d477e006ebf8e26d49b482d72f6c57`  
+		Last Modified: Sat, 26 Dec 2026 23:35:32 GMT  
+		Size: 44.2 MB (44185798 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a9752ba938ec7e845b93015d30d2f6f2ccdf88b7b56cbcd3f1a9961bbf9ce4e`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
+	-	`sha256:766df2ee3b24266f1439f24b062782bec6109c042312f63beab1f2bc0dba5f2a`  
+		Last Modified: Sat, 26 Dec 2026 23:35:30 GMT  
 		Size: 27.3 KB (27253 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `odoo:18.0-20261215`
+## `odoo:18.0-20261223`
 
 ```console
-$ docker pull odoo@sha256:e8a19805ceb349f5b0755516a49adb367b95e40be1f479dd49a5c431c632a2aa
+$ docker pull odoo@sha256:ab5b3f619bb465b4474277ceb0f66e24a4b2c367e9c23e63a738eac49a76e8f4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -874,16 +874,16 @@ $ docker pull odoo@sha256:e8a19805ceb349f5b0755516a49adb367b95e40be1f479dd49a5c4
 	-	linux; ppc64le
 	-	unknown; unknown
 
-### `odoo:18.0-20261215` - linux; amd64
+### `odoo:18.0-20261223` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:352d71086028309b16f44895c8cdde009ce0879368772cd1318865b3de65e154
+$ docker pull odoo@sha256:c2140ee745b4f9dec6ca0e3aab146c3bfc0c9f20e2650bb4768344d439fbeb5d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **676.6 MB (676608921 bytes)**  
+-	Total Size: **679.2 MB (679237574 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0fe45fa683ff1e5a03c9356fec0cb8756dd10463437c4f9d0dc967276900417`
+-	Image ID: `sha256:e382e0278e0441e36dc3a9b97beaf68c225a337f899bb97b631111779399f351`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -899,52 +899,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:37 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:57 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:54 GMT
+# Sat, 26 Dec 2026 23:00:54 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:54 GMT
+# Sat, 26 Dec 2026 23:00:54 GMT
 ENV ODOO_VERSION=18.0
-# Wed, 16 Dec 2026 02:50:54 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:54 GMT
-ARG ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
-# Wed, 16 Dec 2026 02:52:10 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:00:54 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:54 GMT
+ARG ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
+# Sat, 26 Dec 2026 23:02:10 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:02:10 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:10 GMT
+# Sat, 26 Dec 2026 23:02:10 GMT
 CMD ["odoo"]
 ```
 
@@ -953,73 +953,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d4f9527371da5e551e3b6395de8e8d17d2cc79f2ac56a9265becb49db4f2fa`  
-		Last Modified: Wed, 16 Dec 2026 02:53:36 GMT  
-		Size: 238.7 MB (238736305 bytes)  
+	-	`sha256:2f8ece63f2de9681578c48ec303d1d07aae7bc8f81d47475bed6e2e6cb58d288`  
+		Last Modified: Sat, 26 Dec 2026 23:03:42 GMT  
+		Size: 238.8 MB (238758846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b56efec22fcb1d09af396ca6f2f6aac4521e781bd95b20c8e12be8e5d2e5a1b`  
-		Last Modified: Wed, 16 Dec 2026 02:53:26 GMT  
-		Size: 14.2 MB (14228475 bytes)  
+	-	`sha256:c6daff202b6aa9e62a2a8e764f40bb863e77fd179c196700b43ddf6d3e4fd947`  
+		Last Modified: Sat, 26 Dec 2026 23:03:34 GMT  
+		Size: 16.7 MB (16675150 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5325d68e10de20db5fd575cd2cca2b1309dd7ec6ddb83d8f43c62ac9154e1583`  
-		Last Modified: Wed, 16 Dec 2026 02:53:25 GMT  
-		Size: 883.0 KB (882995 bytes)  
+	-	`sha256:15dbce269956580c661f317b31de607096780e695f56ca26b62b02954ffc1e51`  
+		Last Modified: Sat, 26 Dec 2026 23:03:33 GMT  
+		Size: 886.1 KB (886124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95e667529ce4a256176b7f6dee0563ee34dcde13c07fe88c50fd975b6dc26259`  
-		Last Modified: Wed, 16 Dec 2026 02:53:40 GMT  
-		Size: 393.0 MB (392962524 bytes)  
+	-	`sha256:9e8591b3fe1965440d45d76179ddc493e76ef9c463b701fda5c2c71e25038cc7`  
+		Last Modified: Sat, 26 Dec 2026 23:03:44 GMT  
+		Size: 393.1 MB (393118832 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d61af81b2cd28e4ce90c2e2e5b8d8a5b7a6d9d96c175ca9ea624b5908556eff9`  
-		Last Modified: Wed, 16 Dec 2026 02:53:26 GMT  
-		Size: 767.0 B  
+	-	`sha256:979ff04847f25d8266fc10eae5799a50fd0fcbe53ce337a4bfcf10bcfc6a7026`  
+		Last Modified: Sat, 26 Dec 2026 23:03:34 GMT  
+		Size: 766.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e1b272c15b83f7efc90844ce0f2c91d2d3dff9a952f4f8118cfb84baa6a18cde`  
-		Last Modified: Wed, 16 Dec 2026 02:53:27 GMT  
-		Size: 556.0 B  
+	-	`sha256:a822996c28f5ceecfaa2b1a886823f8b3794684c1586ce1205926c0045f8f435`  
+		Last Modified: Sat, 26 Dec 2026 23:03:35 GMT  
+		Size: 557.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48c540180802bb74f709fda0ec5cd2684c73948bb618f24ae9d316a8625e1ec3`  
-		Last Modified: Wed, 16 Dec 2026 02:53:28 GMT  
+	-	`sha256:30838bb5827dbf8e53a9f846139a363170f9ecdefacca5bed3a920a6ba886300`  
+		Last Modified: Sat, 26 Dec 2026 23:03:36 GMT  
 		Size: 596.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b4a2dafde4fab897b3d1ee579a7249dfc97460c070d407f1a1fff8b68d0fef14`  
-		Last Modified: Wed, 16 Dec 2026 02:53:28 GMT  
+	-	`sha256:c6001eed680c92775c27ad2bc50bc9ed58b9775713ab0c2e98519e127a583cbc`  
+		Last Modified: Sat, 26 Dec 2026 23:03:37 GMT  
 		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `odoo:18.0-20261215` - unknown; unknown
+### `odoo:18.0-20261223` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:8ed50ea6aeda6aa98f4b6a07ff3092220c48ca8478ff358d85a408a0966014d4
+$ docker pull odoo@sha256:9b5abfd112e60ea4289d396c1d7380e4d1c3bd992ecd9de1ce362eca0abb2bcd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **44.2 MB (44197157 bytes)**  
+-	Total Size: **44.2 MB (44204631 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:222fd5a3f91c9594993c467ca729cfb2f24ced02fac25a37ab5ad82a9a12e36b`
+-	Image ID: `sha256:018bea7f3b3718b878cbf990eabd3e4ebe16452c593f2690cb89f0ec7cb18ede`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cd13cfeb04402f0e28875ba0c305f794c034871106b0d071be253683edf53ba1`  
-		Last Modified: Wed, 16 Dec 2026 02:53:28 GMT  
-		Size: 44.2 MB (44169960 bytes)  
+	-	`sha256:9f6327750a59540c6320436e6aadda8ea0976a660c5243010ed7d9444340594c`  
+		Last Modified: Sat, 26 Dec 2026 23:03:35 GMT  
+		Size: 44.2 MB (44177434 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:508b3f8ff96c7ef5079e2223e262539e960e148d55aaea735200ffa942230225`  
-		Last Modified: Wed, 16 Dec 2026 02:53:25 GMT  
+	-	`sha256:0e264d939334790f22d443565ad2df4249fe0259640e086cd584bb598e8bfa60`  
+		Last Modified: Sat, 26 Dec 2026 23:03:33 GMT  
 		Size: 27.2 KB (27197 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `odoo:18.0-20261215` - linux; arm64 variant v8
+### `odoo:18.0-20261223` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:7beeca07c091d9e1b32775bd520901539786e23cd7416442347d658cc12a2175
+$ docker pull odoo@sha256:2af026eb2fbf19a8932512ee9dc2b1c12d94b39d20c0c75eadba4acbf773bcf5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **673.1 MB (673086560 bytes)**  
+-	Total Size: **675.7 MB (675675626 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:db9267620d4713e89844e8f2a7e6da8cb753455852e60622cebeaa67adf18f06`
+-	Image ID: `sha256:ae54a61540ae1879627dd5b829995b41683d5b778fa6633f361a1d0cd5765fa3`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -1035,52 +1035,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:17 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:23 GMT
+# Sat, 26 Dec 2026 22:59:38 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:16 GMT
+# Sat, 26 Dec 2026 23:02:22 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:16 GMT
+# Sat, 26 Dec 2026 23:02:22 GMT
 ENV ODOO_VERSION=18.0
-# Wed, 16 Dec 2026 02:52:16 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:16 GMT
-ARG ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
-# Wed, 16 Dec 2026 02:53:40 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:02:22 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:22 GMT
+ARG ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
+# Sat, 26 Dec 2026 23:03:47 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:47 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:47 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:03:48 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:40 GMT
+# Sat, 26 Dec 2026 23:03:48 GMT
 CMD ["odoo"]
 ```
 
@@ -1089,73 +1089,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:044d9735dda8ddcd351af30cd7b39b5958527c8931e5ddf3e03554d2e04a3367`  
-		Last Modified: Wed, 16 Dec 2026 02:55:16 GMT  
-		Size: 236.2 MB (236198917 bytes)  
+	-	`sha256:ac25baf96bee804a69ad44570a24c11ed50d4a50219fce56cce90202330770bf`  
+		Last Modified: Sat, 26 Dec 2026 23:05:19 GMT  
+		Size: 236.2 MB (236227109 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a267999c8a1e19d61cb24b66f0e04cdd99fab3a9dade8146fbdca7862c82021b`  
-		Last Modified: Wed, 16 Dec 2026 02:55:04 GMT  
-		Size: 14.2 MB (14206266 bytes)  
+	-	`sha256:61fe720e2dd4fc2efa3ec6d8bf374128b494f989edeea2eaa0df8a09a41b8267`  
+		Last Modified: Sat, 26 Dec 2026 23:05:10 GMT  
+		Size: 16.6 MB (16620166 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7375ae5432d6a30210de7838f6b14325bb2d90ccfaa0b417fb714f3801ddc3c3`  
-		Last Modified: Wed, 16 Dec 2026 02:55:03 GMT  
-		Size: 883.0 KB (882972 bytes)  
+	-	`sha256:ff6219035249e66cbdb42a65b9495999be1a2402b176251027d1bb06aee1821c`  
+		Last Modified: Sat, 26 Dec 2026 23:05:09 GMT  
+		Size: 886.2 KB (886185 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ae9f7535a99fffa031ae2178179d35b513896420ef34e4b048a36ed38875ebe`  
-		Last Modified: Wed, 16 Dec 2026 02:55:19 GMT  
-		Size: 392.8 MB (392827895 bytes)  
+	-	`sha256:a83c58e3d527f0e0e950262069d17c68ef64af27d22d39c2fd10aa7ed46b1c44`  
+		Last Modified: Sat, 26 Dec 2026 23:05:22 GMT  
+		Size: 393.0 MB (392971654 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9a020fb9cd471b180e36db0e0479becbf518bdf687fd33da8acb55388ab96fbb`  
-		Last Modified: Wed, 16 Dec 2026 02:55:04 GMT  
-		Size: 767.0 B  
+	-	`sha256:30d5097d9678d4100999dcce115e6a756f935d3e106ac8f991da1bd07ba78bbd`  
+		Last Modified: Sat, 26 Dec 2026 23:05:11 GMT  
+		Size: 766.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6706ce18d32d8631930a08d9f43c0c055bcaecdbb792823f31d4413859acbe9`  
-		Last Modified: Wed, 16 Dec 2026 02:55:06 GMT  
-		Size: 556.0 B  
+	-	`sha256:8910e9f6add4fb581e52363bcd58203486b447dbf39aa97112609af4a86f5602`  
+		Last Modified: Sat, 26 Dec 2026 23:05:12 GMT  
+		Size: 555.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:601157bde3d17f60dcd59cdf6e5c7ddccf718b7286ecea7e5e402562fd18a7b3`  
-		Last Modified: Wed, 16 Dec 2026 02:55:06 GMT  
-		Size: 596.0 B  
+	-	`sha256:8636c9a32c56c7d4e854b31b2630fbbf98253b88d36943aab39165d63091e96c`  
+		Last Modified: Sat, 26 Dec 2026 23:05:12 GMT  
+		Size: 599.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:09841c9837cbd24730820cc4562b21b63538d305440a58c92013b5c57ad9015f`  
-		Last Modified: Wed, 16 Dec 2026 02:55:07 GMT  
-		Size: 875.0 B  
+	-	`sha256:0d2970ee8fbcb714dbfae49da824de4882cb29e974c80cff34b3b8ba00408b88`  
+		Last Modified: Sat, 26 Dec 2026 23:05:13 GMT  
+		Size: 876.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `odoo:18.0-20261215` - unknown; unknown
+### `odoo:18.0-20261223` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:449e8f39a609cf107fba9338a920b2c000dfdee6eed2915abe27ddf26b046f5e
+$ docker pull odoo@sha256:0df22795603b103f2b27bf3c0668a8f6a07353e2462271d114237eba70a0a207
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **44.2 MB (44204581 bytes)**  
+-	Total Size: **44.2 MB (44212055 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a35eb6efb8bc502e8a2a3082d839be42d667c5d6f065787b63e9393dc63165be`
+-	Image ID: `sha256:2590a2b37fe59638cc446bebcd58248248b963ecf08c590e38d33f1cf82129ae`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1dec6730aa2ec338722179ed235a32f690f760ea8b3f8757ba1b7fe6efa8cb53`  
-		Last Modified: Wed, 16 Dec 2026 02:55:07 GMT  
-		Size: 44.2 MB (44177232 bytes)  
+	-	`sha256:4841dec7af3d8d0eb4ae07dd1857bb81542279f02285a58f88f2161c96709888`  
+		Last Modified: Sat, 26 Dec 2026 23:05:12 GMT  
+		Size: 44.2 MB (44184706 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:084155b2b838c1051be72f112596b1a4970c96a34d8f8ae6ac07aa18389950eb`  
-		Last Modified: Wed, 16 Dec 2026 02:55:03 GMT  
+	-	`sha256:2356e70a8095bc93413c256e690b1babc387d74aa0249fbf1946f888323061b4`  
+		Last Modified: Sat, 26 Dec 2026 23:05:09 GMT  
 		Size: 27.3 KB (27349 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `odoo:18.0-20261215` - linux; ppc64le
+### `odoo:18.0-20261223` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:3d8ca8a97923f60adb7be7fa68d4aeaf42fb38c96e8e7e3d79a245ca02d41d88
+$ docker pull odoo@sha256:b4c1088d50c2adf48418ef4dd2dcbe9705606b8d1e00273e5460939d866f4eec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **695.6 MB (695642460 bytes)**  
+-	Total Size: **695.8 MB (695819128 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:06d91c6b0c4c3749b5d8f4650305c0b9f341c4d65bf4a8a51a7b5a6b5be44f31`
+-	Image ID: `sha256:6245211036df082570599e06b4460771f16bbe1d05c1e5fc2163234a715aa251`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -1171,52 +1171,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=18.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
-# Wed, 16 Dec 2026 05:09:12 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
+# Sat, 26 Dec 2026 23:32:22 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:09:13 GMT
+# Sat, 26 Dec 2026 23:32:23 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:09:13 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:09:14 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=033e283de09d8d44c055ab47c4accd03759a20e9
+# Sat, 26 Dec 2026 23:32:24 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=a12db78e73f7877c24e9a76c781300958fdff621
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:09:14 GMT
+# Sat, 26 Dec 2026 23:32:24 GMT
 CMD ["odoo"]
 ```
 
@@ -1225,67 +1225,67 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0dfd68013c2c59037631d00acd38b41f4deeeb9011dc8ce9ee7426fe0a908d56`  
-		Last Modified: Wed, 16 Dec 2026 05:12:55 GMT  
-		Size: 393.6 MB (393624728 bytes)  
+	-	`sha256:56fcba948993f339940edb39fcaa88e07142be3d7b5f7b639c8869362763b240`  
+		Last Modified: Sat, 26 Dec 2026 23:35:38 GMT  
+		Size: 393.8 MB (393765741 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ba8f47b75e4f1399ac4a70ef5052b9f6fc846ce118153f35718f10055a619a4`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
-		Size: 766.0 B  
+	-	`sha256:d254a0407f46f383a29ca7a34cb6e8b94fea58272124eeede98f107fd0394bff`  
+		Last Modified: Sat, 26 Dec 2026 23:35:30 GMT  
+		Size: 767.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f97c2512b08596b7645c7dc20f4e097f3b5a76cdf84b2c208d10d281342ace8`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
-		Size: 554.0 B  
+	-	`sha256:75931cda5b2ff246683080f981fae149ae0a099f0b3e2beea0f86854cef92aa2`  
+		Last Modified: Sat, 26 Dec 2026 23:35:29 GMT  
+		Size: 556.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b7dd28b13d4b9556d35e97b4bbc620f3723c80288192938d0d2fc7fec3ad603`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
-		Size: 597.0 B  
+	-	`sha256:96f6134ebf4cdf97588da0c98b8898067ab8e2fc36124c02526f6fbd488af633`  
+		Last Modified: Sat, 26 Dec 2026 23:35:30 GMT  
+		Size: 599.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c1216c977547fbfb9382a952e7324c56664e85e79984216709b34d6494cbeb7`  
-		Last Modified: Wed, 16 Dec 2026 05:12:48 GMT  
-		Size: 877.0 B  
+	-	`sha256:9cf704caa593efb194350bdf76966a5d6ab15ab3f63395317211a73214284b13`  
+		Last Modified: Sat, 26 Dec 2026 23:35:31 GMT  
+		Size: 875.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `odoo:18.0-20261215` - unknown; unknown
+### `odoo:18.0-20261223` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:8e2ca6accfedb61085fdab3ee041aee7737aed903d0c25d66a96402df23c95a2
+$ docker pull odoo@sha256:76b2125d8c469691903db6d0ccdf90b64ac14054438015443cd61e9cc868bb5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **44.2 MB (44205577 bytes)**  
+-	Total Size: **44.2 MB (44213051 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8c6aeb59faa6daeff8287fc6bce34199d6a31ec19f5ea9a32da046a7c7415f1e`
+-	Image ID: `sha256:8f7db7d3275344a4a5d63683bf18aa9e8dfd7e2bbf1f7f44c46139a83071397b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:77199f3f1c81e9711ac0a2eb6d7b3a74d8da34adfe00288218fca3e43bfbf223`  
-		Last Modified: Wed, 16 Dec 2026 05:12:49 GMT  
-		Size: 44.2 MB (44178324 bytes)  
+	-	`sha256:fa623b94838cda71b4b052d170c45ea426d477e006ebf8e26d49b482d72f6c57`  
+		Last Modified: Sat, 26 Dec 2026 23:35:32 GMT  
+		Size: 44.2 MB (44185798 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a9752ba938ec7e845b93015d30d2f6f2ccdf88b7b56cbcd3f1a9961bbf9ce4e`  
-		Last Modified: Wed, 16 Dec 2026 05:12:46 GMT  
+	-	`sha256:766df2ee3b24266f1439f24b062782bec6109c042312f63beab1f2bc0dba5f2a`  
+		Last Modified: Sat, 26 Dec 2026 23:35:30 GMT  
 		Size: 27.3 KB (27253 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `odoo:19`
 
 ```console
-$ docker pull odoo@sha256:0b0bac1f55c6d36fbad228601eba490ba7ac819d8e08eb8c25221675ebc10de7
+$ docker pull odoo@sha256:ecba90513ed3f4e79e062abd52ce049391a958c2a243084ef12aec2a1d2876e2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1300,13 +1300,13 @@ $ docker pull odoo@sha256:0b0bac1f55c6d36fbad228601eba490ba7ac819d8e08eb8c252216
 ### `odoo:19` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:739e150d5208139b300cd43133fd7b8520a2d6a8adbe80bc56383422cbfc3f52
+$ docker pull odoo@sha256:08ac084129cd1c26b146134413815016f5f8e54a83e03a4df1f59d3c7c638e40
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **703.6 MB (703611824 bytes)**  
+-	Total Size: **706.5 MB (706474439 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4158e4639bab61ba0b949318c0cdeac71cdf205487a15470496fd70ff410851f`
+-	Image ID: `sha256:c9d9baef7341cee7044a28c0ee1e2f1c7a6ef65afbec82b7780def6f7b2d4cd2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -1322,52 +1322,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:56 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:53 GMT
+# Sat, 26 Dec 2026 23:00:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:53 GMT
+# Sat, 26 Dec 2026 23:00:50 GMT
 ENV ODOO_VERSION=19.0
-# Wed, 16 Dec 2026 02:50:53 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:53 GMT
-ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-# Wed, 16 Dec 2026 02:52:17 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:00:50 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:50 GMT
+ARG ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
+# Sat, 26 Dec 2026 23:02:16 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:16 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:16 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:02:17 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 CMD ["odoo"]
 ```
 
@@ -1376,73 +1376,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:58cb7f673da81bb94069cf42018ef799119adc063eafca402fb3ed0949c7f84e`  
-		Last Modified: Wed, 16 Dec 2026 02:53:58 GMT  
-		Size: 238.7 MB (238735821 bytes)  
+	-	`sha256:7f3d54f6d4879b277cf17af215536211554ce2e94766b69c6b1e0d092d1420a2`  
+		Last Modified: Sat, 26 Dec 2026 23:04:05 GMT  
+		Size: 238.8 MB (238758861 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:474077cd37d7afb62b7585a5dd30051353a8b530a56c9fd5f60124d1728fd6bd`  
-		Last Modified: Wed, 16 Dec 2026 02:53:50 GMT  
-		Size: 14.2 MB (14228501 bytes)  
+	-	`sha256:8399f75614b2c4ada438fe9ae3d150cc5e75dc6bc61af0995bc31a812b39c034`  
+		Last Modified: Sat, 26 Dec 2026 23:03:56 GMT  
+		Size: 16.7 MB (16675196 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bbfe8274f772ac9b944ea23177877cc8c645c675d324f79369f9c3ea84c77c20`  
-		Last Modified: Wed, 16 Dec 2026 02:53:49 GMT  
-		Size: 883.0 KB (882950 bytes)  
+	-	`sha256:5d53cab4208370c6bf0bc02000f39bc9ca037a5f85a558988f3184ff168edeed`  
+		Last Modified: Sat, 26 Dec 2026 23:03:55 GMT  
+		Size: 886.1 KB (886113 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4eefc09e68075e3198d786bb2c77c3555c0800b6060a22f07e17cd6406ec93`  
-		Last Modified: Wed, 16 Dec 2026 02:54:01 GMT  
-		Size: 420.0 MB (419965981 bytes)  
+	-	`sha256:74eae4375ce485db9db81a8c3aad76a69d3d571014130aaf7074fc10be0ce47b`  
+		Last Modified: Sat, 26 Dec 2026 23:04:08 GMT  
+		Size: 420.4 MB (420355697 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4256a0fdb653baa277a3c58ca008497687816e123f8049749cc6eadf7208bb12`  
-		Last Modified: Wed, 16 Dec 2026 02:53:51 GMT  
-		Size: 717.0 B  
+	-	`sha256:a9d12f6c255a45362fa4ff8dcb70d2c04a3d3591b12a3f8a9c92daadaefaf446`  
+		Last Modified: Sat, 26 Dec 2026 23:03:56 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ad82723c7a703e60a7469630d9a7331b01fc4ed7b47cf14b230fb8e79d3548f`  
-		Last Modified: Wed, 16 Dec 2026 02:53:52 GMT  
-		Size: 556.0 B  
+	-	`sha256:cdd4a30bfddabb78c1dc6c14bd3458e25793e3809dbfbeed0d310226ef079106`  
+		Last Modified: Sat, 26 Dec 2026 23:03:58 GMT  
+		Size: 555.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39fc5a9d369df6d4741a3c48ee1596eb8e5aac17a6df2465eb0c8bbf924da2cd`  
-		Last Modified: Wed, 16 Dec 2026 02:53:52 GMT  
-		Size: 595.0 B  
+	-	`sha256:713183dd2c5fe352b99f762c74110dfe673c4557fed02567c1aed155e2d0b816`  
+		Last Modified: Sat, 26 Dec 2026 23:03:58 GMT  
+		Size: 598.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:72b98704875a4c108d0cdfba6e2d2f41cf6eb7a46db5e29b8eaddf42b6c5c75d`  
-		Last Modified: Wed, 16 Dec 2026 02:53:53 GMT  
+	-	`sha256:6330769134ff8bde49989de83e5c94a48fae84004f607cae462197b98943d579`  
+		Last Modified: Sat, 26 Dec 2026 23:03:59 GMT  
 		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:19` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:c7720ffa9ae07e3a8deea24934badbe3ba945d1a369a93fa06d0510fc1ecea46
+$ docker pull odoo@sha256:eceedbc573b078a0495208d927e0e45cf6e4bccf3a582773f560fe47542135eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.2 MB (53244980 bytes)**  
+-	Total Size: **53.3 MB (53290495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:81ba8d95dacd6d0c599fad64fe99468f8bcf4ca02990f5e5707b6eee987e30ba`
+-	Image ID: `sha256:e583b5dbde1b349fb41dae42670aaed19e9520ca2204accf434b13a34707f6bd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a3fd8a7e9bd8c7cc8136dd8a0b03acadbe690dee5846be230a79f4f507fa9b1c`  
-		Last Modified: Wed, 16 Dec 2026 02:53:52 GMT  
-		Size: 53.2 MB (53217783 bytes)  
+	-	`sha256:c41a1dbdb5495d4708aa20fd1e13f3f6ec5aa7e27146e9996dc333a9958cbc1c`  
+		Last Modified: Sat, 26 Dec 2026 23:03:58 GMT  
+		Size: 53.3 MB (53263298 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8f1fda75c97e87e9e565a101602154ad3557e0bd40fb1361fa4d8aeca0ca4949`  
-		Last Modified: Wed, 16 Dec 2026 02:53:49 GMT  
+	-	`sha256:03a04917885bfb14b970ec280b020abddadbc8988e9259d0eee5ebe164f9503b`  
+		Last Modified: Sat, 26 Dec 2026 23:03:55 GMT  
 		Size: 27.2 KB (27197 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:19` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:d9bb2d5f36af5168599bd3b20686b31ab0cae5a43a24d2800464310749ce7f09
+$ docker pull odoo@sha256:a8cf0d89a85c87ae374dfba2f43f3d3c55a5937cca06125f46b000df0d97315e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **700.1 MB (700096999 bytes)**  
+-	Total Size: **702.9 MB (702917829 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cdebc30ac183146be52153d152367bc4b70497e0b671b070666d9ea7182df3d8`
+-	Image ID: `sha256:1f46bd3c2d6748172919464e550504d839038760fe5eb1050c2590442e434772`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -1458,52 +1458,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:22 GMT
+# Sat, 26 Dec 2026 22:59:39 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENV ODOO_VERSION=19.0
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-# Wed, 16 Dec 2026 02:53:53 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:02:23 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:23 GMT
+ARG ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
+# Sat, 26 Dec 2026 23:03:55 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:03:55 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 CMD ["odoo"]
 ```
 
@@ -1512,73 +1512,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a00d858a3f9fdd92a9bcf315a4cbc0ec3e77f9ddb33756d47ef6a3cb8e2db3e0`  
-		Last Modified: Wed, 16 Dec 2026 02:55:53 GMT  
-		Size: 236.2 MB (236199295 bytes)  
+	-	`sha256:21d6feecf29ab086437234d20a681826f607211c2661d5f4ed904489c3ec3750`  
+		Last Modified: Sat, 26 Dec 2026 23:05:49 GMT  
+		Size: 236.2 MB (236226834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2cbb8a0cb70a730da764fb5d71d13a38de0c39b4ff444d7f75c067216368620e`  
-		Last Modified: Wed, 16 Dec 2026 02:55:46 GMT  
-		Size: 14.2 MB (14206320 bytes)  
+	-	`sha256:38ac58040dcb4e00a7a2d8a48b55b39866622966f78161315c558a8517037258`  
+		Last Modified: Sat, 26 Dec 2026 23:05:42 GMT  
+		Size: 16.6 MB (16620190 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a2d8dab307c6495b80fdb4955fa23b17cc3b4cfc11e6c39a04610ad61d5675a`  
-		Last Modified: Wed, 16 Dec 2026 02:55:44 GMT  
-		Size: 883.0 KB (882992 bytes)  
+	-	`sha256:1868a11688d03079d9ab444381753f5a3e617b9d55950c9782b426832051deb4`  
+		Last Modified: Sat, 26 Dec 2026 23:05:40 GMT  
+		Size: 886.1 KB (886057 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78c2378d1f25a773936908bd1fcc733cfc41d9fa5b2e88607d520007b3b1c6dc`  
-		Last Modified: Wed, 16 Dec 2026 02:55:56 GMT  
-		Size: 419.8 MB (419837929 bytes)  
+	-	`sha256:3eedca5e54c8694a604501c6ec263678adacdc493f2d2e5034a474d78ed19e1e`  
+		Last Modified: Sat, 26 Dec 2026 23:05:52 GMT  
+		Size: 420.2 MB (420214292 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39661217e7d728c3df714faf450ecba8f203b2a34365a85a97bd012d94465b56`  
-		Last Modified: Wed, 16 Dec 2026 02:55:46 GMT  
-		Size: 717.0 B  
+	-	`sha256:91c2c5f95eda872447b5e44b52e4336ed024eb945113db85615fe781edd7efa4`  
+		Last Modified: Sat, 26 Dec 2026 23:05:42 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c73754d48002134ec53f82a367d39611b50e482538177b5da6e6ef1a9602e0a`  
-		Last Modified: Wed, 16 Dec 2026 02:55:47 GMT  
-		Size: 557.0 B  
+	-	`sha256:0bbf4c4a724c31507c7e2931b0691e7d4259ee953f87247184ab605b9cbd1ced`  
+		Last Modified: Sat, 26 Dec 2026 23:05:43 GMT  
+		Size: 554.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f200c0e563f094e063b5ac606adcddab23e135652feb01bef40f2851d7a8a10`  
-		Last Modified: Wed, 16 Dec 2026 02:55:47 GMT  
-		Size: 597.0 B  
+	-	`sha256:b3d3fe28a5ef5ba94f2b43b852c5b5f9c79cd0186288bcba3f971f02f80b920d`  
+		Last Modified: Sat, 26 Dec 2026 23:05:43 GMT  
+		Size: 594.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2dcb6743aac05ba9b17286c65791bef250626086ddb9894e382baeb0986eaa82`  
-		Last Modified: Wed, 16 Dec 2026 02:55:48 GMT  
+	-	`sha256:ec754976fe679b165b07dcd6fa24f284f63967cc586bcd034aa4446974ca0b88`  
+		Last Modified: Sat, 26 Dec 2026 23:05:44 GMT  
 		Size: 876.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:19` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:662a91c45d380810e135d8c55917dd8998c65fdb8a7f403ebe6a17284143043c
+$ docker pull odoo@sha256:94a91f772c55d2507d1e53b26cc1a3cc7ac37308770da50021b18556e3991526
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.3 MB (53252404 bytes)**  
+-	Total Size: **53.3 MB (53297919 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7fe443f8c1a85eb727deb24bba15af0d21a09bfb492cabb5786ee44a97f2c545`
+-	Image ID: `sha256:b21a2a8e34e64d5ae617e917755a0fd38360bac58683c0f713334dcd6bdf8ccd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:07baf34f469c5d5692811a170fffdd386dac81c89a102f50815791c3427054c9`  
-		Last Modified: Wed, 16 Dec 2026 02:55:48 GMT  
-		Size: 53.2 MB (53225055 bytes)  
+	-	`sha256:3cec24ea5f3d83df731b01de9d28a0906d384ecde755d3646fbe6cfcd5705c4c`  
+		Last Modified: Sat, 26 Dec 2026 23:05:44 GMT  
+		Size: 53.3 MB (53270570 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:92aa76e64840b036caedf8175e92c2ad12e17ee31248f3f672ee10381696752e`  
-		Last Modified: Wed, 16 Dec 2026 02:55:44 GMT  
+	-	`sha256:6fd3f1b6976fee50634b3c6ab2bc10e817787584c334e5d039d10b81a5cde0ba`  
+		Last Modified: Sat, 26 Dec 2026 23:05:40 GMT  
 		Size: 27.3 KB (27349 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:19` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:3e4950ec202e2dc0cd1304429f000de92f621a50e55992f5836e361f7526b79f
+$ docker pull odoo@sha256:44a1af71eafe5cd473d0b4c6d962bd4c69df14c13010a6aae3ce5e79d6259e76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **722.7 MB (722652133 bytes)**  
+-	Total Size: **723.1 MB (723072740 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd225e8f9c9209418162fecd4da6e6da925d5ad27b582ed199110cdb331f7a13`
+-	Image ID: `sha256:056a4d4f8b0fb95a3e3a53f15768bbcbc0c334981d5414ca82ced45d960bb050`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -1594,52 +1594,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=19.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-# Wed, 16 Dec 2026 05:02:36 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
+# Sat, 26 Dec 2026 23:25:44 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:02:37 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:02:37 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:02:38 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:25:46 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 CMD ["odoo"]
 ```
 
@@ -1648,67 +1648,67 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0897d267129e73db47846c5d317926b565cc67b35c1b18390dc793dc93ecebee`  
-		Last Modified: Wed, 16 Dec 2026 05:07:03 GMT  
-		Size: 420.6 MB (420634448 bytes)  
+	-	`sha256:197f15e709d1aeca053ab67ed27adedac3e20104292480ca21c9f88e5fe73e45`  
+		Last Modified: Sat, 26 Dec 2026 23:30:21 GMT  
+		Size: 421.0 MB (421019402 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cfaa619a93b53ac2b43674b5941ef9fe934cf072bdff5b597a3de83c0bd78298`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 718.0 B  
+	-	`sha256:c8a8322e620b89cff02d393db787e39766a9ea6b26c7a9dad9b60d3dc6ad558b`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 717.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4498fe284d6a566be9b38d924de5c341074274add70a04c5c4d06dd5e3e779`  
-		Last Modified: Wed, 16 Dec 2026 05:06:52 GMT  
-		Size: 555.0 B  
+	-	`sha256:27426ba6f07225d19755f723f04f9eae045f851b0d2bedb2c4b0ebce9d41be6a`  
+		Last Modified: Sat, 26 Dec 2026 23:30:10 GMT  
+		Size: 557.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de25c9de4d47f62fde3064f5c67d3abe49371cf75ed25103367dde7fe8d487d3`  
-		Last Modified: Wed, 16 Dec 2026 05:06:52 GMT  
-		Size: 598.0 B  
+	-	`sha256:ce50ceb3f42dd4ddad88864bfdaf85bc0736b0d3237bc083b5b9f11661d2fc36`  
+		Last Modified: Sat, 26 Dec 2026 23:30:10 GMT  
+		Size: 596.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b857670e43b15a0ae40fe5978eb31558433dbbe1f78c55f89b46f8108dfa0ec6`  
-		Last Modified: Wed, 16 Dec 2026 05:06:53 GMT  
-		Size: 876.0 B  
+	-	`sha256:b852a4e860f127f161692608365fa93f75bc85b804f0c50bcd00015117b86636`  
+		Last Modified: Sat, 26 Dec 2026 23:30:11 GMT  
+		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:19` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:1c5c57c3b4eb9285c41cbc37e9d68bfaf1c2a91eacc40013a1071e778e8ad08d
+$ docker pull odoo@sha256:b19b6112c36778205d1ae33e42a4f0871ca6f3aef05bb11fe16432125c4f5d24
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.3 MB (53253400 bytes)**  
+-	Total Size: **53.3 MB (53298915 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c145f87714d4dd0bd519ebbb7a8677afff21a211117698844794ad2607dcdf1`
+-	Image ID: `sha256:8f4832a92fff71155495eec03cb06861f558aaaca55b9e88d687d7d17707b697`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b80953999027738aecb7d01480ddb49d738f353d74ce47aa691f3b73c96d860`  
-		Last Modified: Wed, 16 Dec 2026 05:06:53 GMT  
-		Size: 53.2 MB (53226147 bytes)  
+	-	`sha256:ed9c0fd6d4fb9f382c51288d5bc29e4e268a321215139948c2c865cdea7ca92d`  
+		Last Modified: Sat, 26 Dec 2026 23:30:11 GMT  
+		Size: 53.3 MB (53271662 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b21e4c4da5eaf8869f4e2494ee416a8dbb0f3a52073fe987f9b767f57e5f84c4`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
+	-	`sha256:dcb5f301adbb0af70fd9aed62f073f9621e34bef5b39382e9fdd4652b561a143`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
 		Size: 27.3 KB (27253 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `odoo:19.0`
 
 ```console
-$ docker pull odoo@sha256:0b0bac1f55c6d36fbad228601eba490ba7ac819d8e08eb8c25221675ebc10de7
+$ docker pull odoo@sha256:ecba90513ed3f4e79e062abd52ce049391a958c2a243084ef12aec2a1d2876e2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1723,13 +1723,13 @@ $ docker pull odoo@sha256:0b0bac1f55c6d36fbad228601eba490ba7ac819d8e08eb8c252216
 ### `odoo:19.0` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:739e150d5208139b300cd43133fd7b8520a2d6a8adbe80bc56383422cbfc3f52
+$ docker pull odoo@sha256:08ac084129cd1c26b146134413815016f5f8e54a83e03a4df1f59d3c7c638e40
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **703.6 MB (703611824 bytes)**  
+-	Total Size: **706.5 MB (706474439 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4158e4639bab61ba0b949318c0cdeac71cdf205487a15470496fd70ff410851f`
+-	Image ID: `sha256:c9d9baef7341cee7044a28c0ee1e2f1c7a6ef65afbec82b7780def6f7b2d4cd2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -1745,52 +1745,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:56 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:53 GMT
+# Sat, 26 Dec 2026 23:00:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:53 GMT
+# Sat, 26 Dec 2026 23:00:50 GMT
 ENV ODOO_VERSION=19.0
-# Wed, 16 Dec 2026 02:50:53 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:53 GMT
-ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-# Wed, 16 Dec 2026 02:52:17 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:00:50 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:50 GMT
+ARG ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
+# Sat, 26 Dec 2026 23:02:16 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:16 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:16 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:02:17 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 CMD ["odoo"]
 ```
 
@@ -1799,73 +1799,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:58cb7f673da81bb94069cf42018ef799119adc063eafca402fb3ed0949c7f84e`  
-		Last Modified: Wed, 16 Dec 2026 02:53:58 GMT  
-		Size: 238.7 MB (238735821 bytes)  
+	-	`sha256:7f3d54f6d4879b277cf17af215536211554ce2e94766b69c6b1e0d092d1420a2`  
+		Last Modified: Sat, 26 Dec 2026 23:04:05 GMT  
+		Size: 238.8 MB (238758861 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:474077cd37d7afb62b7585a5dd30051353a8b530a56c9fd5f60124d1728fd6bd`  
-		Last Modified: Wed, 16 Dec 2026 02:53:50 GMT  
-		Size: 14.2 MB (14228501 bytes)  
+	-	`sha256:8399f75614b2c4ada438fe9ae3d150cc5e75dc6bc61af0995bc31a812b39c034`  
+		Last Modified: Sat, 26 Dec 2026 23:03:56 GMT  
+		Size: 16.7 MB (16675196 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bbfe8274f772ac9b944ea23177877cc8c645c675d324f79369f9c3ea84c77c20`  
-		Last Modified: Wed, 16 Dec 2026 02:53:49 GMT  
-		Size: 883.0 KB (882950 bytes)  
+	-	`sha256:5d53cab4208370c6bf0bc02000f39bc9ca037a5f85a558988f3184ff168edeed`  
+		Last Modified: Sat, 26 Dec 2026 23:03:55 GMT  
+		Size: 886.1 KB (886113 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4eefc09e68075e3198d786bb2c77c3555c0800b6060a22f07e17cd6406ec93`  
-		Last Modified: Wed, 16 Dec 2026 02:54:01 GMT  
-		Size: 420.0 MB (419965981 bytes)  
+	-	`sha256:74eae4375ce485db9db81a8c3aad76a69d3d571014130aaf7074fc10be0ce47b`  
+		Last Modified: Sat, 26 Dec 2026 23:04:08 GMT  
+		Size: 420.4 MB (420355697 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4256a0fdb653baa277a3c58ca008497687816e123f8049749cc6eadf7208bb12`  
-		Last Modified: Wed, 16 Dec 2026 02:53:51 GMT  
-		Size: 717.0 B  
+	-	`sha256:a9d12f6c255a45362fa4ff8dcb70d2c04a3d3591b12a3f8a9c92daadaefaf446`  
+		Last Modified: Sat, 26 Dec 2026 23:03:56 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ad82723c7a703e60a7469630d9a7331b01fc4ed7b47cf14b230fb8e79d3548f`  
-		Last Modified: Wed, 16 Dec 2026 02:53:52 GMT  
-		Size: 556.0 B  
+	-	`sha256:cdd4a30bfddabb78c1dc6c14bd3458e25793e3809dbfbeed0d310226ef079106`  
+		Last Modified: Sat, 26 Dec 2026 23:03:58 GMT  
+		Size: 555.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39fc5a9d369df6d4741a3c48ee1596eb8e5aac17a6df2465eb0c8bbf924da2cd`  
-		Last Modified: Wed, 16 Dec 2026 02:53:52 GMT  
-		Size: 595.0 B  
+	-	`sha256:713183dd2c5fe352b99f762c74110dfe673c4557fed02567c1aed155e2d0b816`  
+		Last Modified: Sat, 26 Dec 2026 23:03:58 GMT  
+		Size: 598.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:72b98704875a4c108d0cdfba6e2d2f41cf6eb7a46db5e29b8eaddf42b6c5c75d`  
-		Last Modified: Wed, 16 Dec 2026 02:53:53 GMT  
+	-	`sha256:6330769134ff8bde49989de83e5c94a48fae84004f607cae462197b98943d579`  
+		Last Modified: Sat, 26 Dec 2026 23:03:59 GMT  
 		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:19.0` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:c7720ffa9ae07e3a8deea24934badbe3ba945d1a369a93fa06d0510fc1ecea46
+$ docker pull odoo@sha256:eceedbc573b078a0495208d927e0e45cf6e4bccf3a582773f560fe47542135eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.2 MB (53244980 bytes)**  
+-	Total Size: **53.3 MB (53290495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:81ba8d95dacd6d0c599fad64fe99468f8bcf4ca02990f5e5707b6eee987e30ba`
+-	Image ID: `sha256:e583b5dbde1b349fb41dae42670aaed19e9520ca2204accf434b13a34707f6bd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a3fd8a7e9bd8c7cc8136dd8a0b03acadbe690dee5846be230a79f4f507fa9b1c`  
-		Last Modified: Wed, 16 Dec 2026 02:53:52 GMT  
-		Size: 53.2 MB (53217783 bytes)  
+	-	`sha256:c41a1dbdb5495d4708aa20fd1e13f3f6ec5aa7e27146e9996dc333a9958cbc1c`  
+		Last Modified: Sat, 26 Dec 2026 23:03:58 GMT  
+		Size: 53.3 MB (53263298 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8f1fda75c97e87e9e565a101602154ad3557e0bd40fb1361fa4d8aeca0ca4949`  
-		Last Modified: Wed, 16 Dec 2026 02:53:49 GMT  
+	-	`sha256:03a04917885bfb14b970ec280b020abddadbc8988e9259d0eee5ebe164f9503b`  
+		Last Modified: Sat, 26 Dec 2026 23:03:55 GMT  
 		Size: 27.2 KB (27197 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:19.0` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:d9bb2d5f36af5168599bd3b20686b31ab0cae5a43a24d2800464310749ce7f09
+$ docker pull odoo@sha256:a8cf0d89a85c87ae374dfba2f43f3d3c55a5937cca06125f46b000df0d97315e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **700.1 MB (700096999 bytes)**  
+-	Total Size: **702.9 MB (702917829 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cdebc30ac183146be52153d152367bc4b70497e0b671b070666d9ea7182df3d8`
+-	Image ID: `sha256:1f46bd3c2d6748172919464e550504d839038760fe5eb1050c2590442e434772`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -1881,52 +1881,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:22 GMT
+# Sat, 26 Dec 2026 22:59:39 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENV ODOO_VERSION=19.0
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-# Wed, 16 Dec 2026 02:53:53 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:02:23 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:23 GMT
+ARG ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
+# Sat, 26 Dec 2026 23:03:55 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:03:55 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 CMD ["odoo"]
 ```
 
@@ -1935,73 +1935,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a00d858a3f9fdd92a9bcf315a4cbc0ec3e77f9ddb33756d47ef6a3cb8e2db3e0`  
-		Last Modified: Wed, 16 Dec 2026 02:55:53 GMT  
-		Size: 236.2 MB (236199295 bytes)  
+	-	`sha256:21d6feecf29ab086437234d20a681826f607211c2661d5f4ed904489c3ec3750`  
+		Last Modified: Sat, 26 Dec 2026 23:05:49 GMT  
+		Size: 236.2 MB (236226834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2cbb8a0cb70a730da764fb5d71d13a38de0c39b4ff444d7f75c067216368620e`  
-		Last Modified: Wed, 16 Dec 2026 02:55:46 GMT  
-		Size: 14.2 MB (14206320 bytes)  
+	-	`sha256:38ac58040dcb4e00a7a2d8a48b55b39866622966f78161315c558a8517037258`  
+		Last Modified: Sat, 26 Dec 2026 23:05:42 GMT  
+		Size: 16.6 MB (16620190 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a2d8dab307c6495b80fdb4955fa23b17cc3b4cfc11e6c39a04610ad61d5675a`  
-		Last Modified: Wed, 16 Dec 2026 02:55:44 GMT  
-		Size: 883.0 KB (882992 bytes)  
+	-	`sha256:1868a11688d03079d9ab444381753f5a3e617b9d55950c9782b426832051deb4`  
+		Last Modified: Sat, 26 Dec 2026 23:05:40 GMT  
+		Size: 886.1 KB (886057 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78c2378d1f25a773936908bd1fcc733cfc41d9fa5b2e88607d520007b3b1c6dc`  
-		Last Modified: Wed, 16 Dec 2026 02:55:56 GMT  
-		Size: 419.8 MB (419837929 bytes)  
+	-	`sha256:3eedca5e54c8694a604501c6ec263678adacdc493f2d2e5034a474d78ed19e1e`  
+		Last Modified: Sat, 26 Dec 2026 23:05:52 GMT  
+		Size: 420.2 MB (420214292 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39661217e7d728c3df714faf450ecba8f203b2a34365a85a97bd012d94465b56`  
-		Last Modified: Wed, 16 Dec 2026 02:55:46 GMT  
-		Size: 717.0 B  
+	-	`sha256:91c2c5f95eda872447b5e44b52e4336ed024eb945113db85615fe781edd7efa4`  
+		Last Modified: Sat, 26 Dec 2026 23:05:42 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c73754d48002134ec53f82a367d39611b50e482538177b5da6e6ef1a9602e0a`  
-		Last Modified: Wed, 16 Dec 2026 02:55:47 GMT  
-		Size: 557.0 B  
+	-	`sha256:0bbf4c4a724c31507c7e2931b0691e7d4259ee953f87247184ab605b9cbd1ced`  
+		Last Modified: Sat, 26 Dec 2026 23:05:43 GMT  
+		Size: 554.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f200c0e563f094e063b5ac606adcddab23e135652feb01bef40f2851d7a8a10`  
-		Last Modified: Wed, 16 Dec 2026 02:55:47 GMT  
-		Size: 597.0 B  
+	-	`sha256:b3d3fe28a5ef5ba94f2b43b852c5b5f9c79cd0186288bcba3f971f02f80b920d`  
+		Last Modified: Sat, 26 Dec 2026 23:05:43 GMT  
+		Size: 594.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2dcb6743aac05ba9b17286c65791bef250626086ddb9894e382baeb0986eaa82`  
-		Last Modified: Wed, 16 Dec 2026 02:55:48 GMT  
+	-	`sha256:ec754976fe679b165b07dcd6fa24f284f63967cc586bcd034aa4446974ca0b88`  
+		Last Modified: Sat, 26 Dec 2026 23:05:44 GMT  
 		Size: 876.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:19.0` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:662a91c45d380810e135d8c55917dd8998c65fdb8a7f403ebe6a17284143043c
+$ docker pull odoo@sha256:94a91f772c55d2507d1e53b26cc1a3cc7ac37308770da50021b18556e3991526
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.3 MB (53252404 bytes)**  
+-	Total Size: **53.3 MB (53297919 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7fe443f8c1a85eb727deb24bba15af0d21a09bfb492cabb5786ee44a97f2c545`
+-	Image ID: `sha256:b21a2a8e34e64d5ae617e917755a0fd38360bac58683c0f713334dcd6bdf8ccd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:07baf34f469c5d5692811a170fffdd386dac81c89a102f50815791c3427054c9`  
-		Last Modified: Wed, 16 Dec 2026 02:55:48 GMT  
-		Size: 53.2 MB (53225055 bytes)  
+	-	`sha256:3cec24ea5f3d83df731b01de9d28a0906d384ecde755d3646fbe6cfcd5705c4c`  
+		Last Modified: Sat, 26 Dec 2026 23:05:44 GMT  
+		Size: 53.3 MB (53270570 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:92aa76e64840b036caedf8175e92c2ad12e17ee31248f3f672ee10381696752e`  
-		Last Modified: Wed, 16 Dec 2026 02:55:44 GMT  
+	-	`sha256:6fd3f1b6976fee50634b3c6ab2bc10e817787584c334e5d039d10b81a5cde0ba`  
+		Last Modified: Sat, 26 Dec 2026 23:05:40 GMT  
 		Size: 27.3 KB (27349 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:19.0` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:3e4950ec202e2dc0cd1304429f000de92f621a50e55992f5836e361f7526b79f
+$ docker pull odoo@sha256:44a1af71eafe5cd473d0b4c6d962bd4c69df14c13010a6aae3ce5e79d6259e76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **722.7 MB (722652133 bytes)**  
+-	Total Size: **723.1 MB (723072740 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd225e8f9c9209418162fecd4da6e6da925d5ad27b582ed199110cdb331f7a13`
+-	Image ID: `sha256:056a4d4f8b0fb95a3e3a53f15768bbcbc0c334981d5414ca82ced45d960bb050`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -2017,52 +2017,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=19.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-# Wed, 16 Dec 2026 05:02:36 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
+# Sat, 26 Dec 2026 23:25:44 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:02:37 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:02:37 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:02:38 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:25:46 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 CMD ["odoo"]
 ```
 
@@ -2071,67 +2071,67 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0897d267129e73db47846c5d317926b565cc67b35c1b18390dc793dc93ecebee`  
-		Last Modified: Wed, 16 Dec 2026 05:07:03 GMT  
-		Size: 420.6 MB (420634448 bytes)  
+	-	`sha256:197f15e709d1aeca053ab67ed27adedac3e20104292480ca21c9f88e5fe73e45`  
+		Last Modified: Sat, 26 Dec 2026 23:30:21 GMT  
+		Size: 421.0 MB (421019402 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cfaa619a93b53ac2b43674b5941ef9fe934cf072bdff5b597a3de83c0bd78298`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 718.0 B  
+	-	`sha256:c8a8322e620b89cff02d393db787e39766a9ea6b26c7a9dad9b60d3dc6ad558b`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 717.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4498fe284d6a566be9b38d924de5c341074274add70a04c5c4d06dd5e3e779`  
-		Last Modified: Wed, 16 Dec 2026 05:06:52 GMT  
-		Size: 555.0 B  
+	-	`sha256:27426ba6f07225d19755f723f04f9eae045f851b0d2bedb2c4b0ebce9d41be6a`  
+		Last Modified: Sat, 26 Dec 2026 23:30:10 GMT  
+		Size: 557.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de25c9de4d47f62fde3064f5c67d3abe49371cf75ed25103367dde7fe8d487d3`  
-		Last Modified: Wed, 16 Dec 2026 05:06:52 GMT  
-		Size: 598.0 B  
+	-	`sha256:ce50ceb3f42dd4ddad88864bfdaf85bc0736b0d3237bc083b5b9f11661d2fc36`  
+		Last Modified: Sat, 26 Dec 2026 23:30:10 GMT  
+		Size: 596.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b857670e43b15a0ae40fe5978eb31558433dbbe1f78c55f89b46f8108dfa0ec6`  
-		Last Modified: Wed, 16 Dec 2026 05:06:53 GMT  
-		Size: 876.0 B  
+	-	`sha256:b852a4e860f127f161692608365fa93f75bc85b804f0c50bcd00015117b86636`  
+		Last Modified: Sat, 26 Dec 2026 23:30:11 GMT  
+		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:19.0` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:1c5c57c3b4eb9285c41cbc37e9d68bfaf1c2a91eacc40013a1071e778e8ad08d
+$ docker pull odoo@sha256:b19b6112c36778205d1ae33e42a4f0871ca6f3aef05bb11fe16432125c4f5d24
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.3 MB (53253400 bytes)**  
+-	Total Size: **53.3 MB (53298915 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c145f87714d4dd0bd519ebbb7a8677afff21a211117698844794ad2607dcdf1`
+-	Image ID: `sha256:8f4832a92fff71155495eec03cb06861f558aaaca55b9e88d687d7d17707b697`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b80953999027738aecb7d01480ddb49d738f353d74ce47aa691f3b73c96d860`  
-		Last Modified: Wed, 16 Dec 2026 05:06:53 GMT  
-		Size: 53.2 MB (53226147 bytes)  
+	-	`sha256:ed9c0fd6d4fb9f382c51288d5bc29e4e268a321215139948c2c865cdea7ca92d`  
+		Last Modified: Sat, 26 Dec 2026 23:30:11 GMT  
+		Size: 53.3 MB (53271662 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b21e4c4da5eaf8869f4e2494ee416a8dbb0f3a52073fe987f9b767f57e5f84c4`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
+	-	`sha256:dcb5f301adbb0af70fd9aed62f073f9621e34bef5b39382e9fdd4652b561a143`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
 		Size: 27.3 KB (27253 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `odoo:19.0-20261215`
+## `odoo:19.0-20261223`
 
 ```console
-$ docker pull odoo@sha256:0b0bac1f55c6d36fbad228601eba490ba7ac819d8e08eb8c25221675ebc10de7
+$ docker pull odoo@sha256:ecba90513ed3f4e79e062abd52ce049391a958c2a243084ef12aec2a1d2876e2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2143,16 +2143,16 @@ $ docker pull odoo@sha256:0b0bac1f55c6d36fbad228601eba490ba7ac819d8e08eb8c252216
 	-	linux; ppc64le
 	-	unknown; unknown
 
-### `odoo:19.0-20261215` - linux; amd64
+### `odoo:19.0-20261223` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:739e150d5208139b300cd43133fd7b8520a2d6a8adbe80bc56383422cbfc3f52
+$ docker pull odoo@sha256:08ac084129cd1c26b146134413815016f5f8e54a83e03a4df1f59d3c7c638e40
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **703.6 MB (703611824 bytes)**  
+-	Total Size: **706.5 MB (706474439 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4158e4639bab61ba0b949318c0cdeac71cdf205487a15470496fd70ff410851f`
+-	Image ID: `sha256:c9d9baef7341cee7044a28c0ee1e2f1c7a6ef65afbec82b7780def6f7b2d4cd2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -2168,52 +2168,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:51 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:56 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:53 GMT
+# Sat, 26 Dec 2026 23:00:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:53 GMT
+# Sat, 26 Dec 2026 23:00:50 GMT
 ENV ODOO_VERSION=19.0
-# Wed, 16 Dec 2026 02:50:53 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:53 GMT
-ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-# Wed, 16 Dec 2026 02:52:17 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:00:50 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:50 GMT
+ARG ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
+# Sat, 26 Dec 2026 23:02:16 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:16 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:16 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:02:17 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:18 GMT
+# Sat, 26 Dec 2026 23:02:17 GMT
 CMD ["odoo"]
 ```
 
@@ -2222,73 +2222,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:58cb7f673da81bb94069cf42018ef799119adc063eafca402fb3ed0949c7f84e`  
-		Last Modified: Wed, 16 Dec 2026 02:53:58 GMT  
-		Size: 238.7 MB (238735821 bytes)  
+	-	`sha256:7f3d54f6d4879b277cf17af215536211554ce2e94766b69c6b1e0d092d1420a2`  
+		Last Modified: Sat, 26 Dec 2026 23:04:05 GMT  
+		Size: 238.8 MB (238758861 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:474077cd37d7afb62b7585a5dd30051353a8b530a56c9fd5f60124d1728fd6bd`  
-		Last Modified: Wed, 16 Dec 2026 02:53:50 GMT  
-		Size: 14.2 MB (14228501 bytes)  
+	-	`sha256:8399f75614b2c4ada438fe9ae3d150cc5e75dc6bc61af0995bc31a812b39c034`  
+		Last Modified: Sat, 26 Dec 2026 23:03:56 GMT  
+		Size: 16.7 MB (16675196 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bbfe8274f772ac9b944ea23177877cc8c645c675d324f79369f9c3ea84c77c20`  
-		Last Modified: Wed, 16 Dec 2026 02:53:49 GMT  
-		Size: 883.0 KB (882950 bytes)  
+	-	`sha256:5d53cab4208370c6bf0bc02000f39bc9ca037a5f85a558988f3184ff168edeed`  
+		Last Modified: Sat, 26 Dec 2026 23:03:55 GMT  
+		Size: 886.1 KB (886113 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4eefc09e68075e3198d786bb2c77c3555c0800b6060a22f07e17cd6406ec93`  
-		Last Modified: Wed, 16 Dec 2026 02:54:01 GMT  
-		Size: 420.0 MB (419965981 bytes)  
+	-	`sha256:74eae4375ce485db9db81a8c3aad76a69d3d571014130aaf7074fc10be0ce47b`  
+		Last Modified: Sat, 26 Dec 2026 23:04:08 GMT  
+		Size: 420.4 MB (420355697 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4256a0fdb653baa277a3c58ca008497687816e123f8049749cc6eadf7208bb12`  
-		Last Modified: Wed, 16 Dec 2026 02:53:51 GMT  
-		Size: 717.0 B  
+	-	`sha256:a9d12f6c255a45362fa4ff8dcb70d2c04a3d3591b12a3f8a9c92daadaefaf446`  
+		Last Modified: Sat, 26 Dec 2026 23:03:56 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ad82723c7a703e60a7469630d9a7331b01fc4ed7b47cf14b230fb8e79d3548f`  
-		Last Modified: Wed, 16 Dec 2026 02:53:52 GMT  
-		Size: 556.0 B  
+	-	`sha256:cdd4a30bfddabb78c1dc6c14bd3458e25793e3809dbfbeed0d310226ef079106`  
+		Last Modified: Sat, 26 Dec 2026 23:03:58 GMT  
+		Size: 555.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39fc5a9d369df6d4741a3c48ee1596eb8e5aac17a6df2465eb0c8bbf924da2cd`  
-		Last Modified: Wed, 16 Dec 2026 02:53:52 GMT  
-		Size: 595.0 B  
+	-	`sha256:713183dd2c5fe352b99f762c74110dfe673c4557fed02567c1aed155e2d0b816`  
+		Last Modified: Sat, 26 Dec 2026 23:03:58 GMT  
+		Size: 598.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:72b98704875a4c108d0cdfba6e2d2f41cf6eb7a46db5e29b8eaddf42b6c5c75d`  
-		Last Modified: Wed, 16 Dec 2026 02:53:53 GMT  
+	-	`sha256:6330769134ff8bde49989de83e5c94a48fae84004f607cae462197b98943d579`  
+		Last Modified: Sat, 26 Dec 2026 23:03:59 GMT  
 		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `odoo:19.0-20261215` - unknown; unknown
+### `odoo:19.0-20261223` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:c7720ffa9ae07e3a8deea24934badbe3ba945d1a369a93fa06d0510fc1ecea46
+$ docker pull odoo@sha256:eceedbc573b078a0495208d927e0e45cf6e4bccf3a582773f560fe47542135eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.2 MB (53244980 bytes)**  
+-	Total Size: **53.3 MB (53290495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:81ba8d95dacd6d0c599fad64fe99468f8bcf4ca02990f5e5707b6eee987e30ba`
+-	Image ID: `sha256:e583b5dbde1b349fb41dae42670aaed19e9520ca2204accf434b13a34707f6bd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a3fd8a7e9bd8c7cc8136dd8a0b03acadbe690dee5846be230a79f4f507fa9b1c`  
-		Last Modified: Wed, 16 Dec 2026 02:53:52 GMT  
-		Size: 53.2 MB (53217783 bytes)  
+	-	`sha256:c41a1dbdb5495d4708aa20fd1e13f3f6ec5aa7e27146e9996dc333a9958cbc1c`  
+		Last Modified: Sat, 26 Dec 2026 23:03:58 GMT  
+		Size: 53.3 MB (53263298 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8f1fda75c97e87e9e565a101602154ad3557e0bd40fb1361fa4d8aeca0ca4949`  
-		Last Modified: Wed, 16 Dec 2026 02:53:49 GMT  
+	-	`sha256:03a04917885bfb14b970ec280b020abddadbc8988e9259d0eee5ebe164f9503b`  
+		Last Modified: Sat, 26 Dec 2026 23:03:55 GMT  
 		Size: 27.2 KB (27197 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `odoo:19.0-20261215` - linux; arm64 variant v8
+### `odoo:19.0-20261223` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:d9bb2d5f36af5168599bd3b20686b31ab0cae5a43a24d2800464310749ce7f09
+$ docker pull odoo@sha256:a8cf0d89a85c87ae374dfba2f43f3d3c55a5937cca06125f46b000df0d97315e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **700.1 MB (700096999 bytes)**  
+-	Total Size: **702.9 MB (702917829 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cdebc30ac183146be52153d152367bc4b70497e0b671b070666d9ea7182df3d8`
+-	Image ID: `sha256:1f46bd3c2d6748172919464e550504d839038760fe5eb1050c2590442e434772`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -2304,52 +2304,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:22 GMT
+# Sat, 26 Dec 2026 22:59:39 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENV ODOO_VERSION=19.0
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-# Wed, 16 Dec 2026 02:53:53 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:02:23 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:23 GMT
+ARG ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
+# Sat, 26 Dec 2026 23:03:55 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:03:55 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:53 GMT
+# Sat, 26 Dec 2026 23:03:55 GMT
 CMD ["odoo"]
 ```
 
@@ -2358,73 +2358,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a00d858a3f9fdd92a9bcf315a4cbc0ec3e77f9ddb33756d47ef6a3cb8e2db3e0`  
-		Last Modified: Wed, 16 Dec 2026 02:55:53 GMT  
-		Size: 236.2 MB (236199295 bytes)  
+	-	`sha256:21d6feecf29ab086437234d20a681826f607211c2661d5f4ed904489c3ec3750`  
+		Last Modified: Sat, 26 Dec 2026 23:05:49 GMT  
+		Size: 236.2 MB (236226834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2cbb8a0cb70a730da764fb5d71d13a38de0c39b4ff444d7f75c067216368620e`  
-		Last Modified: Wed, 16 Dec 2026 02:55:46 GMT  
-		Size: 14.2 MB (14206320 bytes)  
+	-	`sha256:38ac58040dcb4e00a7a2d8a48b55b39866622966f78161315c558a8517037258`  
+		Last Modified: Sat, 26 Dec 2026 23:05:42 GMT  
+		Size: 16.6 MB (16620190 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a2d8dab307c6495b80fdb4955fa23b17cc3b4cfc11e6c39a04610ad61d5675a`  
-		Last Modified: Wed, 16 Dec 2026 02:55:44 GMT  
-		Size: 883.0 KB (882992 bytes)  
+	-	`sha256:1868a11688d03079d9ab444381753f5a3e617b9d55950c9782b426832051deb4`  
+		Last Modified: Sat, 26 Dec 2026 23:05:40 GMT  
+		Size: 886.1 KB (886057 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78c2378d1f25a773936908bd1fcc733cfc41d9fa5b2e88607d520007b3b1c6dc`  
-		Last Modified: Wed, 16 Dec 2026 02:55:56 GMT  
-		Size: 419.8 MB (419837929 bytes)  
+	-	`sha256:3eedca5e54c8694a604501c6ec263678adacdc493f2d2e5034a474d78ed19e1e`  
+		Last Modified: Sat, 26 Dec 2026 23:05:52 GMT  
+		Size: 420.2 MB (420214292 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39661217e7d728c3df714faf450ecba8f203b2a34365a85a97bd012d94465b56`  
-		Last Modified: Wed, 16 Dec 2026 02:55:46 GMT  
-		Size: 717.0 B  
+	-	`sha256:91c2c5f95eda872447b5e44b52e4336ed024eb945113db85615fe781edd7efa4`  
+		Last Modified: Sat, 26 Dec 2026 23:05:42 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c73754d48002134ec53f82a367d39611b50e482538177b5da6e6ef1a9602e0a`  
-		Last Modified: Wed, 16 Dec 2026 02:55:47 GMT  
-		Size: 557.0 B  
+	-	`sha256:0bbf4c4a724c31507c7e2931b0691e7d4259ee953f87247184ab605b9cbd1ced`  
+		Last Modified: Sat, 26 Dec 2026 23:05:43 GMT  
+		Size: 554.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f200c0e563f094e063b5ac606adcddab23e135652feb01bef40f2851d7a8a10`  
-		Last Modified: Wed, 16 Dec 2026 02:55:47 GMT  
-		Size: 597.0 B  
+	-	`sha256:b3d3fe28a5ef5ba94f2b43b852c5b5f9c79cd0186288bcba3f971f02f80b920d`  
+		Last Modified: Sat, 26 Dec 2026 23:05:43 GMT  
+		Size: 594.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2dcb6743aac05ba9b17286c65791bef250626086ddb9894e382baeb0986eaa82`  
-		Last Modified: Wed, 16 Dec 2026 02:55:48 GMT  
+	-	`sha256:ec754976fe679b165b07dcd6fa24f284f63967cc586bcd034aa4446974ca0b88`  
+		Last Modified: Sat, 26 Dec 2026 23:05:44 GMT  
 		Size: 876.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `odoo:19.0-20261215` - unknown; unknown
+### `odoo:19.0-20261223` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:662a91c45d380810e135d8c55917dd8998c65fdb8a7f403ebe6a17284143043c
+$ docker pull odoo@sha256:94a91f772c55d2507d1e53b26cc1a3cc7ac37308770da50021b18556e3991526
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.3 MB (53252404 bytes)**  
+-	Total Size: **53.3 MB (53297919 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7fe443f8c1a85eb727deb24bba15af0d21a09bfb492cabb5786ee44a97f2c545`
+-	Image ID: `sha256:b21a2a8e34e64d5ae617e917755a0fd38360bac58683c0f713334dcd6bdf8ccd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:07baf34f469c5d5692811a170fffdd386dac81c89a102f50815791c3427054c9`  
-		Last Modified: Wed, 16 Dec 2026 02:55:48 GMT  
-		Size: 53.2 MB (53225055 bytes)  
+	-	`sha256:3cec24ea5f3d83df731b01de9d28a0906d384ecde755d3646fbe6cfcd5705c4c`  
+		Last Modified: Sat, 26 Dec 2026 23:05:44 GMT  
+		Size: 53.3 MB (53270570 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:92aa76e64840b036caedf8175e92c2ad12e17ee31248f3f672ee10381696752e`  
-		Last Modified: Wed, 16 Dec 2026 02:55:44 GMT  
+	-	`sha256:6fd3f1b6976fee50634b3c6ab2bc10e817787584c334e5d039d10b81a5cde0ba`  
+		Last Modified: Sat, 26 Dec 2026 23:05:40 GMT  
 		Size: 27.3 KB (27349 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `odoo:19.0-20261215` - linux; ppc64le
+### `odoo:19.0-20261223` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:3e4950ec202e2dc0cd1304429f000de92f621a50e55992f5836e361f7526b79f
+$ docker pull odoo@sha256:44a1af71eafe5cd473d0b4c6d962bd4c69df14c13010a6aae3ce5e79d6259e76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **722.7 MB (722652133 bytes)**  
+-	Total Size: **723.1 MB (723072740 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd225e8f9c9209418162fecd4da6e6da925d5ad27b582ed199110cdb331f7a13`
+-	Image ID: `sha256:056a4d4f8b0fb95a3e3a53f15768bbcbc0c334981d5414ca82ced45d960bb050`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -2440,52 +2440,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=19.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-# Wed, 16 Dec 2026 05:02:36 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
+# Sat, 26 Dec 2026 23:25:44 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:02:37 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:02:37 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:02:38 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
+# Sat, 26 Dec 2026 23:25:46 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=b3b2c02bc7268a096bcbb946ec6608c04a833376
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:02:38 GMT
+# Sat, 26 Dec 2026 23:25:46 GMT
 CMD ["odoo"]
 ```
 
@@ -2494,67 +2494,67 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0897d267129e73db47846c5d317926b565cc67b35c1b18390dc793dc93ecebee`  
-		Last Modified: Wed, 16 Dec 2026 05:07:03 GMT  
-		Size: 420.6 MB (420634448 bytes)  
+	-	`sha256:197f15e709d1aeca053ab67ed27adedac3e20104292480ca21c9f88e5fe73e45`  
+		Last Modified: Sat, 26 Dec 2026 23:30:21 GMT  
+		Size: 421.0 MB (421019402 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cfaa619a93b53ac2b43674b5941ef9fe934cf072bdff5b597a3de83c0bd78298`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 718.0 B  
+	-	`sha256:c8a8322e620b89cff02d393db787e39766a9ea6b26c7a9dad9b60d3dc6ad558b`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 717.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4498fe284d6a566be9b38d924de5c341074274add70a04c5c4d06dd5e3e779`  
-		Last Modified: Wed, 16 Dec 2026 05:06:52 GMT  
-		Size: 555.0 B  
+	-	`sha256:27426ba6f07225d19755f723f04f9eae045f851b0d2bedb2c4b0ebce9d41be6a`  
+		Last Modified: Sat, 26 Dec 2026 23:30:10 GMT  
+		Size: 557.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de25c9de4d47f62fde3064f5c67d3abe49371cf75ed25103367dde7fe8d487d3`  
-		Last Modified: Wed, 16 Dec 2026 05:06:52 GMT  
-		Size: 598.0 B  
+	-	`sha256:ce50ceb3f42dd4ddad88864bfdaf85bc0736b0d3237bc083b5b9f11661d2fc36`  
+		Last Modified: Sat, 26 Dec 2026 23:30:10 GMT  
+		Size: 596.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b857670e43b15a0ae40fe5978eb31558433dbbe1f78c55f89b46f8108dfa0ec6`  
-		Last Modified: Wed, 16 Dec 2026 05:06:53 GMT  
-		Size: 876.0 B  
+	-	`sha256:b852a4e860f127f161692608365fa93f75bc85b804f0c50bcd00015117b86636`  
+		Last Modified: Sat, 26 Dec 2026 23:30:11 GMT  
+		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `odoo:19.0-20261215` - unknown; unknown
+### `odoo:19.0-20261223` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:1c5c57c3b4eb9285c41cbc37e9d68bfaf1c2a91eacc40013a1071e778e8ad08d
+$ docker pull odoo@sha256:b19b6112c36778205d1ae33e42a4f0871ca6f3aef05bb11fe16432125c4f5d24
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.3 MB (53253400 bytes)**  
+-	Total Size: **53.3 MB (53298915 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c145f87714d4dd0bd519ebbb7a8677afff21a211117698844794ad2607dcdf1`
+-	Image ID: `sha256:8f4832a92fff71155495eec03cb06861f558aaaca55b9e88d687d7d17707b697`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b80953999027738aecb7d01480ddb49d738f353d74ce47aa691f3b73c96d860`  
-		Last Modified: Wed, 16 Dec 2026 05:06:53 GMT  
-		Size: 53.2 MB (53226147 bytes)  
+	-	`sha256:ed9c0fd6d4fb9f382c51288d5bc29e4e268a321215139948c2c865cdea7ca92d`  
+		Last Modified: Sat, 26 Dec 2026 23:30:11 GMT  
+		Size: 53.3 MB (53271662 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b21e4c4da5eaf8869f4e2494ee416a8dbb0f3a52073fe987f9b767f57e5f84c4`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
+	-	`sha256:dcb5f301adbb0af70fd9aed62f073f9621e34bef5b39382e9fdd4652b561a143`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
 		Size: 27.3 KB (27253 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `odoo:20`
 
 ```console
-$ docker pull odoo@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9c49ff5dea3a805c0f614d0655
+$ docker pull odoo@sha256:839a056252415d56c130ac520c2fdb0cca2d851ad6c9d5f5eccce94f047aa5be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2569,13 +2569,13 @@ $ docker pull odoo@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9c49ff5dea3a805c
 ### `odoo:20` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:fe3c4dbcd6d6c299103ad9b1c10ef8c309e6faf8b537c1ad7a7a7c6754451fa7
+$ docker pull odoo@sha256:ca8446e1fd474bce0717722c55eb063f1de77f488e9dd02cdfd0b6a87c952fbd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **815.1 MB (815087256 bytes)**  
+-	Total Size: **818.4 MB (818424308 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44b1c5158943d61c44f71375a8606aa8867ca54d025289f5cff2eba3c1b654d5`
+-	Image ID: `sha256:30076cf31403b3373088ad114be716a0eccc6f83bb0654ad31bcc88879821969`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -2591,52 +2591,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:58 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:56 GMT
+# Sat, 26 Dec 2026 23:00:52 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:56 GMT
+# Sat, 26 Dec 2026 23:00:52 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 02:50:56 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:56 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 02:52:29 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:00:52 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:52 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:02:22 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:02:23 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 CMD ["odoo"]
 ```
 
@@ -2645,73 +2645,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b946330e8e8f7942b4a4c05a07ccdc7ae01d10c6f5dcd0fa5e9eaf3a1ed3f2bc`  
-		Last Modified: Wed, 16 Dec 2026 02:54:31 GMT  
-		Size: 238.7 MB (238736063 bytes)  
+	-	`sha256:ae8bd362a6879097c6d7c4fd45bf079e635a99cb44760cf56a365fa344d9d99d`  
+		Last Modified: Sat, 26 Dec 2026 23:04:23 GMT  
+		Size: 238.8 MB (238758726 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a37e0a8b7662957cc8287a5a794fa836ae21c2c7a04abeb8097c26a59fd9cc4`  
-		Last Modified: Wed, 16 Dec 2026 02:54:22 GMT  
-		Size: 14.2 MB (14228450 bytes)  
+	-	`sha256:37db5fe7e2b0d5e3c5f36314c8e29aa792ea589caea35c5e24c7e49c440f4cb7`  
+		Last Modified: Sat, 26 Dec 2026 23:04:15 GMT  
+		Size: 16.7 MB (16675165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:179bcfa35161d76f79bc1c8cfaa0912ff80f5da757c442c61d5899205148f8ad`  
-		Last Modified: Wed, 16 Dec 2026 02:54:21 GMT  
-		Size: 883.0 KB (883011 bytes)  
+	-	`sha256:6b729b78cc2e484b9214e771046f7dc1552562d553b97d3d95159447bb1bbcee`  
+		Last Modified: Sat, 26 Dec 2026 23:04:14 GMT  
+		Size: 886.1 KB (886125 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec21922c11860a7f0f5d2c85698c1aae9e56f20addb4633ecf49586e293204c3`  
-		Last Modified: Wed, 16 Dec 2026 02:54:36 GMT  
-		Size: 531.4 MB (531441142 bytes)  
+	-	`sha256:61cbbc75c71b8dd0a448d2eacad2a14ffab1e7d2c89f342b55b33f1091e4b7ea`  
+		Last Modified: Sat, 26 Dec 2026 23:04:28 GMT  
+		Size: 532.3 MB (532305700 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9690937ed001fac39699cd975b2ee500542b91471aaf85c60e0506acb0988196`  
-		Last Modified: Wed, 16 Dec 2026 02:54:22 GMT  
+	-	`sha256:22329c1c02fb9315fbf12b59b76c72373e4587399d5f5191b9c77d8c028232c4`  
+		Last Modified: Sat, 26 Dec 2026 23:04:15 GMT  
 		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b720ee341fd7d37b4e50fb87a477aa04368d4b537cb1f421d7c4e530033fd2c3`  
-		Last Modified: Wed, 16 Dec 2026 02:54:23 GMT  
+	-	`sha256:1d83a845260a29ff4c9eadcc7ad5b7083c49dd60c9ff9e0c0305fcc644bf9e1e`  
+		Last Modified: Sat, 26 Dec 2026 23:04:17 GMT  
 		Size: 567.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbce11315fbfc75f7888fdc9e495b7bbf448e00ba39306199efa24ab6e8236c0`  
-		Last Modified: Wed, 16 Dec 2026 02:54:24 GMT  
+	-	`sha256:5246416971a6cb5931a3ce538127bbb8b1b9f476a35cfb1301dfa9b4cae35330`  
+		Last Modified: Sat, 26 Dec 2026 23:04:17 GMT  
 		Size: 606.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:268b389b6d794a1137561080f94642cda4f46342dc9fb42815499d8d016f7ed2`  
-		Last Modified: Wed, 16 Dec 2026 02:54:25 GMT  
-		Size: 876.0 B  
+	-	`sha256:b610d176095a3d6557cef3db3b30ad439a1bdbe3fcff4f44c29fea9d3fccc897`  
+		Last Modified: Sat, 26 Dec 2026 23:04:18 GMT  
+		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:20` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:fd28e5dc29542c12e6c12675ed084ce014f8ada8fb75767de48029a588d6e656
+$ docker pull odoo@sha256:3e7398efa89e64da42221ce6d55e952c26b4d387318af123f7c5bb03d331ef6b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56630263 bytes)**  
+-	Total Size: **56.7 MB (56732678 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4bf989a1bf7c713813b52b698226c5979f7562a354507e41b6c377e11802975d`
+-	Image ID: `sha256:c9bf044f494979ce925f65177500ab42b201074c239acde9edc2cacf41711d4b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1eae476a6ea9ecc99b094bcd7c09d962b3d9d0ee75fd61015e902b4e6bd0d11`  
-		Last Modified: Wed, 16 Dec 2026 02:54:25 GMT  
-		Size: 56.6 MB (56602772 bytes)  
+	-	`sha256:1af513634000b7f195a192475beeff819411ad811ff7832cfdef053eecab64e7`  
+		Last Modified: Sat, 26 Dec 2026 23:04:18 GMT  
+		Size: 56.7 MB (56705187 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce405c2c9f060427954fa11f5fe50c355caef977a676dea6e43a0fcb7f5cc2db`  
-		Last Modified: Wed, 16 Dec 2026 02:54:21 GMT  
+	-	`sha256:25319b5a79ecb15bec8249ddea256db3d08d40718cc96ac56e649b4901d1545a`  
+		Last Modified: Sat, 26 Dec 2026 23:04:14 GMT  
 		Size: 27.5 KB (27491 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:20` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:7b224829fe7e9f4097fc4ee50d5fb4e8c4b9b5d8f5c4fcf06b683a8e40ede320
+$ docker pull odoo@sha256:43bf5ab3110073c10c42846589e0221e5ef130021919533f80f0abcbcd7db4b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **811.6 MB (811556501 bytes)**  
+-	Total Size: **814.9 MB (814876221 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c7c71cd564a40a88ecb6a22e97463d1d70b93e502f3cb0449958ca13c0e92e9c`
+-	Image ID: `sha256:5da64f49d237a7414163d5f064ff8fb1a90edd9e8588ac2aee68238b962d9de2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -2727,52 +2727,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:22 GMT
+# Sat, 26 Dec 2026 22:59:40 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:26 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:26 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 02:53:56 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:02:26 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:26 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:04:02 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:56 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:56 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:04:03 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 CMD ["odoo"]
 ```
 
@@ -2781,73 +2781,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2ed4ec6462c5d6249b3bcf51e501f35e09bc2936828a3e040afb4a80d3606f0f`  
-		Last Modified: Wed, 16 Dec 2026 02:56:16 GMT  
-		Size: 236.2 MB (236200060 bytes)  
+	-	`sha256:c16af4b6d25f2b3cf1dd5b78c2fc2afd6f4a930056dedd33b9029ced5105101e`  
+		Last Modified: Sat, 26 Dec 2026 23:06:38 GMT  
+		Size: 236.2 MB (236227522 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:543cd4b1ca9baf11452736a1ded9235f85586369d1e42d6cc5608d468392697d`  
-		Last Modified: Wed, 16 Dec 2026 02:56:07 GMT  
-		Size: 14.2 MB (14206279 bytes)  
+	-	`sha256:b4f2f364c9c88de722f63ef0d0f3cc3dada7f4679d4185cb212d4b199a16f69b`  
+		Last Modified: Sat, 26 Dec 2026 23:06:31 GMT  
+		Size: 16.6 MB (16620197 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de558d05f5159fbb41b65ef369a974f61cd523422690f0a0e3a28911e41563d3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:06 GMT  
-		Size: 883.0 KB (883042 bytes)  
+	-	`sha256:6c590b1190449dd8a05aed5c0d7b7d13a355faf2b482424e2dc8375f64bb1827`  
+		Last Modified: Sat, 26 Dec 2026 23:06:30 GMT  
+		Size: 886.1 KB (886131 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7911bde1b26f2b7d116b82c0fcf019da0185a21fe81aaae0d4738f4dcf359c3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:24 GMT  
-		Size: 531.3 MB (531296636 bytes)  
+	-	`sha256:82a68b162422a1daf2e4807a759f75afdabd96b9306fe9dc2083e2cad05bd259`  
+		Last Modified: Sat, 26 Dec 2026 23:06:43 GMT  
+		Size: 532.2 MB (532171892 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dead6a5ffb90e3eaadd3d578d8ba9c02198c4bd268a320f4b6d7e5c8a3bb8851`  
-		Last Modified: Wed, 16 Dec 2026 02:56:07 GMT  
-		Size: 717.0 B  
+	-	`sha256:733073bdb8e555e8d2f2d9d7447e3b1f971e8380bca36a0ac14ad83dde9a772c`  
+		Last Modified: Sat, 26 Dec 2026 23:06:31 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b505e88b0294d2e0e6ed7f39affe1805645aff95c3a9edd92de7e6ffbb445bc0`  
-		Last Modified: Wed, 16 Dec 2026 02:56:08 GMT  
-		Size: 566.0 B  
+	-	`sha256:5a642edc2fb6ede7da9c8c301c1037cfbfacc93af6dcf09a3c66b325b0527ea7`  
+		Last Modified: Sat, 26 Dec 2026 23:06:32 GMT  
+		Size: 565.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05b2cd9669aca09fb6b1635d787433f6c1d98d988066fb7a0133af530694845b`  
-		Last Modified: Wed, 16 Dec 2026 02:56:08 GMT  
-		Size: 609.0 B  
+	-	`sha256:67228c42ff90f31b3203019ba54b23f74ca6f2973ae7f70be63ba0ffdb7c57ed`  
+		Last Modified: Sat, 26 Dec 2026 23:06:33 GMT  
+		Size: 605.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2dfa481ebc26166df7b9c86b09d285c6a8082c2037d8b0b8c676606f23db6ef4`  
-		Last Modified: Wed, 16 Dec 2026 02:56:10 GMT  
-		Size: 876.0 B  
+	-	`sha256:223e38dee2624a8f8169949c722e545b77169f631bfa49071ff0c2f416aee9e2`  
+		Last Modified: Sat, 26 Dec 2026 23:06:34 GMT  
+		Size: 877.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:20` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:640bb5bccc2138ee2efaaef8971c9b3b2ebe0de9d85c15b9b7a32471339cd17f
+$ docker pull odoo@sha256:88a3d14ff03939f08d81f6f78173fff28be1f49b19e12cd8677f6c87c87e7794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56637711 bytes)**  
+-	Total Size: **56.7 MB (56740126 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9378cecca2b18fc42b0bd91244483957c3fae4aec98b0857c8beaba2e59783c3`
+-	Image ID: `sha256:e281ec43f32f1532a1fc322467f5be59723ea6ba5be22cc4ba8b37af1f45cc01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:863dbfc6d95e81b523d5459de216ac55d82caa7543f461bbd960bdc13e5a0b0c`  
-		Last Modified: Wed, 16 Dec 2026 02:56:09 GMT  
-		Size: 56.6 MB (56610056 bytes)  
+	-	`sha256:0917cce390189009a0896712331aef2fdcbff8f24e77e0d61666e8ec4180611a`  
+		Last Modified: Sat, 26 Dec 2026 23:06:33 GMT  
+		Size: 56.7 MB (56712471 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aefc951dfa1c4923a43981e66ea7c8223aecd6c1082d36124bbc8cb993d9eeb3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:06 GMT  
+	-	`sha256:4a6d3b5cda2ec8de24894f4f086af8528fa2e0bb91ab1c52fe5652a4622dda17`  
+		Last Modified: Sat, 26 Dec 2026 23:06:30 GMT  
 		Size: 27.7 KB (27655 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:20` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:8721a0f80f7f0142a9bda9bd7e3bac383490276c8573b30a222f2838f3ae04fb
+$ docker pull odoo@sha256:5c57ef14045dc80ccd06c0d28978e63953ad9571f2e1581e83084d7bb57fc13a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **834.1 MB (834108691 bytes)**  
+-	Total Size: **835.1 MB (835054855 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9ae3c0e6454d7c4cc38a7d63817b5cf76f104374a513571647ff1cb85c7d2206`
+-	Image ID: `sha256:fe49eed82cc52b47bacc1b2483880c4b85059d771240238a4c52c4ed8213b4e0`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -2863,52 +2863,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 05:02:41 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:25:49 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:50 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:25:51 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 CMD ["odoo"]
 ```
 
@@ -2917,67 +2917,67 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e877da18ff8794dfb07d9419bea8173374831718ec7c5010890faaac40fa174d`  
-		Last Modified: Wed, 16 Dec 2026 05:07:39 GMT  
-		Size: 532.1 MB (532090989 bytes)  
+	-	`sha256:28b34fe80b988a23973b6037db72d271e0e899571269cc47fb04841e1543af32`  
+		Last Modified: Sat, 26 Dec 2026 23:30:52 GMT  
+		Size: 533.0 MB (533001497 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ecfc425cc76f0664b425d262532b0a5f9aa10dd4ed0f5eb3f9ddb5f6d9ace72`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
-		Size: 716.0 B  
+	-	`sha256:ba696cda8b4d678b363d568fa6d26c08a983b1125fd64366d28438299af71409`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
+		Size: 718.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4883dee59caebe0200f96d8f686d167dbd79b206e12335ac9d32224eb87e03f2`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
-		Size: 566.0 B  
+	-	`sha256:1f4f5b50caa5c0b5bd468f1204242b13fc76ce7650fc29adb6867ba609344e8e`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
+		Size: 567.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46563dff4e7ff7b0360cd36b64332098ac0cf62f590abde61ab08ce54d1a0714`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
+	-	`sha256:27809b9541011221930b4977e15f718a13194a8287ed9e5753699654d2e0c6b7`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
 		Size: 606.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bb578b5db570cc96b86c7043ea4ccd4f5ec995aec2ef48ef7cc7cceb13fd4f6`  
-		Last Modified: Wed, 16 Dec 2026 05:07:29 GMT  
-		Size: 876.0 B  
+	-	`sha256:c81faf5c4080ed46a184d98b0d33bfc3e0e80260b917659426fe263c1e2c9c8e`  
+		Last Modified: Sat, 26 Dec 2026 23:30:42 GMT  
+		Size: 877.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:20` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:c219f697d18db52aa5bd7e41af6ea63a278a4f89e3bf209634b166560936989a
+$ docker pull odoo@sha256:eb71b08d8081b7324e413c976bf0b577ff45faf32fb7aeec8a96f584269dcf19
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56638695 bytes)**  
+-	Total Size: **56.7 MB (56741110 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f24f5762c1385acd8f2a4da57b0769d0a756486db5e2e01b073655e3159844b1`
+-	Image ID: `sha256:d45fc4ad24b3e08a2cb7ebf975c35e27efaad303b83c56c6fd7e911711fc69e6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:60cb9177482956189f9c60edc541a0773f092b5fd799ee54f3f1df4b5c87e816`  
-		Last Modified: Wed, 16 Dec 2026 05:07:31 GMT  
-		Size: 56.6 MB (56611142 bytes)  
+	-	`sha256:4e5f445019ed672a0830af7c0ce29233836017f84b388a23624734d4a1427286`  
+		Last Modified: Sat, 26 Dec 2026 23:30:43 GMT  
+		Size: 56.7 MB (56713557 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c2e4e859f7dfc438f08d7cf1fdaf2f6773c9620f0a47de654b61320501053f64`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
+	-	`sha256:ffdd4f6e3ca568222b0003ca08f906a3484852fdbf0fd5a665598c726595b4d7`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
 		Size: 27.6 KB (27553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `odoo:20.0`
 
 ```console
-$ docker pull odoo@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9c49ff5dea3a805c0f614d0655
+$ docker pull odoo@sha256:839a056252415d56c130ac520c2fdb0cca2d851ad6c9d5f5eccce94f047aa5be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2992,13 +2992,13 @@ $ docker pull odoo@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9c49ff5dea3a805c
 ### `odoo:20.0` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:fe3c4dbcd6d6c299103ad9b1c10ef8c309e6faf8b537c1ad7a7a7c6754451fa7
+$ docker pull odoo@sha256:ca8446e1fd474bce0717722c55eb063f1de77f488e9dd02cdfd0b6a87c952fbd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **815.1 MB (815087256 bytes)**  
+-	Total Size: **818.4 MB (818424308 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44b1c5158943d61c44f71375a8606aa8867ca54d025289f5cff2eba3c1b654d5`
+-	Image ID: `sha256:30076cf31403b3373088ad114be716a0eccc6f83bb0654ad31bcc88879821969`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -3014,52 +3014,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:58 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:56 GMT
+# Sat, 26 Dec 2026 23:00:52 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:56 GMT
+# Sat, 26 Dec 2026 23:00:52 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 02:50:56 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:56 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 02:52:29 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:00:52 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:52 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:02:22 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:02:23 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 CMD ["odoo"]
 ```
 
@@ -3068,73 +3068,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b946330e8e8f7942b4a4c05a07ccdc7ae01d10c6f5dcd0fa5e9eaf3a1ed3f2bc`  
-		Last Modified: Wed, 16 Dec 2026 02:54:31 GMT  
-		Size: 238.7 MB (238736063 bytes)  
+	-	`sha256:ae8bd362a6879097c6d7c4fd45bf079e635a99cb44760cf56a365fa344d9d99d`  
+		Last Modified: Sat, 26 Dec 2026 23:04:23 GMT  
+		Size: 238.8 MB (238758726 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a37e0a8b7662957cc8287a5a794fa836ae21c2c7a04abeb8097c26a59fd9cc4`  
-		Last Modified: Wed, 16 Dec 2026 02:54:22 GMT  
-		Size: 14.2 MB (14228450 bytes)  
+	-	`sha256:37db5fe7e2b0d5e3c5f36314c8e29aa792ea589caea35c5e24c7e49c440f4cb7`  
+		Last Modified: Sat, 26 Dec 2026 23:04:15 GMT  
+		Size: 16.7 MB (16675165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:179bcfa35161d76f79bc1c8cfaa0912ff80f5da757c442c61d5899205148f8ad`  
-		Last Modified: Wed, 16 Dec 2026 02:54:21 GMT  
-		Size: 883.0 KB (883011 bytes)  
+	-	`sha256:6b729b78cc2e484b9214e771046f7dc1552562d553b97d3d95159447bb1bbcee`  
+		Last Modified: Sat, 26 Dec 2026 23:04:14 GMT  
+		Size: 886.1 KB (886125 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec21922c11860a7f0f5d2c85698c1aae9e56f20addb4633ecf49586e293204c3`  
-		Last Modified: Wed, 16 Dec 2026 02:54:36 GMT  
-		Size: 531.4 MB (531441142 bytes)  
+	-	`sha256:61cbbc75c71b8dd0a448d2eacad2a14ffab1e7d2c89f342b55b33f1091e4b7ea`  
+		Last Modified: Sat, 26 Dec 2026 23:04:28 GMT  
+		Size: 532.3 MB (532305700 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9690937ed001fac39699cd975b2ee500542b91471aaf85c60e0506acb0988196`  
-		Last Modified: Wed, 16 Dec 2026 02:54:22 GMT  
+	-	`sha256:22329c1c02fb9315fbf12b59b76c72373e4587399d5f5191b9c77d8c028232c4`  
+		Last Modified: Sat, 26 Dec 2026 23:04:15 GMT  
 		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b720ee341fd7d37b4e50fb87a477aa04368d4b537cb1f421d7c4e530033fd2c3`  
-		Last Modified: Wed, 16 Dec 2026 02:54:23 GMT  
+	-	`sha256:1d83a845260a29ff4c9eadcc7ad5b7083c49dd60c9ff9e0c0305fcc644bf9e1e`  
+		Last Modified: Sat, 26 Dec 2026 23:04:17 GMT  
 		Size: 567.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbce11315fbfc75f7888fdc9e495b7bbf448e00ba39306199efa24ab6e8236c0`  
-		Last Modified: Wed, 16 Dec 2026 02:54:24 GMT  
+	-	`sha256:5246416971a6cb5931a3ce538127bbb8b1b9f476a35cfb1301dfa9b4cae35330`  
+		Last Modified: Sat, 26 Dec 2026 23:04:17 GMT  
 		Size: 606.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:268b389b6d794a1137561080f94642cda4f46342dc9fb42815499d8d016f7ed2`  
-		Last Modified: Wed, 16 Dec 2026 02:54:25 GMT  
-		Size: 876.0 B  
+	-	`sha256:b610d176095a3d6557cef3db3b30ad439a1bdbe3fcff4f44c29fea9d3fccc897`  
+		Last Modified: Sat, 26 Dec 2026 23:04:18 GMT  
+		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:20.0` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:fd28e5dc29542c12e6c12675ed084ce014f8ada8fb75767de48029a588d6e656
+$ docker pull odoo@sha256:3e7398efa89e64da42221ce6d55e952c26b4d387318af123f7c5bb03d331ef6b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56630263 bytes)**  
+-	Total Size: **56.7 MB (56732678 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4bf989a1bf7c713813b52b698226c5979f7562a354507e41b6c377e11802975d`
+-	Image ID: `sha256:c9bf044f494979ce925f65177500ab42b201074c239acde9edc2cacf41711d4b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1eae476a6ea9ecc99b094bcd7c09d962b3d9d0ee75fd61015e902b4e6bd0d11`  
-		Last Modified: Wed, 16 Dec 2026 02:54:25 GMT  
-		Size: 56.6 MB (56602772 bytes)  
+	-	`sha256:1af513634000b7f195a192475beeff819411ad811ff7832cfdef053eecab64e7`  
+		Last Modified: Sat, 26 Dec 2026 23:04:18 GMT  
+		Size: 56.7 MB (56705187 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce405c2c9f060427954fa11f5fe50c355caef977a676dea6e43a0fcb7f5cc2db`  
-		Last Modified: Wed, 16 Dec 2026 02:54:21 GMT  
+	-	`sha256:25319b5a79ecb15bec8249ddea256db3d08d40718cc96ac56e649b4901d1545a`  
+		Last Modified: Sat, 26 Dec 2026 23:04:14 GMT  
 		Size: 27.5 KB (27491 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:20.0` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:7b224829fe7e9f4097fc4ee50d5fb4e8c4b9b5d8f5c4fcf06b683a8e40ede320
+$ docker pull odoo@sha256:43bf5ab3110073c10c42846589e0221e5ef130021919533f80f0abcbcd7db4b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **811.6 MB (811556501 bytes)**  
+-	Total Size: **814.9 MB (814876221 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c7c71cd564a40a88ecb6a22e97463d1d70b93e502f3cb0449958ca13c0e92e9c`
+-	Image ID: `sha256:5da64f49d237a7414163d5f064ff8fb1a90edd9e8588ac2aee68238b962d9de2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -3150,52 +3150,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:22 GMT
+# Sat, 26 Dec 2026 22:59:40 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:26 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:26 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 02:53:56 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:02:26 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:26 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:04:02 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:56 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:56 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:04:03 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 CMD ["odoo"]
 ```
 
@@ -3204,73 +3204,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2ed4ec6462c5d6249b3bcf51e501f35e09bc2936828a3e040afb4a80d3606f0f`  
-		Last Modified: Wed, 16 Dec 2026 02:56:16 GMT  
-		Size: 236.2 MB (236200060 bytes)  
+	-	`sha256:c16af4b6d25f2b3cf1dd5b78c2fc2afd6f4a930056dedd33b9029ced5105101e`  
+		Last Modified: Sat, 26 Dec 2026 23:06:38 GMT  
+		Size: 236.2 MB (236227522 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:543cd4b1ca9baf11452736a1ded9235f85586369d1e42d6cc5608d468392697d`  
-		Last Modified: Wed, 16 Dec 2026 02:56:07 GMT  
-		Size: 14.2 MB (14206279 bytes)  
+	-	`sha256:b4f2f364c9c88de722f63ef0d0f3cc3dada7f4679d4185cb212d4b199a16f69b`  
+		Last Modified: Sat, 26 Dec 2026 23:06:31 GMT  
+		Size: 16.6 MB (16620197 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de558d05f5159fbb41b65ef369a974f61cd523422690f0a0e3a28911e41563d3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:06 GMT  
-		Size: 883.0 KB (883042 bytes)  
+	-	`sha256:6c590b1190449dd8a05aed5c0d7b7d13a355faf2b482424e2dc8375f64bb1827`  
+		Last Modified: Sat, 26 Dec 2026 23:06:30 GMT  
+		Size: 886.1 KB (886131 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7911bde1b26f2b7d116b82c0fcf019da0185a21fe81aaae0d4738f4dcf359c3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:24 GMT  
-		Size: 531.3 MB (531296636 bytes)  
+	-	`sha256:82a68b162422a1daf2e4807a759f75afdabd96b9306fe9dc2083e2cad05bd259`  
+		Last Modified: Sat, 26 Dec 2026 23:06:43 GMT  
+		Size: 532.2 MB (532171892 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dead6a5ffb90e3eaadd3d578d8ba9c02198c4bd268a320f4b6d7e5c8a3bb8851`  
-		Last Modified: Wed, 16 Dec 2026 02:56:07 GMT  
-		Size: 717.0 B  
+	-	`sha256:733073bdb8e555e8d2f2d9d7447e3b1f971e8380bca36a0ac14ad83dde9a772c`  
+		Last Modified: Sat, 26 Dec 2026 23:06:31 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b505e88b0294d2e0e6ed7f39affe1805645aff95c3a9edd92de7e6ffbb445bc0`  
-		Last Modified: Wed, 16 Dec 2026 02:56:08 GMT  
-		Size: 566.0 B  
+	-	`sha256:5a642edc2fb6ede7da9c8c301c1037cfbfacc93af6dcf09a3c66b325b0527ea7`  
+		Last Modified: Sat, 26 Dec 2026 23:06:32 GMT  
+		Size: 565.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05b2cd9669aca09fb6b1635d787433f6c1d98d988066fb7a0133af530694845b`  
-		Last Modified: Wed, 16 Dec 2026 02:56:08 GMT  
-		Size: 609.0 B  
+	-	`sha256:67228c42ff90f31b3203019ba54b23f74ca6f2973ae7f70be63ba0ffdb7c57ed`  
+		Last Modified: Sat, 26 Dec 2026 23:06:33 GMT  
+		Size: 605.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2dfa481ebc26166df7b9c86b09d285c6a8082c2037d8b0b8c676606f23db6ef4`  
-		Last Modified: Wed, 16 Dec 2026 02:56:10 GMT  
-		Size: 876.0 B  
+	-	`sha256:223e38dee2624a8f8169949c722e545b77169f631bfa49071ff0c2f416aee9e2`  
+		Last Modified: Sat, 26 Dec 2026 23:06:34 GMT  
+		Size: 877.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:20.0` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:640bb5bccc2138ee2efaaef8971c9b3b2ebe0de9d85c15b9b7a32471339cd17f
+$ docker pull odoo@sha256:88a3d14ff03939f08d81f6f78173fff28be1f49b19e12cd8677f6c87c87e7794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56637711 bytes)**  
+-	Total Size: **56.7 MB (56740126 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9378cecca2b18fc42b0bd91244483957c3fae4aec98b0857c8beaba2e59783c3`
+-	Image ID: `sha256:e281ec43f32f1532a1fc322467f5be59723ea6ba5be22cc4ba8b37af1f45cc01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:863dbfc6d95e81b523d5459de216ac55d82caa7543f461bbd960bdc13e5a0b0c`  
-		Last Modified: Wed, 16 Dec 2026 02:56:09 GMT  
-		Size: 56.6 MB (56610056 bytes)  
+	-	`sha256:0917cce390189009a0896712331aef2fdcbff8f24e77e0d61666e8ec4180611a`  
+		Last Modified: Sat, 26 Dec 2026 23:06:33 GMT  
+		Size: 56.7 MB (56712471 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aefc951dfa1c4923a43981e66ea7c8223aecd6c1082d36124bbc8cb993d9eeb3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:06 GMT  
+	-	`sha256:4a6d3b5cda2ec8de24894f4f086af8528fa2e0bb91ab1c52fe5652a4622dda17`  
+		Last Modified: Sat, 26 Dec 2026 23:06:30 GMT  
 		Size: 27.7 KB (27655 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:20.0` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:8721a0f80f7f0142a9bda9bd7e3bac383490276c8573b30a222f2838f3ae04fb
+$ docker pull odoo@sha256:5c57ef14045dc80ccd06c0d28978e63953ad9571f2e1581e83084d7bb57fc13a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **834.1 MB (834108691 bytes)**  
+-	Total Size: **835.1 MB (835054855 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9ae3c0e6454d7c4cc38a7d63817b5cf76f104374a513571647ff1cb85c7d2206`
+-	Image ID: `sha256:fe49eed82cc52b47bacc1b2483880c4b85059d771240238a4c52c4ed8213b4e0`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -3286,52 +3286,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 05:02:41 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:25:49 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:50 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:25:51 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 CMD ["odoo"]
 ```
 
@@ -3340,67 +3340,67 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e877da18ff8794dfb07d9419bea8173374831718ec7c5010890faaac40fa174d`  
-		Last Modified: Wed, 16 Dec 2026 05:07:39 GMT  
-		Size: 532.1 MB (532090989 bytes)  
+	-	`sha256:28b34fe80b988a23973b6037db72d271e0e899571269cc47fb04841e1543af32`  
+		Last Modified: Sat, 26 Dec 2026 23:30:52 GMT  
+		Size: 533.0 MB (533001497 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ecfc425cc76f0664b425d262532b0a5f9aa10dd4ed0f5eb3f9ddb5f6d9ace72`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
-		Size: 716.0 B  
+	-	`sha256:ba696cda8b4d678b363d568fa6d26c08a983b1125fd64366d28438299af71409`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
+		Size: 718.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4883dee59caebe0200f96d8f686d167dbd79b206e12335ac9d32224eb87e03f2`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
-		Size: 566.0 B  
+	-	`sha256:1f4f5b50caa5c0b5bd468f1204242b13fc76ce7650fc29adb6867ba609344e8e`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
+		Size: 567.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46563dff4e7ff7b0360cd36b64332098ac0cf62f590abde61ab08ce54d1a0714`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
+	-	`sha256:27809b9541011221930b4977e15f718a13194a8287ed9e5753699654d2e0c6b7`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
 		Size: 606.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bb578b5db570cc96b86c7043ea4ccd4f5ec995aec2ef48ef7cc7cceb13fd4f6`  
-		Last Modified: Wed, 16 Dec 2026 05:07:29 GMT  
-		Size: 876.0 B  
+	-	`sha256:c81faf5c4080ed46a184d98b0d33bfc3e0e80260b917659426fe263c1e2c9c8e`  
+		Last Modified: Sat, 26 Dec 2026 23:30:42 GMT  
+		Size: 877.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:20.0` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:c219f697d18db52aa5bd7e41af6ea63a278a4f89e3bf209634b166560936989a
+$ docker pull odoo@sha256:eb71b08d8081b7324e413c976bf0b577ff45faf32fb7aeec8a96f584269dcf19
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56638695 bytes)**  
+-	Total Size: **56.7 MB (56741110 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f24f5762c1385acd8f2a4da57b0769d0a756486db5e2e01b073655e3159844b1`
+-	Image ID: `sha256:d45fc4ad24b3e08a2cb7ebf975c35e27efaad303b83c56c6fd7e911711fc69e6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:60cb9177482956189f9c60edc541a0773f092b5fd799ee54f3f1df4b5c87e816`  
-		Last Modified: Wed, 16 Dec 2026 05:07:31 GMT  
-		Size: 56.6 MB (56611142 bytes)  
+	-	`sha256:4e5f445019ed672a0830af7c0ce29233836017f84b388a23624734d4a1427286`  
+		Last Modified: Sat, 26 Dec 2026 23:30:43 GMT  
+		Size: 56.7 MB (56713557 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c2e4e859f7dfc438f08d7cf1fdaf2f6773c9620f0a47de654b61320501053f64`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
+	-	`sha256:ffdd4f6e3ca568222b0003ca08f906a3484852fdbf0fd5a665598c726595b4d7`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
 		Size: 27.6 KB (27553 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `odoo:20.0-20261215`
+## `odoo:20.0-20261223`
 
 ```console
-$ docker pull odoo@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9c49ff5dea3a805c0f614d0655
+$ docker pull odoo@sha256:839a056252415d56c130ac520c2fdb0cca2d851ad6c9d5f5eccce94f047aa5be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3412,16 +3412,16 @@ $ docker pull odoo@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9c49ff5dea3a805c
 	-	linux; ppc64le
 	-	unknown; unknown
 
-### `odoo:20.0-20261215` - linux; amd64
+### `odoo:20.0-20261223` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:fe3c4dbcd6d6c299103ad9b1c10ef8c309e6faf8b537c1ad7a7a7c6754451fa7
+$ docker pull odoo@sha256:ca8446e1fd474bce0717722c55eb063f1de77f488e9dd02cdfd0b6a87c952fbd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **815.1 MB (815087256 bytes)**  
+-	Total Size: **818.4 MB (818424308 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44b1c5158943d61c44f71375a8606aa8867ca54d025289f5cff2eba3c1b654d5`
+-	Image ID: `sha256:30076cf31403b3373088ad114be716a0eccc6f83bb0654ad31bcc88879821969`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -3437,52 +3437,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:58 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:56 GMT
+# Sat, 26 Dec 2026 23:00:52 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:56 GMT
+# Sat, 26 Dec 2026 23:00:52 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 02:50:56 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:56 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 02:52:29 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:00:52 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:52 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:02:22 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:02:23 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 CMD ["odoo"]
 ```
 
@@ -3491,73 +3491,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b946330e8e8f7942b4a4c05a07ccdc7ae01d10c6f5dcd0fa5e9eaf3a1ed3f2bc`  
-		Last Modified: Wed, 16 Dec 2026 02:54:31 GMT  
-		Size: 238.7 MB (238736063 bytes)  
+	-	`sha256:ae8bd362a6879097c6d7c4fd45bf079e635a99cb44760cf56a365fa344d9d99d`  
+		Last Modified: Sat, 26 Dec 2026 23:04:23 GMT  
+		Size: 238.8 MB (238758726 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a37e0a8b7662957cc8287a5a794fa836ae21c2c7a04abeb8097c26a59fd9cc4`  
-		Last Modified: Wed, 16 Dec 2026 02:54:22 GMT  
-		Size: 14.2 MB (14228450 bytes)  
+	-	`sha256:37db5fe7e2b0d5e3c5f36314c8e29aa792ea589caea35c5e24c7e49c440f4cb7`  
+		Last Modified: Sat, 26 Dec 2026 23:04:15 GMT  
+		Size: 16.7 MB (16675165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:179bcfa35161d76f79bc1c8cfaa0912ff80f5da757c442c61d5899205148f8ad`  
-		Last Modified: Wed, 16 Dec 2026 02:54:21 GMT  
-		Size: 883.0 KB (883011 bytes)  
+	-	`sha256:6b729b78cc2e484b9214e771046f7dc1552562d553b97d3d95159447bb1bbcee`  
+		Last Modified: Sat, 26 Dec 2026 23:04:14 GMT  
+		Size: 886.1 KB (886125 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec21922c11860a7f0f5d2c85698c1aae9e56f20addb4633ecf49586e293204c3`  
-		Last Modified: Wed, 16 Dec 2026 02:54:36 GMT  
-		Size: 531.4 MB (531441142 bytes)  
+	-	`sha256:61cbbc75c71b8dd0a448d2eacad2a14ffab1e7d2c89f342b55b33f1091e4b7ea`  
+		Last Modified: Sat, 26 Dec 2026 23:04:28 GMT  
+		Size: 532.3 MB (532305700 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9690937ed001fac39699cd975b2ee500542b91471aaf85c60e0506acb0988196`  
-		Last Modified: Wed, 16 Dec 2026 02:54:22 GMT  
+	-	`sha256:22329c1c02fb9315fbf12b59b76c72373e4587399d5f5191b9c77d8c028232c4`  
+		Last Modified: Sat, 26 Dec 2026 23:04:15 GMT  
 		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b720ee341fd7d37b4e50fb87a477aa04368d4b537cb1f421d7c4e530033fd2c3`  
-		Last Modified: Wed, 16 Dec 2026 02:54:23 GMT  
+	-	`sha256:1d83a845260a29ff4c9eadcc7ad5b7083c49dd60c9ff9e0c0305fcc644bf9e1e`  
+		Last Modified: Sat, 26 Dec 2026 23:04:17 GMT  
 		Size: 567.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbce11315fbfc75f7888fdc9e495b7bbf448e00ba39306199efa24ab6e8236c0`  
-		Last Modified: Wed, 16 Dec 2026 02:54:24 GMT  
+	-	`sha256:5246416971a6cb5931a3ce538127bbb8b1b9f476a35cfb1301dfa9b4cae35330`  
+		Last Modified: Sat, 26 Dec 2026 23:04:17 GMT  
 		Size: 606.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:268b389b6d794a1137561080f94642cda4f46342dc9fb42815499d8d016f7ed2`  
-		Last Modified: Wed, 16 Dec 2026 02:54:25 GMT  
-		Size: 876.0 B  
+	-	`sha256:b610d176095a3d6557cef3db3b30ad439a1bdbe3fcff4f44c29fea9d3fccc897`  
+		Last Modified: Sat, 26 Dec 2026 23:04:18 GMT  
+		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `odoo:20.0-20261215` - unknown; unknown
+### `odoo:20.0-20261223` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:fd28e5dc29542c12e6c12675ed084ce014f8ada8fb75767de48029a588d6e656
+$ docker pull odoo@sha256:3e7398efa89e64da42221ce6d55e952c26b4d387318af123f7c5bb03d331ef6b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56630263 bytes)**  
+-	Total Size: **56.7 MB (56732678 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4bf989a1bf7c713813b52b698226c5979f7562a354507e41b6c377e11802975d`
+-	Image ID: `sha256:c9bf044f494979ce925f65177500ab42b201074c239acde9edc2cacf41711d4b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1eae476a6ea9ecc99b094bcd7c09d962b3d9d0ee75fd61015e902b4e6bd0d11`  
-		Last Modified: Wed, 16 Dec 2026 02:54:25 GMT  
-		Size: 56.6 MB (56602772 bytes)  
+	-	`sha256:1af513634000b7f195a192475beeff819411ad811ff7832cfdef053eecab64e7`  
+		Last Modified: Sat, 26 Dec 2026 23:04:18 GMT  
+		Size: 56.7 MB (56705187 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce405c2c9f060427954fa11f5fe50c355caef977a676dea6e43a0fcb7f5cc2db`  
-		Last Modified: Wed, 16 Dec 2026 02:54:21 GMT  
+	-	`sha256:25319b5a79ecb15bec8249ddea256db3d08d40718cc96ac56e649b4901d1545a`  
+		Last Modified: Sat, 26 Dec 2026 23:04:14 GMT  
 		Size: 27.5 KB (27491 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `odoo:20.0-20261215` - linux; arm64 variant v8
+### `odoo:20.0-20261223` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:7b224829fe7e9f4097fc4ee50d5fb4e8c4b9b5d8f5c4fcf06b683a8e40ede320
+$ docker pull odoo@sha256:43bf5ab3110073c10c42846589e0221e5ef130021919533f80f0abcbcd7db4b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **811.6 MB (811556501 bytes)**  
+-	Total Size: **814.9 MB (814876221 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c7c71cd564a40a88ecb6a22e97463d1d70b93e502f3cb0449958ca13c0e92e9c`
+-	Image ID: `sha256:5da64f49d237a7414163d5f064ff8fb1a90edd9e8588ac2aee68238b962d9de2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -3573,52 +3573,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:22 GMT
+# Sat, 26 Dec 2026 22:59:40 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:26 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:26 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 02:53:56 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:02:26 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:26 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:04:02 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:56 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:56 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:04:03 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 CMD ["odoo"]
 ```
 
@@ -3627,73 +3627,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2ed4ec6462c5d6249b3bcf51e501f35e09bc2936828a3e040afb4a80d3606f0f`  
-		Last Modified: Wed, 16 Dec 2026 02:56:16 GMT  
-		Size: 236.2 MB (236200060 bytes)  
+	-	`sha256:c16af4b6d25f2b3cf1dd5b78c2fc2afd6f4a930056dedd33b9029ced5105101e`  
+		Last Modified: Sat, 26 Dec 2026 23:06:38 GMT  
+		Size: 236.2 MB (236227522 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:543cd4b1ca9baf11452736a1ded9235f85586369d1e42d6cc5608d468392697d`  
-		Last Modified: Wed, 16 Dec 2026 02:56:07 GMT  
-		Size: 14.2 MB (14206279 bytes)  
+	-	`sha256:b4f2f364c9c88de722f63ef0d0f3cc3dada7f4679d4185cb212d4b199a16f69b`  
+		Last Modified: Sat, 26 Dec 2026 23:06:31 GMT  
+		Size: 16.6 MB (16620197 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de558d05f5159fbb41b65ef369a974f61cd523422690f0a0e3a28911e41563d3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:06 GMT  
-		Size: 883.0 KB (883042 bytes)  
+	-	`sha256:6c590b1190449dd8a05aed5c0d7b7d13a355faf2b482424e2dc8375f64bb1827`  
+		Last Modified: Sat, 26 Dec 2026 23:06:30 GMT  
+		Size: 886.1 KB (886131 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7911bde1b26f2b7d116b82c0fcf019da0185a21fe81aaae0d4738f4dcf359c3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:24 GMT  
-		Size: 531.3 MB (531296636 bytes)  
+	-	`sha256:82a68b162422a1daf2e4807a759f75afdabd96b9306fe9dc2083e2cad05bd259`  
+		Last Modified: Sat, 26 Dec 2026 23:06:43 GMT  
+		Size: 532.2 MB (532171892 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dead6a5ffb90e3eaadd3d578d8ba9c02198c4bd268a320f4b6d7e5c8a3bb8851`  
-		Last Modified: Wed, 16 Dec 2026 02:56:07 GMT  
-		Size: 717.0 B  
+	-	`sha256:733073bdb8e555e8d2f2d9d7447e3b1f971e8380bca36a0ac14ad83dde9a772c`  
+		Last Modified: Sat, 26 Dec 2026 23:06:31 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b505e88b0294d2e0e6ed7f39affe1805645aff95c3a9edd92de7e6ffbb445bc0`  
-		Last Modified: Wed, 16 Dec 2026 02:56:08 GMT  
-		Size: 566.0 B  
+	-	`sha256:5a642edc2fb6ede7da9c8c301c1037cfbfacc93af6dcf09a3c66b325b0527ea7`  
+		Last Modified: Sat, 26 Dec 2026 23:06:32 GMT  
+		Size: 565.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05b2cd9669aca09fb6b1635d787433f6c1d98d988066fb7a0133af530694845b`  
-		Last Modified: Wed, 16 Dec 2026 02:56:08 GMT  
-		Size: 609.0 B  
+	-	`sha256:67228c42ff90f31b3203019ba54b23f74ca6f2973ae7f70be63ba0ffdb7c57ed`  
+		Last Modified: Sat, 26 Dec 2026 23:06:33 GMT  
+		Size: 605.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2dfa481ebc26166df7b9c86b09d285c6a8082c2037d8b0b8c676606f23db6ef4`  
-		Last Modified: Wed, 16 Dec 2026 02:56:10 GMT  
-		Size: 876.0 B  
+	-	`sha256:223e38dee2624a8f8169949c722e545b77169f631bfa49071ff0c2f416aee9e2`  
+		Last Modified: Sat, 26 Dec 2026 23:06:34 GMT  
+		Size: 877.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `odoo:20.0-20261215` - unknown; unknown
+### `odoo:20.0-20261223` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:640bb5bccc2138ee2efaaef8971c9b3b2ebe0de9d85c15b9b7a32471339cd17f
+$ docker pull odoo@sha256:88a3d14ff03939f08d81f6f78173fff28be1f49b19e12cd8677f6c87c87e7794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56637711 bytes)**  
+-	Total Size: **56.7 MB (56740126 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9378cecca2b18fc42b0bd91244483957c3fae4aec98b0857c8beaba2e59783c3`
+-	Image ID: `sha256:e281ec43f32f1532a1fc322467f5be59723ea6ba5be22cc4ba8b37af1f45cc01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:863dbfc6d95e81b523d5459de216ac55d82caa7543f461bbd960bdc13e5a0b0c`  
-		Last Modified: Wed, 16 Dec 2026 02:56:09 GMT  
-		Size: 56.6 MB (56610056 bytes)  
+	-	`sha256:0917cce390189009a0896712331aef2fdcbff8f24e77e0d61666e8ec4180611a`  
+		Last Modified: Sat, 26 Dec 2026 23:06:33 GMT  
+		Size: 56.7 MB (56712471 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aefc951dfa1c4923a43981e66ea7c8223aecd6c1082d36124bbc8cb993d9eeb3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:06 GMT  
+	-	`sha256:4a6d3b5cda2ec8de24894f4f086af8528fa2e0bb91ab1c52fe5652a4622dda17`  
+		Last Modified: Sat, 26 Dec 2026 23:06:30 GMT  
 		Size: 27.7 KB (27655 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `odoo:20.0-20261215` - linux; ppc64le
+### `odoo:20.0-20261223` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:8721a0f80f7f0142a9bda9bd7e3bac383490276c8573b30a222f2838f3ae04fb
+$ docker pull odoo@sha256:5c57ef14045dc80ccd06c0d28978e63953ad9571f2e1581e83084d7bb57fc13a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **834.1 MB (834108691 bytes)**  
+-	Total Size: **835.1 MB (835054855 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9ae3c0e6454d7c4cc38a7d63817b5cf76f104374a513571647ff1cb85c7d2206`
+-	Image ID: `sha256:fe49eed82cc52b47bacc1b2483880c4b85059d771240238a4c52c4ed8213b4e0`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -3709,52 +3709,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 05:02:41 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:25:49 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:50 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:25:51 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 CMD ["odoo"]
 ```
 
@@ -3763,67 +3763,67 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e877da18ff8794dfb07d9419bea8173374831718ec7c5010890faaac40fa174d`  
-		Last Modified: Wed, 16 Dec 2026 05:07:39 GMT  
-		Size: 532.1 MB (532090989 bytes)  
+	-	`sha256:28b34fe80b988a23973b6037db72d271e0e899571269cc47fb04841e1543af32`  
+		Last Modified: Sat, 26 Dec 2026 23:30:52 GMT  
+		Size: 533.0 MB (533001497 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ecfc425cc76f0664b425d262532b0a5f9aa10dd4ed0f5eb3f9ddb5f6d9ace72`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
-		Size: 716.0 B  
+	-	`sha256:ba696cda8b4d678b363d568fa6d26c08a983b1125fd64366d28438299af71409`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
+		Size: 718.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4883dee59caebe0200f96d8f686d167dbd79b206e12335ac9d32224eb87e03f2`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
-		Size: 566.0 B  
+	-	`sha256:1f4f5b50caa5c0b5bd468f1204242b13fc76ce7650fc29adb6867ba609344e8e`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
+		Size: 567.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46563dff4e7ff7b0360cd36b64332098ac0cf62f590abde61ab08ce54d1a0714`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
+	-	`sha256:27809b9541011221930b4977e15f718a13194a8287ed9e5753699654d2e0c6b7`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
 		Size: 606.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bb578b5db570cc96b86c7043ea4ccd4f5ec995aec2ef48ef7cc7cceb13fd4f6`  
-		Last Modified: Wed, 16 Dec 2026 05:07:29 GMT  
-		Size: 876.0 B  
+	-	`sha256:c81faf5c4080ed46a184d98b0d33bfc3e0e80260b917659426fe263c1e2c9c8e`  
+		Last Modified: Sat, 26 Dec 2026 23:30:42 GMT  
+		Size: 877.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `odoo:20.0-20261215` - unknown; unknown
+### `odoo:20.0-20261223` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:c219f697d18db52aa5bd7e41af6ea63a278a4f89e3bf209634b166560936989a
+$ docker pull odoo@sha256:eb71b08d8081b7324e413c976bf0b577ff45faf32fb7aeec8a96f584269dcf19
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56638695 bytes)**  
+-	Total Size: **56.7 MB (56741110 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f24f5762c1385acd8f2a4da57b0769d0a756486db5e2e01b073655e3159844b1`
+-	Image ID: `sha256:d45fc4ad24b3e08a2cb7ebf975c35e27efaad303b83c56c6fd7e911711fc69e6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:60cb9177482956189f9c60edc541a0773f092b5fd799ee54f3f1df4b5c87e816`  
-		Last Modified: Wed, 16 Dec 2026 05:07:31 GMT  
-		Size: 56.6 MB (56611142 bytes)  
+	-	`sha256:4e5f445019ed672a0830af7c0ce29233836017f84b388a23624734d4a1427286`  
+		Last Modified: Sat, 26 Dec 2026 23:30:43 GMT  
+		Size: 56.7 MB (56713557 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c2e4e859f7dfc438f08d7cf1fdaf2f6773c9620f0a47de654b61320501053f64`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
+	-	`sha256:ffdd4f6e3ca568222b0003ca08f906a3484852fdbf0fd5a665598c726595b4d7`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
 		Size: 27.6 KB (27553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `odoo:latest`
 
 ```console
-$ docker pull odoo@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9c49ff5dea3a805c0f614d0655
+$ docker pull odoo@sha256:839a056252415d56c130ac520c2fdb0cca2d851ad6c9d5f5eccce94f047aa5be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3838,13 +3838,13 @@ $ docker pull odoo@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9c49ff5dea3a805c
 ### `odoo:latest` - linux; amd64
 
 ```console
-$ docker pull odoo@sha256:fe3c4dbcd6d6c299103ad9b1c10ef8c309e6faf8b537c1ad7a7a7c6754451fa7
+$ docker pull odoo@sha256:ca8446e1fd474bce0717722c55eb063f1de77f488e9dd02cdfd0b6a87c952fbd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **815.1 MB (815087256 bytes)**  
+-	Total Size: **818.4 MB (818424308 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44b1c5158943d61c44f71375a8606aa8867ca54d025289f5cff2eba3c1b654d5`
+-	Image ID: `sha256:30076cf31403b3373088ad114be716a0eccc6f83bb0654ad31bcc88879821969`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -3860,52 +3860,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
 # Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 ARG TARGETARCH=amd64
-# Wed, 16 Dec 2026 02:47:52 GMT
+# Sat, 26 Dec 2026 22:57:36 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:47:58 GMT
+# Sat, 26 Dec 2026 22:57:50 GMT
 # ARGS: TARGETARCH=amd64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:56 GMT
+# Sat, 26 Dec 2026 23:00:52 GMT
 # ARGS: TARGETARCH=amd64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:50:56 GMT
+# Sat, 26 Dec 2026 23:00:52 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 02:50:56 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:50:56 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 02:52:29 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:00:52 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:00:52 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:02:22 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
-# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:02:23 GMT
+# ARGS: TARGETARCH=amd64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:52:30 GMT
+# Sat, 26 Dec 2026 23:02:23 GMT
 CMD ["odoo"]
 ```
 
@@ -3914,73 +3914,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
 		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b946330e8e8f7942b4a4c05a07ccdc7ae01d10c6f5dcd0fa5e9eaf3a1ed3f2bc`  
-		Last Modified: Wed, 16 Dec 2026 02:54:31 GMT  
-		Size: 238.7 MB (238736063 bytes)  
+	-	`sha256:ae8bd362a6879097c6d7c4fd45bf079e635a99cb44760cf56a365fa344d9d99d`  
+		Last Modified: Sat, 26 Dec 2026 23:04:23 GMT  
+		Size: 238.8 MB (238758726 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a37e0a8b7662957cc8287a5a794fa836ae21c2c7a04abeb8097c26a59fd9cc4`  
-		Last Modified: Wed, 16 Dec 2026 02:54:22 GMT  
-		Size: 14.2 MB (14228450 bytes)  
+	-	`sha256:37db5fe7e2b0d5e3c5f36314c8e29aa792ea589caea35c5e24c7e49c440f4cb7`  
+		Last Modified: Sat, 26 Dec 2026 23:04:15 GMT  
+		Size: 16.7 MB (16675165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:179bcfa35161d76f79bc1c8cfaa0912ff80f5da757c442c61d5899205148f8ad`  
-		Last Modified: Wed, 16 Dec 2026 02:54:21 GMT  
-		Size: 883.0 KB (883011 bytes)  
+	-	`sha256:6b729b78cc2e484b9214e771046f7dc1552562d553b97d3d95159447bb1bbcee`  
+		Last Modified: Sat, 26 Dec 2026 23:04:14 GMT  
+		Size: 886.1 KB (886125 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec21922c11860a7f0f5d2c85698c1aae9e56f20addb4633ecf49586e293204c3`  
-		Last Modified: Wed, 16 Dec 2026 02:54:36 GMT  
-		Size: 531.4 MB (531441142 bytes)  
+	-	`sha256:61cbbc75c71b8dd0a448d2eacad2a14ffab1e7d2c89f342b55b33f1091e4b7ea`  
+		Last Modified: Sat, 26 Dec 2026 23:04:28 GMT  
+		Size: 532.3 MB (532305700 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9690937ed001fac39699cd975b2ee500542b91471aaf85c60e0506acb0988196`  
-		Last Modified: Wed, 16 Dec 2026 02:54:22 GMT  
+	-	`sha256:22329c1c02fb9315fbf12b59b76c72373e4587399d5f5191b9c77d8c028232c4`  
+		Last Modified: Sat, 26 Dec 2026 23:04:15 GMT  
 		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b720ee341fd7d37b4e50fb87a477aa04368d4b537cb1f421d7c4e530033fd2c3`  
-		Last Modified: Wed, 16 Dec 2026 02:54:23 GMT  
+	-	`sha256:1d83a845260a29ff4c9eadcc7ad5b7083c49dd60c9ff9e0c0305fcc644bf9e1e`  
+		Last Modified: Sat, 26 Dec 2026 23:04:17 GMT  
 		Size: 567.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbce11315fbfc75f7888fdc9e495b7bbf448e00ba39306199efa24ab6e8236c0`  
-		Last Modified: Wed, 16 Dec 2026 02:54:24 GMT  
+	-	`sha256:5246416971a6cb5931a3ce538127bbb8b1b9f476a35cfb1301dfa9b4cae35330`  
+		Last Modified: Sat, 26 Dec 2026 23:04:17 GMT  
 		Size: 606.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:268b389b6d794a1137561080f94642cda4f46342dc9fb42815499d8d016f7ed2`  
-		Last Modified: Wed, 16 Dec 2026 02:54:25 GMT  
-		Size: 876.0 B  
+	-	`sha256:b610d176095a3d6557cef3db3b30ad439a1bdbe3fcff4f44c29fea9d3fccc897`  
+		Last Modified: Sat, 26 Dec 2026 23:04:18 GMT  
+		Size: 878.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:latest` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:fd28e5dc29542c12e6c12675ed084ce014f8ada8fb75767de48029a588d6e656
+$ docker pull odoo@sha256:3e7398efa89e64da42221ce6d55e952c26b4d387318af123f7c5bb03d331ef6b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56630263 bytes)**  
+-	Total Size: **56.7 MB (56732678 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4bf989a1bf7c713813b52b698226c5979f7562a354507e41b6c377e11802975d`
+-	Image ID: `sha256:c9bf044f494979ce925f65177500ab42b201074c239acde9edc2cacf41711d4b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1eae476a6ea9ecc99b094bcd7c09d962b3d9d0ee75fd61015e902b4e6bd0d11`  
-		Last Modified: Wed, 16 Dec 2026 02:54:25 GMT  
-		Size: 56.6 MB (56602772 bytes)  
+	-	`sha256:1af513634000b7f195a192475beeff819411ad811ff7832cfdef053eecab64e7`  
+		Last Modified: Sat, 26 Dec 2026 23:04:18 GMT  
+		Size: 56.7 MB (56705187 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce405c2c9f060427954fa11f5fe50c355caef977a676dea6e43a0fcb7f5cc2db`  
-		Last Modified: Wed, 16 Dec 2026 02:54:21 GMT  
+	-	`sha256:25319b5a79ecb15bec8249ddea256db3d08d40718cc96ac56e649b4901d1545a`  
+		Last Modified: Sat, 26 Dec 2026 23:04:14 GMT  
 		Size: 27.5 KB (27491 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull odoo@sha256:7b224829fe7e9f4097fc4ee50d5fb4e8c4b9b5d8f5c4fcf06b683a8e40ede320
+$ docker pull odoo@sha256:43bf5ab3110073c10c42846589e0221e5ef130021919533f80f0abcbcd7db4b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **811.6 MB (811556501 bytes)**  
+-	Total Size: **814.9 MB (814876221 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c7c71cd564a40a88ecb6a22e97463d1d70b93e502f3cb0449958ca13c0e92e9c`
+-	Image ID: `sha256:5da64f49d237a7414163d5f064ff8fb1a90edd9e8588ac2aee68238b962d9de2`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -3996,52 +3996,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
 # Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 ARG TARGETARCH=arm64
-# Wed, 16 Dec 2026 02:49:15 GMT
+# Sat, 26 Dec 2026 22:59:31 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 02:49:22 GMT
+# Sat, 26 Dec 2026 22:59:40 GMT
 # ARGS: TARGETARCH=arm64
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:26 GMT
 # ARGS: TARGETARCH=arm64
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 02:52:17 GMT
+# Sat, 26 Dec 2026 23:02:26 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 02:52:17 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 02:53:56 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:02:26 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:02:26 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:04:02 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 02:53:56 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 02:53:56 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
-# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:04:03 GMT
+# ARGS: TARGETARCH=arm64 ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 USER odoo
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 02:53:57 GMT
+# Sat, 26 Dec 2026 23:04:03 GMT
 CMD ["odoo"]
 ```
 
@@ -4050,73 +4050,73 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
 		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2ed4ec6462c5d6249b3bcf51e501f35e09bc2936828a3e040afb4a80d3606f0f`  
-		Last Modified: Wed, 16 Dec 2026 02:56:16 GMT  
-		Size: 236.2 MB (236200060 bytes)  
+	-	`sha256:c16af4b6d25f2b3cf1dd5b78c2fc2afd6f4a930056dedd33b9029ced5105101e`  
+		Last Modified: Sat, 26 Dec 2026 23:06:38 GMT  
+		Size: 236.2 MB (236227522 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:543cd4b1ca9baf11452736a1ded9235f85586369d1e42d6cc5608d468392697d`  
-		Last Modified: Wed, 16 Dec 2026 02:56:07 GMT  
-		Size: 14.2 MB (14206279 bytes)  
+	-	`sha256:b4f2f364c9c88de722f63ef0d0f3cc3dada7f4679d4185cb212d4b199a16f69b`  
+		Last Modified: Sat, 26 Dec 2026 23:06:31 GMT  
+		Size: 16.6 MB (16620197 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de558d05f5159fbb41b65ef369a974f61cd523422690f0a0e3a28911e41563d3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:06 GMT  
-		Size: 883.0 KB (883042 bytes)  
+	-	`sha256:6c590b1190449dd8a05aed5c0d7b7d13a355faf2b482424e2dc8375f64bb1827`  
+		Last Modified: Sat, 26 Dec 2026 23:06:30 GMT  
+		Size: 886.1 KB (886131 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7911bde1b26f2b7d116b82c0fcf019da0185a21fe81aaae0d4738f4dcf359c3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:24 GMT  
-		Size: 531.3 MB (531296636 bytes)  
+	-	`sha256:82a68b162422a1daf2e4807a759f75afdabd96b9306fe9dc2083e2cad05bd259`  
+		Last Modified: Sat, 26 Dec 2026 23:06:43 GMT  
+		Size: 532.2 MB (532171892 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dead6a5ffb90e3eaadd3d578d8ba9c02198c4bd268a320f4b6d7e5c8a3bb8851`  
-		Last Modified: Wed, 16 Dec 2026 02:56:07 GMT  
-		Size: 717.0 B  
+	-	`sha256:733073bdb8e555e8d2f2d9d7447e3b1f971e8380bca36a0ac14ad83dde9a772c`  
+		Last Modified: Sat, 26 Dec 2026 23:06:31 GMT  
+		Size: 716.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b505e88b0294d2e0e6ed7f39affe1805645aff95c3a9edd92de7e6ffbb445bc0`  
-		Last Modified: Wed, 16 Dec 2026 02:56:08 GMT  
-		Size: 566.0 B  
+	-	`sha256:5a642edc2fb6ede7da9c8c301c1037cfbfacc93af6dcf09a3c66b325b0527ea7`  
+		Last Modified: Sat, 26 Dec 2026 23:06:32 GMT  
+		Size: 565.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05b2cd9669aca09fb6b1635d787433f6c1d98d988066fb7a0133af530694845b`  
-		Last Modified: Wed, 16 Dec 2026 02:56:08 GMT  
-		Size: 609.0 B  
+	-	`sha256:67228c42ff90f31b3203019ba54b23f74ca6f2973ae7f70be63ba0ffdb7c57ed`  
+		Last Modified: Sat, 26 Dec 2026 23:06:33 GMT  
+		Size: 605.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2dfa481ebc26166df7b9c86b09d285c6a8082c2037d8b0b8c676606f23db6ef4`  
-		Last Modified: Wed, 16 Dec 2026 02:56:10 GMT  
-		Size: 876.0 B  
+	-	`sha256:223e38dee2624a8f8169949c722e545b77169f631bfa49071ff0c2f416aee9e2`  
+		Last Modified: Sat, 26 Dec 2026 23:06:34 GMT  
+		Size: 877.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:latest` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:640bb5bccc2138ee2efaaef8971c9b3b2ebe0de9d85c15b9b7a32471339cd17f
+$ docker pull odoo@sha256:88a3d14ff03939f08d81f6f78173fff28be1f49b19e12cd8677f6c87c87e7794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56637711 bytes)**  
+-	Total Size: **56.7 MB (56740126 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9378cecca2b18fc42b0bd91244483957c3fae4aec98b0857c8beaba2e59783c3`
+-	Image ID: `sha256:e281ec43f32f1532a1fc322467f5be59723ea6ba5be22cc4ba8b37af1f45cc01`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:863dbfc6d95e81b523d5459de216ac55d82caa7543f461bbd960bdc13e5a0b0c`  
-		Last Modified: Wed, 16 Dec 2026 02:56:09 GMT  
-		Size: 56.6 MB (56610056 bytes)  
+	-	`sha256:0917cce390189009a0896712331aef2fdcbff8f24e77e0d61666e8ec4180611a`  
+		Last Modified: Sat, 26 Dec 2026 23:06:33 GMT  
+		Size: 56.7 MB (56712471 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aefc951dfa1c4923a43981e66ea7c8223aecd6c1082d36124bbc8cb993d9eeb3`  
-		Last Modified: Wed, 16 Dec 2026 02:56:06 GMT  
+	-	`sha256:4a6d3b5cda2ec8de24894f4f086af8528fa2e0bb91ab1c52fe5652a4622dda17`  
+		Last Modified: Sat, 26 Dec 2026 23:06:30 GMT  
 		Size: 27.7 KB (27655 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `odoo:latest` - linux; ppc64le
 
 ```console
-$ docker pull odoo@sha256:8721a0f80f7f0142a9bda9bd7e3bac383490276c8573b30a222f2838f3ae04fb
+$ docker pull odoo@sha256:5c57ef14045dc80ccd06c0d28978e63953ad9571f2e1581e83084d7bb57fc13a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **834.1 MB (834108691 bytes)**  
+-	Total Size: **835.1 MB (835054855 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9ae3c0e6454d7c4cc38a7d63817b5cf76f104374a513571647ff1cb85c7d2206`
+-	Image ID: `sha256:fe49eed82cc52b47bacc1b2483880c4b85059d771240238a4c52c4ed8213b4e0`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["odoo"]`
 -	`SHELL`: `["\/bin\/bash","-xo","pipefail","-c"]`
@@ -4132,52 +4132,52 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
 # Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 LABEL maintainer=Odoo S.A. <info@odoo.com>
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 SHELL [/bin/bash -xo pipefail -c]
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ENV LANG=en_US.UTF-8
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 ARG TARGETARCH=ppc64le
-# Wed, 16 Dec 2026 04:56:08 GMT
+# Sat, 26 Dec 2026 23:18:13 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dirmngr         fonts-noto-cjk         gnupg         libssl-dev         node-less         python3-magic         python3-num2words         python3-odf         python3-pdfminer         python3-pip         python3-phonenumbers         python3-pyldap         python3-qrcode         python3-renderpm         python3-setuptools         python3-slugify         python3-vobject         python3-watchdog         python3-xlrd         python3-xlwt         xz-utils &&     if [ -z "${TARGETARCH}" ]; then         TARGETARCH="$(dpkg --print-architecture)";     fi;     WKHTMLTOPDF_ARCH=${TARGETARCH} &&     case ${TARGETARCH} in     "amd64") WKHTMLTOPDF_ARCH=amd64 && WKHTMLTOPDF_SHA=967390a759707337b46d1c02452e2bb6b2dc6d59  ;;     "arm64")  WKHTMLTOPDF_SHA=90f6e69896d51ef77339d3f3a20f8582bdf496cc  ;;     "ppc64le" | "ppc64el") WKHTMLTOPDF_ARCH=ppc64el && WKHTMLTOPDF_SHA=5312d7d34a25b321282929df82e3574319aed25c  ;;     esac     && curl -o wkhtmltox.deb -sSL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WKHTMLTOPDF_ARCH}.deb     && echo ${WKHTMLTOPDF_SHA} wkhtmltox.deb | sha1sum -c -     && apt-get install -y --no-install-recommends ./wkhtmltox.deb     && rm -rf /var/lib/apt/lists/* wkhtmltox.deb # buildkit
-# Wed, 16 Dec 2026 04:56:24 GMT
+# Sat, 26 Dec 2026 23:18:40 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN echo 'deb http://apt.postgresql.org/pub/repos/apt/ noble-pgdg main' > /etc/apt/sources.list.d/pgdg.list     && GNUPGHOME="$(mktemp -d)"     && export GNUPGHOME     && repokey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'     && gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "${repokey}"     && gpg --batch --armor --export "${repokey}" > /etc/apt/trusted.gpg.d/pgdg.gpg.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && apt-get update      && apt-get install --no-install-recommends -y postgresql-client     && rm -f /etc/apt/sources.list.d/pgdg.list     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 # ARGS: TARGETARCH=ppc64le
 RUN apt-get update &&     apt-get install -y --no-install-recommends nodejs npm     && npm install -g rtlcss     && apt-get purge --autoremove -y npm     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:59:47 GMT
+# Sat, 26 Dec 2026 23:22:45 GMT
 ENV ODOO_VERSION=20.0
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_RELEASE=20261215
-# Wed, 16 Dec 2026 04:59:47 GMT
-ARG ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
-# Wed, 16 Dec 2026 05:02:41 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_RELEASE=20261223
+# Sat, 26 Dec 2026 23:22:45 GMT
+ARG ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
+# Sat, 26 Dec 2026 23:25:49 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c -     && apt-get update     && apt-get -y install --no-install-recommends ./odoo.deb     && rm -rf /var/lib/apt/lists/* odoo.deb # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:50 GMT
 COPY ./entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 COPY ./odoo.conf /etc/odoo/ # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
-# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261215 ODOO_SHA=d4f92bb3f44061ecb12e9a04d785a9388a27db07
+# Sat, 26 Dec 2026 23:25:51 GMT
+# ARGS: TARGETARCH=ppc64le ODOO_RELEASE=20261223 ODOO_SHA=e9bd545aa296e8a6bc9ea5b9d246b64d255aab9c
 RUN chown odoo /etc/odoo/odoo.conf     && mkdir -p /mnt/extra-addons     && chown -R odoo /mnt/extra-addons # buildkit
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 VOLUME [/var/lib/odoo /mnt/extra-addons]
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 EXPOSE map[8069/tcp:{} 8071/tcp:{} 8072/tcp:{}]
-# Wed, 16 Dec 2026 05:02:43 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 ENV ODOO_RC=/etc/odoo/odoo.conf
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 COPY wait-for-psql.py /usr/local/bin/wait-for-psql.py # buildkit
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 USER odoo
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 16 Dec 2026 05:02:44 GMT
+# Sat, 26 Dec 2026 23:25:51 GMT
 CMD ["odoo"]
 ```
 
@@ -4186,59 +4186,59 @@ CMD ["odoo"]
 		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
 		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fca46345f64fb312fb901060466046287d7525bd6f59c3c070b3e356e97c95`  
-		Last Modified: Wed, 16 Dec 2026 05:07:00 GMT  
-		Size: 249.4 MB (249376871 bytes)  
+	-	`sha256:4e3ecf7870cc26ff03fb769d62cbc7e52ed902e66013b388711b33d6cd5bd6ea`  
+		Last Modified: Sat, 26 Dec 2026 23:30:18 GMT  
+		Size: 249.4 MB (249407293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b701222c6aa6e568d00634f02e403a17b0c8d9b464cea95c9a72cadf1e207319`  
-		Last Modified: Wed, 16 Dec 2026 05:06:50 GMT  
-		Size: 17.3 MB (17343220 bytes)  
+	-	`sha256:452572316bb2cb2ee5e9a32f890595a6032198a0adef177df2c6a0a590e9437c`  
+		Last Modified: Sat, 26 Dec 2026 23:30:09 GMT  
+		Size: 17.3 MB (17345440 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:518e5cc0ce0b9f1316fa5cf2ed0fadd2a3dfc0d1d02e44380a3140bb1e1fff4b`  
-		Last Modified: Wed, 16 Dec 2026 05:06:49 GMT  
-		Size: 884.1 KB (884074 bytes)  
+	-	`sha256:bc081c6dbc95480dcf8831b5ddda92dc65c46d4963c5223d176c815363d97778`  
+		Last Modified: Sat, 26 Dec 2026 23:30:07 GMT  
+		Size: 887.1 KB (887084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e877da18ff8794dfb07d9419bea8173374831718ec7c5010890faaac40fa174d`  
-		Last Modified: Wed, 16 Dec 2026 05:07:39 GMT  
-		Size: 532.1 MB (532090989 bytes)  
+	-	`sha256:28b34fe80b988a23973b6037db72d271e0e899571269cc47fb04841e1543af32`  
+		Last Modified: Sat, 26 Dec 2026 23:30:52 GMT  
+		Size: 533.0 MB (533001497 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9ecfc425cc76f0664b425d262532b0a5f9aa10dd4ed0f5eb3f9ddb5f6d9ace72`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
-		Size: 716.0 B  
+	-	`sha256:ba696cda8b4d678b363d568fa6d26c08a983b1125fd64366d28438299af71409`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
+		Size: 718.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4883dee59caebe0200f96d8f686d167dbd79b206e12335ac9d32224eb87e03f2`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
-		Size: 566.0 B  
+	-	`sha256:1f4f5b50caa5c0b5bd468f1204242b13fc76ce7650fc29adb6867ba609344e8e`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
+		Size: 567.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46563dff4e7ff7b0360cd36b64332098ac0cf62f590abde61ab08ce54d1a0714`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
+	-	`sha256:27809b9541011221930b4977e15f718a13194a8287ed9e5753699654d2e0c6b7`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
 		Size: 606.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bb578b5db570cc96b86c7043ea4ccd4f5ec995aec2ef48ef7cc7cceb13fd4f6`  
-		Last Modified: Wed, 16 Dec 2026 05:07:29 GMT  
-		Size: 876.0 B  
+	-	`sha256:c81faf5c4080ed46a184d98b0d33bfc3e0e80260b917659426fe263c1e2c9c8e`  
+		Last Modified: Sat, 26 Dec 2026 23:30:42 GMT  
+		Size: 877.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `odoo:latest` - unknown; unknown
 
 ```console
-$ docker pull odoo@sha256:c219f697d18db52aa5bd7e41af6ea63a278a4f89e3bf209634b166560936989a
+$ docker pull odoo@sha256:eb71b08d8081b7324e413c976bf0b577ff45faf32fb7aeec8a96f584269dcf19
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56638695 bytes)**  
+-	Total Size: **56.7 MB (56741110 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f24f5762c1385acd8f2a4da57b0769d0a756486db5e2e01b073655e3159844b1`
+-	Image ID: `sha256:d45fc4ad24b3e08a2cb7ebf975c35e27efaad303b83c56c6fd7e911711fc69e6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:60cb9177482956189f9c60edc541a0773f092b5fd799ee54f3f1df4b5c87e816`  
-		Last Modified: Wed, 16 Dec 2026 05:07:31 GMT  
-		Size: 56.6 MB (56611142 bytes)  
+	-	`sha256:4e5f445019ed672a0830af7c0ce29233836017f84b388a23624734d4a1427286`  
+		Last Modified: Sat, 26 Dec 2026 23:30:43 GMT  
+		Size: 56.7 MB (56713557 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c2e4e859f7dfc438f08d7cf1fdaf2f6773c9620f0a47de654b61320501053f64`  
-		Last Modified: Wed, 16 Dec 2026 05:07:28 GMT  
+	-	`sha256:ffdd4f6e3ca568222b0003ca08f906a3484852fdbf0fd5a665598c726595b4d7`  
+		Last Modified: Sat, 26 Dec 2026 23:30:41 GMT  
 		Size: 27.6 KB (27553 bytes)  
 		MIME: application/vnd.in-toto+json
