@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:2e6dd54dcf70e9910c2690dae9b1321bb6b861024f5eac7f9e0ddf4396736efd`
-- Created: `2026-12-14T21:44:17.141215865Z`
-- Virtual Size: ~ 530.98 Mb  
+- Image ID: `sha256:dceaa1c931864a9749c34c6bdb40778aa938a75215906be3e77c80d9c8347129`
+- Created: `2026-12-27T01:10:23.822746468Z`
+- Virtual Size: ~ 534.95 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -17,7 +17,7 @@
   - `MARIADB_VERSION=12.3.4`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-14T06:18:20Z`
+  - `build-date=2026-12-17T08:46:21Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -34,11 +34,11 @@
   - `name=MariaDB Server`
   - `org.opencontainers.image.authors=MariaDB Community`
   - `org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal`
-  - `org.opencontainers.image.created=2026-12-14T06:18:20Z`
+  - `org.opencontainers.image.created=2026-12-17T08:46:21Z`
   - `org.opencontainers.image.description=MariaDB Database for relational SQL`
   - `org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/`
   - `org.opencontainers.image.licenses=GPL-2.0`
-  - `org.opencontainers.image.revision=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7`
+  - `org.opencontainers.image.revision=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
   - `org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker`
   - `org.opencontainers.image.title=MariaDB Database`
   - `org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker`
@@ -47,7 +47,7 @@
   - `release=Refer to Annotations org.opencontainers.image.{revision,source}`
   - `summary=MariaDB Database`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7`
+  - `vcs-ref=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
   - `vcs-type=git`
   - `vendor=MariaDB Community`
   - `version=12.3.4`
