@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:b00b969ea70ca72a260fc4e4ef581c92803e01f79fa6f8c50d263b417f746f66`
-- Created: `2026-12-07T21:32:20.351917318Z`
-- Virtual Size: ~ 573.29 Mb  
+- Image ID: `sha256:a5d30ab18d93a3e30968698f75cb00eca31c5e8131712b7c41e8388642560afd`
+- Created: `2026-12-26T23:16:10.930444984Z`
+- Virtual Size: ~ 574.15 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["entrypoint"]`
@@ -16,7 +16,7 @@
   - `LANGUAGE=en_US:en`
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk-27.0.1.1+4`
-  - `CLOJURE_VERSION=1.12.8.1686`
+  - `CLOJURE_VERSION=1.12.8.1691`
 - Labels:
   - `org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00`
   - `org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
@@ -370,13 +370,13 @@ Licenses: (parsed from: `/usr/share/doc/gnu-coreutils/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `curl=8.18.0-1ubuntu2.8`
+### `dpkg` source package: `curl=8.18.0-1ubuntu2.9`
 
 Binary Packages:
 
-- `curl=8.18.0-1ubuntu2.8`
-- `libcurl3t64-gnutls:amd64=8.18.0-1ubuntu2.8`
-- `libcurl4t64:amd64=8.18.0-1ubuntu2.8`
+- `curl=8.18.0-1ubuntu2.9`
+- `libcurl3t64-gnutls:amd64=8.18.0-1ubuntu2.9`
+- `libcurl4t64:amd64=8.18.0-1ubuntu2.9`
 
 Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl3t64-gnutls/copyright`, `/usr/share/doc/libcurl4t64/copyright`)
 
@@ -392,9 +392,15 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris curl=8.18.0-1ubuntu2.9
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0.orig.tar.gz' curl_8.18.0.orig.tar.gz 4182005 SHA512:84f193f28369ccb7fba0d8933cfc24f5fbb282b046e7e8c2c1a0da35db8ec13d17e6407c240ce3a12cf4dccac62e5919bd98f3add77065408c6259cfe1071575
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0.orig.tar.gz.asc' curl_8.18.0.orig.tar.gz.asc 488 SHA512:fd31f4ff1dcb6c13f200cc67639b3760e6c47bead73f53f8700d3387792b57c8abe60e23f27d15d3ff9197490aa549e5c9910b271294cc3f75f4b37dc3c9af0c
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.9.debian.tar.xz' curl_8.18.0-1ubuntu2.9.debian.tar.xz 132488 SHA512:3c8a787cc37bcd2ba1b6705c8e360da8538a0550d0df6b4b5eb5558729e264a9185c04d16230ddb479364bb735c7bf7f24afe518291a2f30c58d4b7f5264a7fa
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.9.dsc' curl_8.18.0-1ubuntu2.9.dsc 3270 SHA512:afa0843efa548fb187c84afd437a00f22162ec1cf920b4aece0ddadfece90ca8854a0057d7636ed33bad61d8dc45fe121d2aa6466d1570f81a005a8eafb5b707
+```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-9ubuntu3.1`
 
@@ -1126,23 +1132,28 @@ $ apt-get source -qq --print-uris keyutils=1.6.3-6ubuntu3
 'http://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/keyutils_1.6.3-6ubuntu3.dsc' keyutils_1.6.3-6ubuntu3.dsc 2186 SHA256:ba44d62a5bcf68a8cbd872d8cabe7570b54a3b17101ea5ff260adf33de5c4302
 ```
 
-### `dpkg` source package: `krb5=1.22.1-2ubuntu4.3`
+### `dpkg` source package: `krb5=1.22.1-2ubuntu4.4`
 
 Binary Packages:
 
-- `krb5-locales=1.22.1-2ubuntu4.3`
-- `libgssapi-krb5-2:amd64=1.22.1-2ubuntu4.3`
-- `libk5crypto3:amd64=1.22.1-2ubuntu4.3`
-- `libkrb5-3:amd64=1.22.1-2ubuntu4.3`
-- `libkrb5support0:amd64=1.22.1-2ubuntu4.3`
+- `krb5-locales=1.22.1-2ubuntu4.4`
+- `libgssapi-krb5-2:amd64=1.22.1-2ubuntu4.4`
+- `libk5crypto3:amd64=1.22.1-2ubuntu4.4`
+- `libkrb5-3:amd64=1.22.1-2ubuntu4.4`
+- `libkrb5support0:amd64=1.22.1-2ubuntu4.4`
 
 Licenses: (parsed from: `/usr/share/doc/krb5-locales/copyright`, `/usr/share/doc/libgssapi-krb5-2/copyright`, `/usr/share/doc/libk5crypto3/copyright`, `/usr/share/doc/libkrb5-3/copyright`, `/usr/share/doc/libkrb5support0/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris krb5=1.22.1-2ubuntu4.4
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1.orig.tar.gz' krb5_1.22.1.orig.tar.gz 8747101 SHA512:c33bfada5e0c035133436031d9818ad97b0ff08578691c832b743c55751a2cf9460501d3cc658ab79655ed7a0f9f4795ba94b363d6b616795d9bdca668825c52
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.4.debian.tar.xz' krb5_1.22.1-2ubuntu4.4.debian.tar.xz 136248 SHA512:8647794240c23d409134f081ae419b9091f57278f1ab17c115aa77fccf2647875d55c35f986741b366ad593eeae1cfc02a8601aa3b969e5690a295f5f0d4096a
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.4.dsc' krb5_1.22.1-2ubuntu4.4.dsc 3920 SHA512:806936f8fcf9490a67fd49ba4a3650a07bac0712f0edd94074a39b5e49ce037e1f76bce9871c0b839ea25053cb27b17beeddfc6f552c775764343aefa176382c
+```
 
 ### `dpkg` source package: `less=668-1build1`
 
@@ -1264,11 +1275,11 @@ $ apt-get source -qq --print-uris libedit=3.1-20251016-1
 'http://archive.ubuntu.com/ubuntu/pool/main/libe/libedit/libedit_3.1-20251016-1.debian.tar.xz' libedit_3.1-20251016-1.debian.tar.xz 16716 SHA256:f4044457a9648f00ea77e79069e0569f47d48c00b310150dcd070de689e4d8ed
 ```
 
-### `dpkg` source package: `liberror-perl=0.17030-1`
+### `dpkg` source package: `liberror-perl=0.17030-1ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `liberror-perl=0.17030-1`
+- `liberror-perl=0.17030-1ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/liberror-perl/copyright`)
 
@@ -1280,10 +1291,10 @@ Licenses: (parsed from: `/usr/share/doc/liberror-perl/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris liberror-perl=0.17030-1
-'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030-1.dsc' liberror-perl_0.17030-1.dsc 2337 SHA256:44590c5e4057ee2b2090b7ca661cdbead886528a2b5b5fa7ae708f8b9c1814bf
-'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030.orig.tar.gz' liberror-perl_0.17030.orig.tar.gz 33488 SHA256:34d382276c0fb0d6b38355b94c96a30b12d834d5662eb53f088ee25e3e712924
-'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030-1.debian.tar.xz' liberror-perl_0.17030-1.debian.tar.xz 4660 SHA256:6824b886f5068d9345279e2425b423fd47623c3ffe74732074b67c5863040ac7
+$ apt-get source -qq --print-uris liberror-perl=0.17030-1ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030.orig.tar.gz' liberror-perl_0.17030.orig.tar.gz 33488 SHA512:842e33fbc2f2bd6eaf03459263070311fde9ae06105438baf8920826ca26d3f46c18d0d49bfe85a3eb25dfe94e671db0e7d1f30a143b8d82bea47410bfbf7f01
+'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030-1ubuntu0.26.04.1.debian.tar.xz' liberror-perl_0.17030-1ubuntu0.26.04.1.debian.tar.xz 5824 SHA512:fafa7fd3f1ce6deeaaf8209936e2c790fce7ff0eac8f8e6c037148f7caab51e9c001e64246d605155f0d18351f2ca71233d923427d3353f7c5ed5a45e168d67e
+'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030-1ubuntu0.26.04.1.dsc' liberror-perl_0.17030-1ubuntu0.26.04.1.dsc 2253 SHA512:28b0023ef34af418dc0d222ef7e22dde5677fa72466211578828a7df14cc0820b80ff907c23dded60ed8b70f6b0ea52e7a9912501e2d5fdd829b12d21e68f411
 ```
 
 ### `dpkg` source package: `libffi=3.5.2-4`
@@ -2021,12 +2032,12 @@ $ apt-get source -qq --print-uris nghttp2=1.68.0-2ubuntu0.3
 'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0-2ubuntu0.3.dsc' nghttp2_1.68.0-2ubuntu0.3.dsc 2868 SHA512:8101c3d61217b5059a011cb9cd3f770681fe33162acd5a1cb04461edaf89427c9a4b8179cb04eff85b4fb6ec0aaa78629d0f3489badd1ead2f437776f2a859d5
 ```
 
-### `dpkg` source package: `openldap=2.6.10+dfsg-1ubuntu5`
+### `dpkg` source package: `openldap=2.6.13+dfsg-0ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `libldap-common=2.6.10+dfsg-1ubuntu5`
-- `libldap2:amd64=2.6.10+dfsg-1ubuntu5`
+- `libldap-common=2.6.13+dfsg-0ubuntu0.26.04.1`
+- `libldap2:amd64=2.6.13+dfsg-0ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libldap-common/copyright`, `/usr/share/doc/libldap2/copyright`)
 
@@ -2058,10 +2069,10 @@ Licenses: (parsed from: `/usr/share/doc/libldap-common/copyright`, `/usr/share/d
 Source:
 
 ```console
-$ apt-get source -qq --print-uris openldap=2.6.10+dfsg-1ubuntu5
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg.orig.tar.xz' openldap_2.6.10+dfsg.orig.tar.xz 3754560 SHA256:e871102bda1e42155fd4d6be4825a297e1c593cb0907b84fc7dde888dc847877
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg-1ubuntu5.debian.tar.xz' openldap_2.6.10+dfsg-1ubuntu5.debian.tar.xz 189056 SHA256:73927f8ff5e24076cbee78701c2ed6e5d5060b85c5f79f0341386c2790624c88
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg-1ubuntu5.dsc' openldap_2.6.10+dfsg-1ubuntu5.dsc 3426 SHA256:88dcaf31dac1a493430427d7d9ff2cb5c4138b1e0ab6c53c5be7c1d9c87f403c
+$ apt-get source -qq --print-uris openldap=2.6.13+dfsg-0ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.13%2bdfsg.orig.tar.xz' openldap_2.6.13+dfsg.orig.tar.xz 3801012 SHA512:738fdac5c2b3f5a61afc33725af3d6e4acd1381bfa948aa284641c2b344183531bc25de971fbdde849d011547a0430556071a7fda8ad76c2477018ed8efc10c3
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.13%2bdfsg-0ubuntu0.26.04.1.debian.tar.xz' openldap_2.6.13+dfsg-0ubuntu0.26.04.1.debian.tar.xz 190072 SHA512:426d6a7ccf37328e0b8920ef5f1d2f85bdba3f78f9e6a75ff540fefc0e0d051c76982d4bc29947489b52d93aa6e1676b381834bebeb1d2cc993d61c81804daae
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.13%2bdfsg-0ubuntu0.26.04.1.dsc' openldap_2.6.13+dfsg-0ubuntu0.26.04.1.dsc 2968 SHA512:63ce84fad1e33158f7ccfb5b58992305845273542e1b21574d77418ebdbff1c714a8ab4b969984afe3bf096809bd41a0c47d447cde624b24f993f60b25e19ae6
 ```
 
 ### `dpkg` source package: `openssh=1:10.2p1-2ubuntu3.8`
@@ -2174,11 +2185,11 @@ $ apt-get source -qq --print-uris pam=1.7.0-5ubuntu3.2
 'http://archive.ubuntu.com/ubuntu/pool/main/p/pam/pam_1.7.0-5ubuntu3.2.dsc' pam_1.7.0-5ubuntu3.2.dsc 2979 SHA512:aa163ec24f99cae6c36dc0ac1873ad9cea4f23568ae46a6d1a43ca457a388dc53a64f7f8a524771dbc7f9e0ef194688f3c5c0ad21a61bad0c1d57c57999c4ea3
 ```
 
-### `dpkg` source package: `patch=2.8-2build1`
+### `dpkg` source package: `patch=2.8-2ubuntu0.26.04.2`
 
 Binary Packages:
 
-- `patch=2.8-2build1`
+- `patch=2.8-2ubuntu0.26.04.2`
 
 Licenses: (parsed from: `/usr/share/doc/patch/copyright`)
 
@@ -2188,10 +2199,10 @@ Licenses: (parsed from: `/usr/share/doc/patch/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris patch=2.8-2build1
-'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8.orig.tar.xz' patch_2.8.orig.tar.xz 907208 SHA256:f87cee69eec2b4fcbf60a396b030ad6aa3415f192aa5f7ee84cad5e11f7f5ae3
-'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8-2build1.debian.tar.xz' patch_2.8-2build1.debian.tar.xz 9512 SHA256:8dac0e1a23863e98b5303898d574bd25a9efaeeaf1deb2ef8f877575deb333f8
-'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8-2build1.dsc' patch_2.8-2build1.dsc 1713 SHA256:f54ca76cf72db489c59b385fd1a8478cee1a9b39af3f425c146bb52393ec18fd
+$ apt-get source -qq --print-uris patch=2.8-2ubuntu0.26.04.2
+'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8.orig.tar.xz' patch_2.8.orig.tar.xz 907208 SHA512:d689d696660a662753e8660792733c3be0a94c76abfe7a28b0f9f70300c3a42d6437d081553a59bfde6e1b0d5ee13ed89be48d0b00b6da2cadbfc14a15ada603
+'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8-2ubuntu0.26.04.2.debian.tar.xz' patch_2.8-2ubuntu0.26.04.2.debian.tar.xz 11500 SHA512:4094e1d0eb83e9b37587adf4cfafc8fe79e6c09bc1d9f4390757888582559251a80cfb1c28922ff101d75e2e8e0a78c2f56a3dba877470ae55db26dccdb6592e
+'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8-2ubuntu0.26.04.2.dsc' patch_2.8-2ubuntu0.26.04.2.dsc 1831 SHA512:224602df332ad554cda807f5c486a2293853ea5ce5b3b9956ccea0ade2d7a61d1a0fa2298b871f2f7b9a95430b4b3156764e8cee74ade86561cf06e800576f94
 ```
 
 ### `dpkg` source package: `pcre2=10.46-1ubuntu0.1`
@@ -2217,14 +2228,14 @@ $ apt-get source -qq --print-uris pcre2=10.46-1ubuntu0.1
 'http://archive.ubuntu.com/ubuntu/pool/main/p/pcre2/pcre2_10.46-1ubuntu0.1.dsc' pcre2_10.46-1ubuntu0.1.dsc 2371 SHA512:d9863b1389f399bbd864a235a3d739e07a4ac50a5eb19c55c557a56b878054d385698e00f49d0cf1a785774860c129f016e270fbebb9baeef214febb48f0d4f6
 ```
 
-### `dpkg` source package: `perl=5.40.1-7ubuntu0.5`
+### `dpkg` source package: `perl=5.40.1-7ubuntu0.7`
 
 Binary Packages:
 
-- `libperl5.40:amd64=5.40.1-7ubuntu0.5`
-- `perl=5.40.1-7ubuntu0.5`
-- `perl-base=5.40.1-7ubuntu0.5`
-- `perl-modules-5.40=5.40.1-7ubuntu0.5`
+- `libperl5.40:amd64=5.40.1-7ubuntu0.7`
+- `perl=5.40.1-7ubuntu0.7`
+- `perl-base=5.40.1-7ubuntu0.7`
+- `perl-modules-5.40=5.40.1-7ubuntu0.7`
 
 Licenses: (parsed from: `/usr/share/doc/libperl5.40/copyright`, `/usr/share/doc/perl/copyright`, `/usr/share/doc/perl-base/copyright`, `/usr/share/doc/perl-modules-5.40/copyright`)
 
@@ -2254,9 +2265,15 @@ Licenses: (parsed from: `/usr/share/doc/libperl5.40/copyright`, `/usr/share/doc/
 - `Unicode`
 - `ZLIB`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris perl=5.40.1-7ubuntu0.7
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1.orig-regen-configure.tar.xz' perl_5.40.1.orig-regen-configure.tar.xz 421056 SHA512:933261779f476b0edda581270949c92e8e7dbe4bcaf1417398e708a321cdb748fe329acb703b2e74446cdfb03c20cefcab1eb972b852418ed3ea9b870db1fa86
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1.orig.tar.xz' perl_5.40.1.orig.tar.xz 13930924 SHA512:3ff16b3462ce43ff38dab21b3dfc20f81772b8c9eac19ab96ba2d5e6cbb390e2302fa76c4879f915249357cd11c7ec0d548bcbf3ab2c156df1b9fca95da3f545
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.7.debian.tar.xz' perl_5.40.1-7ubuntu0.7.debian.tar.xz 199908 SHA512:76aec594bc67bdf6b21977d3c28c5ad24f145f1041d3d9ff3179ff9a91f0887f2bd267d3bf0c37a53d854e83eb186ccb56d2360e9f3f177ceaba0de5357381bf
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.7.dsc' perl_5.40.1-7ubuntu0.7.dsc 3023 SHA512:2e4afa268e51bf2befafbfabacd94cffa29649afc4cd14f0558e46189cc0d6fcebcff4b818940522a28d0d651ac428b0bf64fa3ad33c0e9d03d2510dd3dffc4f
+```
 
 ### `dpkg` source package: `procps=2:4.0.4-9ubuntu1`
 

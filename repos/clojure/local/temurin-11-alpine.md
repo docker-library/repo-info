@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:f365eb74710a8bb0026faabb5e7a0656fabbc032b0ff06c7bbb5c2a2c7cd94ba`
-- Created: `2026-12-07T21:28:50.435423489Z`
-- Virtual Size: ~ 347.94 Mb  
+- Image ID: `sha256:83003db3a7b7e106d26f13dfc3b887da5181bde730b443d5e823913081bfb2ac`
+- Created: `2026-12-26T23:10:23.506858428Z`
+- Virtual Size: ~ 348.8 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -16,7 +16,7 @@
   - `LANGUAGE=en_US:en`
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk-11.0.33.1+1`
-  - `CLOJURE_VERSION=1.12.8.1686`
+  - `CLOJURE_VERSION=1.12.8.1691`
 
 ## `apk` (`.apk`-based packages)
 

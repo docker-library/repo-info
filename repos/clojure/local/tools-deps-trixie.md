@@ -1,10 +1,10 @@
-# `clojure:temurin-25-tools-deps-1.12.8.1686-trixie`
+# `clojure:temurin-25-tools-deps-1.12.8.1691-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:3f346a58f3c3a79dd94d4714f414b6f34dac35baae71538c6c6e086f5185bc3e`
-- Created: `2026-12-19T03:18:04.478128297Z`
-- Virtual Size: ~ 574.96 Mb  
+- Image ID: `sha256:8b156aee8f97c9422c2f016d6009ec6c3491fde0a64a7f715bd6dec61897c3f7`
+- Created: `2026-12-26T23:14:34.87410541Z`
+- Virtual Size: ~ 575.82 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["entrypoint"]`
@@ -12,7 +12,7 @@
 - Environment:
   - `PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `JAVA_HOME=/opt/java/openjdk`
-  - `CLOJURE_VERSION=1.12.8.1686`
+  - `CLOJURE_VERSION=1.12.8.1691`
 
 ## `dpkg` (`.deb`-based packages)
 

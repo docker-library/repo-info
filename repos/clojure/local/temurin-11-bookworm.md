@@ -2,16 +2,16 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:b47decd281507d23e65ad953e3f048056a74b944dafb8e9ae312f3931c1a849e`
-- Created: `2026-12-19T03:12:50.853150826Z`
-- Virtual Size: ~ 575.38 Mb  
+- Image ID: `sha256:6fdc1792109e97f5e66c39d9b78093503b7b9fb5785a798066050364b7df0768`
+- Created: `2026-12-26T23:10:40.433136195Z`
+- Virtual Size: ~ 576.25 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["clj"]`
 - Environment:
   - `PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `JAVA_HOME=/opt/java/openjdk`
-  - `CLOJURE_VERSION=1.12.8.1686`
+  - `CLOJURE_VERSION=1.12.8.1691`
 
 ## `dpkg` (`.deb`-based packages)
 
@@ -705,23 +705,30 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/e2fsprogs/1.47.0-2/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/e2fsprogs/1.47.0-2/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `expat=2.5.0-1+deb12u5`
+### `dpkg` source package: `expat=2.5.0-1+deb12u6`
 
 Binary Packages:
 
-- `libexpat1:amd64=2.5.0-1+deb12u5`
+- `libexpat1:amd64=2.5.0-1+deb12u6`
 
 Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`)
 
 - `MIT`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris expat=2.5.0-1+deb12u6
+'http://deb.debian.org/debian-security/pool/updates/main/e/expat/expat_2.5.0-1%2bdeb12u6.dsc' expat_2.5.0-1+deb12u6.dsc 2032 SHA256:d2e94b02e0b74273163249eb9e9baff0addef2b40def864f9f11e2ec1543fd46
+'http://deb.debian.org/debian-security/pool/updates/main/e/expat/expat_2.5.0.orig.tar.gz' expat_2.5.0.orig.tar.gz 8320988 SHA256:ab00ee05c7067fd10a35c5d2a4922ebba746ddd50ff83b79c828da17bbdf1757
+'http://deb.debian.org/debian-security/pool/updates/main/e/expat/expat_2.5.0-1%2bdeb12u6.debian.tar.xz' expat_2.5.0-1+deb12u6.debian.tar.xz 83092 SHA256:665dd69d4259d7fd7c0bc4bf4caff586eeb47315c1fbc65137b5998dc3880468
+```
 
-- http://snapshot.debian.org/package/expat/2.5.0-1+deb12u5/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/expat/2.5.0-1+deb12u6/ (for browsing the source)
+- https://sources.debian.net/src/expat/2.5.0-1+deb12u6/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/expat/2.5.0-1+deb12u6/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `findutils=4.9.0-4`
 
