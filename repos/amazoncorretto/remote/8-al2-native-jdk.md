@@ -1,7 +1,7 @@
 ## `amazoncorretto:8-al2-native-jdk`
 
 ```console
-$ docker pull amazoncorretto@sha256:6d2dab6ca22296e2b2a6667d71b645d4ac80ce15bc1e814fcc5c7bca54a724a4
+$ docker pull amazoncorretto@sha256:4979c73ee8081862356eb30edd29f10f363009e05ad5a75e6f3df5c953c7ba75
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,123 +14,123 @@ $ docker pull amazoncorretto@sha256:6d2dab6ca22296e2b2a6667d71b645d4ac80ce15bc1e
 ### `amazoncorretto:8-al2-native-jdk` - linux; amd64
 
 ```console
-$ docker pull amazoncorretto@sha256:a3d4c173d11b03ec1b471c5b54e7d1d65607d4eddd6382beb16c34d0b04c0e8f
+$ docker pull amazoncorretto@sha256:ef4ffcf39e69aa24990cd87d00ae5061b5b7dff08e366ebf1ab607851451ba74
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **138.1 MB (138108563 bytes)**  
+-	Total Size: **138.1 MB (138126693 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:acfd89c13b696e46017afc44939cabfa7fdcff0dacedcd2ef64fe5a8464c6ecd`
+-	Image ID: `sha256:04d36dec82f8ffbaf0b3fb58c31d86bb6ad3f14b27981d54357faa3c09d2160a`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Thu, 17 Dec 2026 21:28:05 GMT
+# Sat, 26 Dec 2026 23:05:01 GMT
 COPY /rootfs/ / # buildkit
-# Thu, 17 Dec 2026 21:28:05 GMT
+# Sat, 26 Dec 2026 23:05:01 GMT
 CMD ["/bin/bash"]
-# Thu, 17 Dec 2026 22:10:17 GMT
+# Sat, 26 Dec 2026 23:20:37 GMT
 ARG version=1.8.0_514.b01-1
-# Thu, 17 Dec 2026 22:10:17 GMT
+# Sat, 26 Dec 2026 23:20:37 GMT
 # ARGS: version=1.8.0_514.b01-1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && export resouce_version=$(echo $version | tr '-' '.' | tr '_' '.'| tr -d "b" | awk -F. '{print $2"."$4"."$5"."$6}')     && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2     && echo "localpkg_gpgcheck=1" >> /etc/yum.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-1.8.0-amazon-corretto-$version.amzn2.${ARCH}.rpm" "java-1.8.0-amazon-corretto-devel-$version.amzn2.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resouce_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: rsa sha1 (md5) pgp md5 OK" || exit 1     && yum install -y $(yum deplist "${CORRETO_TEMP}/${rpm}" |grep provider | grep -v log4j-cve | tr -s ' ' |cut -d ' ' -f 3 );     done     && yum install -y fontconfig     && rpm -i --nodeps ${CORRETO_TEMP}/*.rpm     && popd     && (find /usr/lib/jvm/java-1.8.0-amazon-corretto.${ARCH} -name "*src.zip" -delete || true)     && rm -rf ${CORRETO_TEMP}     && yum clean all     && rm -rf /var/cache/yum     && sed -i '/localpkg_gpgcheck=1/d' /etc/yum.conf # buildkit
-# Thu, 17 Dec 2026 22:10:17 GMT
+# Sat, 26 Dec 2026 23:20:37 GMT
 ENV LANG=C.UTF-8
-# Thu, 17 Dec 2026 22:10:17 GMT
+# Sat, 26 Dec 2026 23:20:37 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
 ```
 
 -	Layers:
-	-	`sha256:7cd24d2c62dd0359663b300a6b4afbfcdcd6d077bb9cc1b4c3641c305dd806e1`  
-		Last Modified: Thu, 17 Dec 2026 21:28:19 GMT  
-		Size: 62.9 MB (62935114 bytes)  
+	-	`sha256:1170d2a33a13914a9df094e6364c9487a397bd2f3c6fef7c1cf821165cef863a`  
+		Last Modified: Sat, 26 Dec 2026 04:11:10 GMT  
+		Size: 62.9 MB (62948034 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e251af7ee921e5fd8faf8c5781cb3fd015f3c804b397b0a7c8d9a2e98671d9c4`  
-		Last Modified: Thu, 17 Dec 2026 22:10:57 GMT  
-		Size: 75.2 MB (75173449 bytes)  
+	-	`sha256:e73a2ef443cf0d310edadcac835ec0e311478bc40d5ba80741028c20977d81cf`  
+		Last Modified: Sat, 26 Dec 2026 23:21:16 GMT  
+		Size: 75.2 MB (75178659 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazoncorretto:8-al2-native-jdk` - unknown; unknown
 
 ```console
-$ docker pull amazoncorretto@sha256:9927154ac3a761f751a579db33d51f954e8da1323664b90dc1717bf7566040f8
+$ docker pull amazoncorretto@sha256:4bfc7aa902f226aa056dd6411124640b3f78803d62dd48c3de84131ed7341027
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.4 MB (6412043 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ba22a72b5ed9c9c96f71a6c14729156b917aca9f1bcbb2e7b16b9bf2b5c9a84e`
+-	Image ID: `sha256:ea087ff8891958410952b0c1bb92eb6374bb325eb512fc55ed2f090aff8c11f8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a7c0ab831510cac849ff9c6cb8a3194851ac88f6fdc982dee0ccba23262135d5`  
-		Last Modified: Thu, 17 Dec 2026 22:10:55 GMT  
+	-	`sha256:df51416ee7cc50ce4c3c35fd97c35f302c8a991c773ebcdbe5a2add6df86d890`  
+		Last Modified: Sat, 26 Dec 2026 23:21:14 GMT  
 		Size: 6.4 MB (6402206 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e764191feee2648b390ebc64b66daef050a453f6b4d1c63b9d629214448650d0`  
-		Last Modified: Thu, 17 Dec 2026 22:10:54 GMT  
+	-	`sha256:3d9611b0eeb76fc265240b9488e22cbcacc706badbe8171dc3177817f4c25eba`  
+		Last Modified: Sat, 26 Dec 2026 23:21:13 GMT  
 		Size: 9.8 KB (9837 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `amazoncorretto:8-al2-native-jdk` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazoncorretto@sha256:84f7eb276149ea7c93fc3280cd71799afd19d95c5db20c2c634ebbd39622ed65
+$ docker pull amazoncorretto@sha256:222301a67fd0756c67d6c5da821f25caa066bb25f503f4e70936d9373a7c0c3d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **132.8 MB (132796941 bytes)**  
+-	Total Size: **132.8 MB (132756868 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:18272fe154631613d61cad4b485e3ba399509ea8f690a3b5a21b42c3c708ad86`
+-	Image ID: `sha256:c1ce5634e1d9c4d77118f04ab7f2db8d10b90ecfae0b52be411f71dad380d265`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Thu, 17 Dec 2026 21:28:16 GMT
+# Sat, 26 Dec 2026 23:07:13 GMT
 COPY /rootfs/ / # buildkit
-# Thu, 17 Dec 2026 21:28:16 GMT
+# Sat, 26 Dec 2026 23:07:13 GMT
 CMD ["/bin/bash"]
-# Thu, 17 Dec 2026 22:09:52 GMT
+# Sat, 26 Dec 2026 23:27:12 GMT
 ARG version=1.8.0_514.b01-1
-# Thu, 17 Dec 2026 22:09:52 GMT
+# Sat, 26 Dec 2026 23:27:12 GMT
 # ARGS: version=1.8.0_514.b01-1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && export resouce_version=$(echo $version | tr '-' '.' | tr '_' '.'| tr -d "b" | awk -F. '{print $2"."$4"."$5"."$6}')     && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2     && echo "localpkg_gpgcheck=1" >> /etc/yum.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-1.8.0-amazon-corretto-$version.amzn2.${ARCH}.rpm" "java-1.8.0-amazon-corretto-devel-$version.amzn2.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resouce_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: rsa sha1 (md5) pgp md5 OK" || exit 1     && yum install -y $(yum deplist "${CORRETO_TEMP}/${rpm}" |grep provider | grep -v log4j-cve | tr -s ' ' |cut -d ' ' -f 3 );     done     && yum install -y fontconfig     && rpm -i --nodeps ${CORRETO_TEMP}/*.rpm     && popd     && (find /usr/lib/jvm/java-1.8.0-amazon-corretto.${ARCH} -name "*src.zip" -delete || true)     && rm -rf ${CORRETO_TEMP}     && yum clean all     && rm -rf /var/cache/yum     && sed -i '/localpkg_gpgcheck=1/d' /etc/yum.conf # buildkit
-# Thu, 17 Dec 2026 22:09:52 GMT
+# Sat, 26 Dec 2026 23:27:12 GMT
 ENV LANG=C.UTF-8
-# Thu, 17 Dec 2026 22:09:52 GMT
+# Sat, 26 Dec 2026 23:27:12 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
 ```
 
 -	Layers:
-	-	`sha256:27ebd922e123dc79effe978003dca9348faf4fea95b78af8c98cd791c25cb894`  
-		Last Modified: Thu, 17 Dec 2026 21:28:31 GMT  
-		Size: 64.8 MB (64794584 bytes)  
+	-	`sha256:804fe96c93455d61a718f56d3412ea7440ebfd96103c6a08a5623fa27923375c`  
+		Last Modified: Sat, 26 Dec 2026 23:07:28 GMT  
+		Size: 64.8 MB (64783918 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5821f41ea3fb10b5eac16713424ecffd2fbcd2010efabad020156350017fb14e`  
-		Last Modified: Thu, 17 Dec 2026 22:10:36 GMT  
-		Size: 68.0 MB (68002357 bytes)  
+	-	`sha256:c2b24842dc110092f7a4d3be0bf4efab6260273eddf29b07e90e301c503fa680`  
+		Last Modified: Sat, 26 Dec 2026 23:27:54 GMT  
+		Size: 68.0 MB (67972950 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazoncorretto:8-al2-native-jdk` - unknown; unknown
 
 ```console
-$ docker pull amazoncorretto@sha256:870ac93b26e33ea28adb494544b69e0066414cfe3f412b477c99c913a69a2094
+$ docker pull amazoncorretto@sha256:cec90e559eee40a7c6a110379503f4421b0543ad609271c31c19f7810a303f2d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6198474 bytes)**  
+-	Total Size: **6.2 MB (6198473 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:06d98ef92571697646867ba6a7391efc1c0f4313920cf448295dc16507a6af06`
+-	Image ID: `sha256:961fd4aa477fb5e05a376d7316723b83d4c39aa3ee4c96af08d52636ac36c56f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4a3d1626f04f1f6e975087c95050c8cddcea58dbf38f471157ca20455d621609`  
-		Last Modified: Thu, 17 Dec 2026 22:10:34 GMT  
+	-	`sha256:f437a7c37631e1c026e2724dcacd90862a9426a4009bb4e20d3b89ce4c320d95`  
+		Last Modified: Sat, 26 Dec 2026 23:27:52 GMT  
 		Size: 6.2 MB (6188557 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d207d80388e9e5b5e0a1812f562716f343b60497dc24cb108ea9fb88f97a9283`  
-		Last Modified: Thu, 17 Dec 2026 22:10:34 GMT  
-		Size: 9.9 KB (9917 bytes)  
+	-	`sha256:e1dcd277d910758f918f5e17fdd7449d0bfba501b0c69d0e6326f76aa04e86b2`  
+		Last Modified: Sat, 26 Dec 2026 23:27:51 GMT  
+		Size: 9.9 KB (9916 bytes)  
 		MIME: application/vnd.in-toto+json
