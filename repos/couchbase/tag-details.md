@@ -8,6 +8,7 @@
 -	[`couchbase:7.6.11`](#couchbase7611)
 -	[`couchbase:7.6.12`](#couchbase7612)
 -	[`couchbase:7.6.13`](#couchbase7613)
+-	[`couchbase:7.6.14`](#couchbase7614)
 -	[`couchbase:7.6.2`](#couchbase762)
 -	[`couchbase:7.6.3`](#couchbase763)
 -	[`couchbase:7.6.4`](#couchbase764)
@@ -21,6 +22,7 @@
 -	[`couchbase:8.0.2`](#couchbase802)
 -	[`couchbase:8.0.3`](#couchbase803)
 -	[`couchbase:8.0.4`](#couchbase804)
+-	[`couchbase:8.0.5`](#couchbase805)
 -	[`couchbase:community`](#couchbasecommunity)
 -	[`couchbase:community-7.6.0`](#couchbasecommunity-760)
 -	[`couchbase:community-7.6.1`](#couchbasecommunity-761)
@@ -35,6 +37,7 @@
 -	[`couchbase:enterprise-7.6.11`](#couchbaseenterprise-7611)
 -	[`couchbase:enterprise-7.6.12`](#couchbaseenterprise-7612)
 -	[`couchbase:enterprise-7.6.13`](#couchbaseenterprise-7613)
+-	[`couchbase:enterprise-7.6.14`](#couchbaseenterprise-7614)
 -	[`couchbase:enterprise-7.6.2`](#couchbaseenterprise-762)
 -	[`couchbase:enterprise-7.6.3`](#couchbaseenterprise-763)
 -	[`couchbase:enterprise-7.6.4`](#couchbaseenterprise-764)
@@ -48,6 +51,7 @@
 -	[`couchbase:enterprise-8.0.2`](#couchbaseenterprise-802)
 -	[`couchbase:enterprise-8.0.3`](#couchbaseenterprise-803)
 -	[`couchbase:enterprise-8.0.4`](#couchbaseenterprise-804)
+-	[`couchbase:enterprise-8.0.5`](#couchbaseenterprise-805)
 -	[`couchbase:latest`](#couchbaselatest)
 
 ## `couchbase:7.6.0`
@@ -1903,6 +1907,10 @@ $ docker pull couchbase@sha256:79ff2780803ab270f74a03dd4a46ef5fcbde73195009b202d
 		Last Modified: Wed, 16 Dec 2026 02:32:23 GMT  
 		Size: 37.8 KB (37764 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `couchbase:7.6.14`
+
+**does not exist** (yet?)
 
 ## `couchbase:7.6.2`
 
@@ -5920,6 +5928,10 @@ $ docker pull couchbase@sha256:cc216eb0204ef10f64c37947cbdd5bf0c490930860e4d33ae
 		Last Modified: Wed, 16 Dec 2026 02:31:31 GMT  
 		Size: 38.4 KB (38381 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `couchbase:8.0.5`
+
+**does not exist** (yet?)
 
 ## `couchbase:community`
 
@@ -10247,6 +10259,10 @@ $ docker pull couchbase@sha256:79ff2780803ab270f74a03dd4a46ef5fcbde73195009b202d
 		Size: 37.8 KB (37764 bytes)  
 		MIME: application/vnd.in-toto+json
 
+## `couchbase:enterprise-7.6.14`
+
+**does not exist** (yet?)
+
 ## `couchbase:enterprise-7.6.2`
 
 ```console
@@ -14263,6 +14279,10 @@ $ docker pull couchbase@sha256:cc216eb0204ef10f64c37947cbdd5bf0c490930860e4d33ae
 		Last Modified: Wed, 16 Dec 2026 02:31:31 GMT  
 		Size: 38.4 KB (38381 bytes)  
 		MIME: application/vnd.in-toto+json
+
+## `couchbase:enterprise-8.0.5`
+
+**does not exist** (yet?)
 
 ## `couchbase:latest`
 
