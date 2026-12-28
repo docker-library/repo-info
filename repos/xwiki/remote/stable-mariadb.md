@@ -1,7 +1,7 @@
 ## `xwiki:stable-mariadb`
 
 ```console
-$ docker pull xwiki@sha256:c218c2e7fb52a94efeb04ae57380daa5008faa3fe70e2676877a03d801f36aa9
+$ docker pull xwiki@sha256:7ef6e7646ff6553d25364aae415bc2db1499ca69bcf9ef1f4eea7f24d23d89e8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -278,13 +278,13 @@ $ docker pull xwiki@sha256:9005925b9722dfa84e2daac24b0a9d4aa4371acb5fedebe132a2e
 ### `xwiki:stable-mariadb` - linux; arm64 variant v8
 
 ```console
-$ docker pull xwiki@sha256:b491600a52cd7958ed59e3a7fa1471e52065f8eb8fddbdf522dcd9360800116a
+$ docker pull xwiki@sha256:9da0b8b8e18779960155540716fdc53a9b37a571c33323e85525bdbae2ac070a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **811.9 MB (811916877 bytes)**  
+-	Total Size: **824.9 MB (824864567 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ba3a812d4f8a92e9176c34e146224fcc69661f3ffb6f7c87e0195257cda1f80c`
+-	Image ID: `sha256:88567dba0fa825e40d8864277c25b2dc041a3d1564517512a7e6069d9e4bc4f6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["xwiki"]`
 
@@ -363,69 +363,69 @@ EXPOSE map[8080/tcp:{}]
 ENTRYPOINT []
 # Sat, 12 Dec 2026 00:21:10 GMT
 CMD ["catalina.sh" "run"]
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 LABEL org.opencontainers.image.authors=XWiki Development Team <committers@xwiki.org>
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 LABEL org.opencontainers.image.url=https://hub.docker.com/_/xwiki
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 LABEL org.opencontainers.image.documentation=https://hub.docker.com/_/xwiki
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 LABEL org.opencontainers.image.source=https://github.com/xwiki/xwiki-docker.git
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 LABEL org.opencontainers.image.vendor=xwiki.org
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 LABEL org.opencontainers.image.licenses=LGPL-2.1
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 RUN set -eux;   apt-get update;   apt-get --no-install-recommends -y install     curl     unzip     procps     libxtst6     libxi6     libxinerama1     libdbus-glib-1-2     libcairo2     libcups2     libsm6     libx11-xcb1     libnss3     libxml2-dev     libxslt1.1;   rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 ENV CURL_OPTIONS=-fSL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 30
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 ENV LIBREOFFICE_VERSION=26.2.7
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 ENV LIBREOFFICE_SHA256_AMD64=8cd04a88396a9230264ff784ec89cc090cbfd0960c192483ba2b80fa53939416
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 ENV LIBREOFFICE_SHA256_ARM64=d871da75fe387f9dab5acb7569d46d1098835c25b53695c89152f5194ad34411
-# Tue, 15 Dec 2026 20:20:35 GMT
+# Mon, 28 Dec 2026 22:07:05 GMT
 ENV LIBREOFFICE_URL_PREFIX=https://download.documentfoundation.org/libreoffice/stable/26.2.7/deb
-# Tue, 15 Dec 2026 20:20:56 GMT
+# Mon, 28 Dec 2026 22:07:40 GMT
 RUN set -eux;   LO_ARCH="$(dpkg --print-architecture)";   case "$LO_ARCH" in     amd64) LO_ARCH_DIR=x86_64; LO_ARCH_FILE=x86-64; LO_SHA256=$LIBREOFFICE_SHA256_AMD64 ;;     arm64) LO_ARCH_DIR=aarch64; LO_ARCH_FILE=aarch64; LO_SHA256=$LIBREOFFICE_SHA256_ARM64 ;;     *) echo "Unsupported architecture [$LO_ARCH] for the LibreOffice installation" >&2; exit 1 ;;   esac;   LO_ARCHIVE="LibreOffice_${LIBREOFFICE_VERSION}_Linux_${LO_ARCH_FILE}_deb.tar.gz";   curl $CURL_OPTIONS "${LIBREOFFICE_URL_PREFIX}/${LO_ARCH_DIR}/${LO_ARCHIVE}" -o /tmp/libreoffice.tar.gz;   echo "$LO_SHA256 */tmp/libreoffice.tar.gz" | sha256sum --strict -c -;   mkdir -p /tmp/libreoffice;   tar -C /tmp/libreoffice -xf /tmp/libreoffice.tar.gz;   dpkg -i /tmp/libreoffice/LibreOffice_${LIBREOFFICE_VERSION}*_Linux_*_deb/DEBS/*.deb;   ln -fns "/opt/libreoffice${LIBREOFFICE_VERSION%.*}" /opt/libreoffice;   test -x /opt/libreoffice/program/soffice;   rm -rf /tmp/libreoffice /tmp/libreoffice.tar.gz # buildkit
-# Tue, 15 Dec 2026 20:20:56 GMT
-ENV XWIKI_VERSION=18.10.1
-# Tue, 15 Dec 2026 20:20:56 GMT
-ENV XWIKI_URL_PREFIX=https://maven.xwiki.org/releases/org/xwiki/platform/xwiki-platform-distribution-war/18.10.1
-# Tue, 15 Dec 2026 20:20:56 GMT
-ENV XWIKI_DOWNLOAD_SHA256=fb3930561487e3bf456c969858ae874608fa2362ac58ae40be606841b24a7f8e
-# Tue, 15 Dec 2026 20:21:18 GMT
+# Mon, 28 Dec 2026 22:07:40 GMT
+ENV XWIKI_VERSION=18.10.2
+# Mon, 28 Dec 2026 22:07:40 GMT
+ENV XWIKI_URL_PREFIX=https://maven.xwiki.org/releases/org/xwiki/platform/xwiki-platform-distribution-war/18.10.2
+# Mon, 28 Dec 2026 22:07:40 GMT
+ENV XWIKI_DOWNLOAD_SHA256=e7f65c6c8f5128686b21daa5866f17ea06a2d085b635f7be217cb3e01dc3ad0a
+# Mon, 28 Dec 2026 22:08:01 GMT
 RUN set -eux;   rm -rf /usr/local/tomcat/webapps/*;   mkdir -p /usr/local/tomcat/temp;   mkdir -p /usr/local/xwiki/data;   curl $CURL_OPTIONS "${XWIKI_URL_PREFIX}/xwiki-platform-distribution-war-${XWIKI_VERSION}.war" -o xwiki.war;   echo "$XWIKI_DOWNLOAD_SHA256 *xwiki.war" | sha256sum --strict -c -;   unzip -d /usr/local/tomcat/webapps/ROOT xwiki.war;   rm -f xwiki.war # buildkit
-# Tue, 15 Dec 2026 20:21:18 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 ENV MARIADB_JDBC_VERSION=4.0.0
-# Tue, 15 Dec 2026 20:21:18 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 ENV MARIADB_JDBC_SHA256=bb1211dac59ef4c54b7a8ad4755a913d36d2e81b34ca1d4cb9ffa9d5633df01f
-# Tue, 15 Dec 2026 20:21:18 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 ENV MARIADB_JDBC_PREFIX=https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/4.0.0
-# Tue, 15 Dec 2026 20:21:18 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 ENV MARIADB_JDBC_ARTIFACT=mariadb-java-client-4.0.0.jar
-# Tue, 15 Dec 2026 20:21:18 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 ENV MARIADB_JDBC_TARGET=/usr/local/tomcat/webapps/ROOT/WEB-INF/lib/mariadb-java-client-4.0.0.jar
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 RUN set -eux;   curl $CURL_OPTIONS "${MARIADB_JDBC_PREFIX}/${MARIADB_JDBC_ARTIFACT}" -o $MARIADB_JDBC_TARGET;   echo "$MARIADB_JDBC_SHA256 *$MARIADB_JDBC_TARGET" | sha256sum --strict -c - # buildkit
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 COPY tomcat/setenv.sh /usr/local/tomcat/bin/ # buildkit
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 COPY xwiki/hibernate.cfg.xml /usr/local/tomcat/webapps/ROOT/WEB-INF/hibernate.cfg.xml # buildkit
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 COPY xwiki/logback-filelog-appender.xml xwiki/logback-filelog-ref.xml /tmp/ # buildkit
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:01 GMT
 RUN set -eux;   LOGBACK=/usr/local/tomcat/webapps/ROOT/WEB-INF/classes/logback.xml;   sed -e '/<configuration/r /tmp/logback-filelog-appender.xml'       -e '/ref="stdout"/r /tmp/logback-filelog-ref.xml'       "$LOGBACK" > "$LOGBACK.new";   mv "$LOGBACK.new" "$LOGBACK";   rm -f /tmp/logback-filelog-appender.xml /tmp/logback-filelog-ref.xml # buildkit
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:02 GMT
 RUN sed -i 's/<id>org.xwiki.platform:xwiki-platform-distribution-war</<id>org.xwiki.platform:xwiki-platform-distribution-docker</'   /usr/local/tomcat/webapps/ROOT/META-INF/extension.xed # buildkit
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:02 GMT
 COPY xwiki/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh # buildkit
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:02 GMT
 VOLUME [/usr/local/xwiki]
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:02 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:22:31 GMT
+# Mon, 28 Dec 2026 22:08:02 GMT
 CMD ["xwiki"]
 ```
 
@@ -474,67 +474,67 @@ CMD ["xwiki"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6acc6429f343678490433bd7ac5e77e1c9460bbd47c59f19f194bee471f3bef2`  
-		Last Modified: Tue, 15 Dec 2026 20:22:12 GMT  
-		Size: 19.8 MB (19830333 bytes)  
+	-	`sha256:ba7e25c34c8c42310b399765b80307810796e1ae07d06d3576580f220701383e`  
+		Last Modified: Mon, 28 Dec 2026 22:09:42 GMT  
+		Size: 32.5 MB (32495300 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20f89a631e6f91a323c9e1cd5988081cd96638f7d7cb334227f4d23aea39d64c`  
-		Last Modified: Tue, 15 Dec 2026 20:22:20 GMT  
-		Size: 299.5 MB (299495665 bytes)  
+	-	`sha256:c60280e8addc65c230acf3dafc62e986428f3da7ce97e391ebe01d2f596a17ca`  
+		Last Modified: Mon, 28 Dec 2026 22:09:49 GMT  
+		Size: 299.5 MB (299496101 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8feb63442024d398db2a4e370d8520ae44abddebc495a42710168c813acd35b6`  
-		Last Modified: Tue, 15 Dec 2026 20:22:21 GMT  
-		Size: 343.3 MB (343288935 bytes)  
+	-	`sha256:c0ba975f22a3ea05ba70b3d37b095de6ff3e4f4be110fd295a5e955551b449d5`  
+		Last Modified: Mon, 28 Dec 2026 22:09:50 GMT  
+		Size: 343.6 MB (343571201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40bf4317b2d67beda4ff369cc248cd7e96334f368009d2d2b2485dd523cefd27`  
-		Last Modified: Tue, 15 Dec 2026 20:22:55 GMT  
-		Size: 765.4 KB (765412 bytes)  
+	-	`sha256:37e0498b98317286b570de497d257ea44f6a5bcdd41aed72be8a99f306173496`  
+		Last Modified: Mon, 28 Dec 2026 22:09:40 GMT  
+		Size: 765.4 KB (765413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e653ff6f5406b847f2e644ed2015c297f6ee0eb72c092ff52e4ba5e12ec217d1`  
-		Last Modified: Tue, 15 Dec 2026 20:22:55 GMT  
+	-	`sha256:5793e927efcf74fd6ef7c3ddd6bc3e73546f11e3fe1429a764d0aeff1745024e`  
+		Last Modified: Mon, 28 Dec 2026 22:09:41 GMT  
 		Size: 1.8 KB (1837 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:406dcba0cfbc056f210f95c72c22ac531a0880d50ed86b1366e6106c6c4ac0f3`  
-		Last Modified: Tue, 15 Dec 2026 20:22:55 GMT  
-		Size: 2.3 KB (2306 bytes)  
+	-	`sha256:51ddced8ec520697330fce45e68c7e49f4522a34228e7272951299ec146628b1`  
+		Last Modified: Mon, 28 Dec 2026 22:09:42 GMT  
+		Size: 2.3 KB (2310 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:adf519b55a7a9af73c4914a9566b16354b52edbdf94d29c3ba31d7c9d5fb37f3`  
-		Last Modified: Tue, 15 Dec 2026 20:22:55 GMT  
-		Size: 873.0 B  
+	-	`sha256:a468bac8bcd92e5d9af2183f49cfe1e0884d96d774d7e1f0252f3ae94be734a8`  
+		Last Modified: Mon, 28 Dec 2026 22:09:43 GMT  
+		Size: 875.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c85db0989adafbbb8a6fd21b4a15dc7d9a341ac19d0e1a20968f38505c39f1f`  
-		Last Modified: Tue, 15 Dec 2026 20:22:56 GMT  
-		Size: 2.6 KB (2565 bytes)  
+	-	`sha256:bcf18dd248464146ae1c9776e9d860bc88567dd3d49be8f846ea5a475f85f8d7`  
+		Last Modified: Mon, 28 Dec 2026 22:09:44 GMT  
+		Size: 2.6 KB (2568 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a655cbd728f24dccaa495f447ae4978d2ab503a897619c92a301457249dba793`  
-		Last Modified: Tue, 15 Dec 2026 20:22:56 GMT  
-		Size: 11.5 KB (11491 bytes)  
+	-	`sha256:d90ac0275e24ca3d00059e9691bd02ddb12dd832a9e063e9d2196d22869534dc`  
+		Last Modified: Mon, 28 Dec 2026 22:09:45 GMT  
+		Size: 11.5 KB (11496 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d2fa69e627fc5ac8263fea0140c38825cbf32b4cf361b0072dd9692867bfb725`  
-		Last Modified: Tue, 15 Dec 2026 20:22:56 GMT  
-		Size: 4.3 KB (4302 bytes)  
+	-	`sha256:ed084cd7ee84fbe6edc1e8ad031978ef5ff3fe980c23cc9948c5b6127d906011`  
+		Last Modified: Mon, 28 Dec 2026 22:09:45 GMT  
+		Size: 4.3 KB (4308 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `xwiki:stable-mariadb` - unknown; unknown
 
 ```console
-$ docker pull xwiki@sha256:5ffb10e52d91a81e5cd76c3083651c713682c20f1dd8fbeb5f5e1846935bc161
+$ docker pull xwiki@sha256:db88796f979c81db01a083aadf372bf8df20126d69db667c2963597a525508cd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.5 MB (17459791 bytes)**  
+-	Total Size: **18.4 MB (18358221 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:97c9a39482fc6ffb0882cb41e07c63deeac1153a3ae12da7efb5ecb54c938def`
+-	Image ID: `sha256:c1bc1ff575fcacba58b24ff19dad9fa2f5a9d6702b1cb4a5efc893f474b99522`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8c6564e502afd59f994a50730210d39bbfb61a2cd8bd4dd14cf5850e5f454a70`  
-		Last Modified: Tue, 15 Dec 2026 20:22:56 GMT  
-		Size: 17.4 MB (17391069 bytes)  
+	-	`sha256:339c547a5ddc52b59e9b0d50bd0c32ce3f00754746465d066fb595f34b0244a9`  
+		Last Modified: Mon, 28 Dec 2026 22:09:41 GMT  
+		Size: 18.3 MB (18288848 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:060cbbdaf2dde3dc44e95edc8fde7c1be2e4dbd374266f7c5b3b84a40d2793ce`  
-		Last Modified: Tue, 15 Dec 2026 20:22:55 GMT  
-		Size: 68.7 KB (68722 bytes)  
+	-	`sha256:d952ffddc38027562e508b976c74d79a463a0be32aff754cab30271ca34fcdc9`  
+		Last Modified: Mon, 28 Dec 2026 22:09:40 GMT  
+		Size: 69.4 KB (69373 bytes)  
 		MIME: application/vnd.in-toto+json
