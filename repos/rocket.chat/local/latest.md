@@ -1,9 +1,9 @@
-# `rocket.chat:9.1.0`
+# `rocket.chat:9.1.2`
 
 ## Docker Metadata
 
-- Image ID: `sha256:18dcf8b5d74c94238be02ac20c1692a1abe960a7d05df93d984102b2130fe5d0`
-- Created: `2026-12-19T03:42:36.861238303Z`
+- Image ID: `sha256:ee305c002e83e760bf22a7604870d2253c600bedf0e069aef05ad67b215d8c9a`
+- Created: `2026-12-26T22:57:24.65415543Z`
 - Virtual Size: ~ 1.39 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -14,7 +14,7 @@
   - `NODE_VERSION=24.24.0`
   - `YARN_VERSION=1.22.22`
   - `NODE_ENV=production`
-  - `RC_VERSION=9.1.0`
+  - `RC_VERSION=9.1.2`
   - `DEPLOY_METHOD=docker-official`
   - `MONGO_URL=mongodb://db:27017/meteor`
   - `HOME=/tmp`
