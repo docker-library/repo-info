@@ -432,14 +432,9 @@ Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`)
 
 - `MIT`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris expat=2.4.7-1ubuntu0.13
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7.orig.tar.gz' expat_2.4.7.orig.tar.gz 8316374 SHA512:91bc9792c4ba1d0ad835f633d8cfa62130692f48308eea8932ec5e13a01542120561b0f255b4adc58b1adae6f83632cbabf428b5b5c0d2ac6de542478a951232
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.13.debian.tar.xz' expat_2.4.7-1ubuntu0.13.debian.tar.xz 86088 SHA512:08932fcb4640a9cad1c29eeed59640c22127407f97f4347ec0e7ac81e65f9689c3fed5ade160128362db1d2c648f33228bf7ace083c2ed96882db1151ceeee44
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.13.dsc' expat_2.4.7-1ubuntu0.13.dsc 2100 SHA512:9cca46d2e6a6fbc79a16a0ac2c9bfde27fa23977487b5833ec93b2a5302fdd7dc1f89304add4e36c0b196282ab9bc440c94b2027afc0380669cdeb1ea7351bf8
-```
 
 ### `dpkg` source package: `findutils=4.8.0-1ubuntu3`
 
