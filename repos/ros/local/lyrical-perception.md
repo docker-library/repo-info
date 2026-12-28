@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:c0f56f5ee28dbee054b4237a7ccc9b07438e9468816a3a0f2fcc37235c72d068`
-- Created: `2026-12-02T07:15:50.98348245Z`
-- Virtual Size: ~ 4.55 Gb  
+- Image ID: `sha256:61aab32c883276acb3910ad0a6d652840541ca1337a85e6b1719662b52464642`
+- Created: `2026-12-27T00:23:08.496574876Z`
+- Virtual Size: ~ 4.77 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/ros_entrypoint.sh"]`
@@ -150,21 +150,27 @@ $ apt-get source -qq --print-uris adwaita-icon-theme=50.0-1
 'http://archive.ubuntu.com/ubuntu/pool/main/a/adwaita-icon-theme/adwaita-icon-theme_50.0-1.debian.tar.xz' adwaita-icon-theme_50.0-1.debian.tar.xz 45700 SHA256:4da8a0c5c9b6da482be11e2f4e269fd2f5334526df343085702098650c541135
 ```
 
-### `dpkg` source package: `alsa-lib=1.2.15.3-1ubuntu1.2`
+### `dpkg` source package: `alsa-lib=1.2.15.3-1ubuntu1.3`
 
 Binary Packages:
 
-- `libasound2-data=1.2.15.3-1ubuntu1.2`
-- `libasound2t64:amd64=1.2.15.3-1ubuntu1.2`
+- `libasound2-data=1.2.15.3-1ubuntu1.3`
+- `libasound2t64:amd64=1.2.15.3-1ubuntu1.3`
 
 Licenses: (parsed from: `/usr/share/doc/libasound2-data/copyright`, `/usr/share/doc/libasound2t64/copyright`)
 
 - `LGPL-2.1`
 - `LGPL-2.1+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris alsa-lib=1.2.15.3-1ubuntu1.3
+'http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.15.3.orig.tar.bz2' alsa-lib_1.2.15.3.orig.tar.bz2 1126411 SHA512:7fc0fa8a5ae02d3404d2c262c6a14fcbb8b08e25993eac86b9e89b8419ed4d293b422da77b3eb7a1930f26c316b638e5aa7bdba78b0ada9908b0362d132a0cc0
+'http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.15.3.orig.tar.bz2.asc' alsa-lib_1.2.15.3.orig.tar.bz2.asc 833 SHA512:8b6c49dd4cc6a31fc6c569560af52778c0f78b1a11c0d686a98dd1830f9cdb957ff3e2d6da6f64d8ee177fd6f765fcd8c90cfefe87e330378ae62ddae1ea5b83
+'http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.15.3-1ubuntu1.3.debian.tar.xz' alsa-lib_1.2.15.3-1ubuntu1.3.debian.tar.xz 38172 SHA512:490d88ec936cec8c7c2c136095a05020a9ef20171ba69fb486813d3170612cadf671d973bd09fb5239608bd75d06247071491307dc4e9620713f66f8dcaaf1f9
+'http://archive.ubuntu.com/ubuntu/pool/main/a/alsa-lib/alsa-lib_1.2.15.3-1ubuntu1.3.dsc' alsa-lib_1.2.15.3-1ubuntu1.3.dsc 3054 SHA512:7445e5458f6bc853cf2d1ff5c134e16927b3140bb66eb39f43626d46257a5c58a9d0d0c68b160423b69662a674802f43623d35e80a560bee6459617e23f97eb1
+```
 
 ### `dpkg` source package: `aom=3.13.1-2ubuntu0.1`
 
@@ -437,13 +443,13 @@ $ apt-get source -qq --print-uris autotools-dev=20240727.1build1
 'http://archive.ubuntu.com/ubuntu/pool/main/a/autotools-dev/autotools-dev_20240727.1build1.dsc' autotools-dev_20240727.1build1.dsc 1685 SHA256:1806daf2c205c1ac79e170c7e22c59751872631498131031e9075777e88b62b2
 ```
 
-### `dpkg` source package: `avahi=0.8-18ubuntu1.1`
+### `dpkg` source package: `avahi=0.8-18ubuntu1.1.26.04.1`
 
 Binary Packages:
 
-- `libavahi-client3:amd64=0.8-18ubuntu1.1`
-- `libavahi-common-data:amd64=0.8-18ubuntu1.1`
-- `libavahi-common3:amd64=0.8-18ubuntu1.1`
+- `libavahi-client3:amd64=0.8-18ubuntu1.1.26.04.1`
+- `libavahi-common-data:amd64=0.8-18ubuntu1.1.26.04.1`
+- `libavahi-common3:amd64=0.8-18ubuntu1.1.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libavahi-client3/copyright`, `/usr/share/doc/libavahi-common-data/copyright`, `/usr/share/doc/libavahi-common3/copyright`)
 
@@ -451,9 +457,14 @@ Licenses: (parsed from: `/usr/share/doc/libavahi-client3/copyright`, `/usr/share
 - `GPL-2`
 - `LGPL-2.1`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris avahi=0.8-18ubuntu1.1.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8.orig.tar.gz' avahi_0.8.orig.tar.gz 1591458 SHA512:c6ba76feb6e92f70289f94b3bf12e5f5c66c11628ce0aeb3cadfb72c13a5d1a9bd56d71bdf3072627a76cd103b9b056d9131aa49ffe11fa334c24ab3b596c7de
+'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-18ubuntu1.1.26.04.1.debian.tar.xz' avahi_0.8-18ubuntu1.1.26.04.1.debian.tar.xz 65776 SHA512:0ee230d15bb7cbf26af062072d0fa127e6ff950e7e4f78ef2e6f8961545e433ef9566bb3c8a5caa6f20847c5c8b12ff720fe11174cda604adb9c3d79f08fa1c1
+'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-18ubuntu1.1.26.04.1.dsc' avahi_0.8-18ubuntu1.1.26.04.1.dsc 4386 SHA512:82ab0ab22c962bc30c13281946c82868891acc9a4c28f5655158c379cd2bfaaebbe09bfb6c87c1c1308b48413a8d7545decad36dfbc855abcf418fae85fe9c6f
+```
 
 ### `dpkg` source package: `base-files=14ubuntu6.3`
 
@@ -523,18 +534,18 @@ $ apt-get source -qq --print-uris bash=5.3-2ubuntu1
 'http://archive.ubuntu.com/ubuntu/pool/main/b/bash/bash_5.3-2ubuntu1.dsc' bash_5.3-2ubuntu1.dsc 2246 SHA256:a7127d8ebb439412493b10908b3b448bf0947637d0aaac88833e3572d951e62c
 ```
 
-### `dpkg` source package: `binutils=2.46-3ubuntu2.1`
+### `dpkg` source package: `binutils=2.46-3ubuntu2.2`
 
 Binary Packages:
 
-- `binutils=2.46-3ubuntu2.1`
-- `binutils-common:amd64=2.46-3ubuntu2.1`
-- `binutils-x86-64-linux-gnu=2.46-3ubuntu2.1`
-- `libbinutils:amd64=2.46-3ubuntu2.1`
-- `libctf-nobfd0:amd64=2.46-3ubuntu2.1`
-- `libctf0:amd64=2.46-3ubuntu2.1`
-- `libgprofng0:amd64=2.46-3ubuntu2.1`
-- `libsframe3:amd64=2.46-3ubuntu2.1`
+- `binutils=2.46-3ubuntu2.2`
+- `binutils-common:amd64=2.46-3ubuntu2.2`
+- `binutils-x86-64-linux-gnu=2.46-3ubuntu2.2`
+- `libbinutils:amd64=2.46-3ubuntu2.2`
+- `libctf-nobfd0:amd64=2.46-3ubuntu2.2`
+- `libctf0:amd64=2.46-3ubuntu2.2`
+- `libgprofng0:amd64=2.46-3ubuntu2.2`
+- `libsframe3:amd64=2.46-3ubuntu2.2`
 
 Licenses: (parsed from: `/usr/share/doc/binutils/copyright`, `/usr/share/doc/binutils-common/copyright`, `/usr/share/doc/binutils-x86-64-linux-gnu/copyright`, `/usr/share/doc/libbinutils/copyright`, `/usr/share/doc/libctf-nobfd0/copyright`, `/usr/share/doc/libctf0/copyright`, `/usr/share/doc/libgprofng0/copyright`, `/usr/share/doc/libsframe3/copyright`)
 
@@ -542,9 +553,14 @@ Licenses: (parsed from: `/usr/share/doc/binutils/copyright`, `/usr/share/doc/bin
 - `GPL`
 - `LGPL`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris binutils=2.46-3ubuntu2.2
+'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.46.orig.tar.xz' binutils_2.46.orig.tar.xz 29830224 SHA512:20540d217cd57c53bc51151046b3e406ee75b80917c9b0b6c37aafaf61702ea4caec533b5554f4dea12e6e211452a6adbaa02004fec12c56e0ef31028acc427a
+'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.46-3ubuntu2.2.debian.tar.xz' binutils_2.46-3ubuntu2.2.debian.tar.xz 149088 SHA512:9d076aaf4461fb5d70686e9f873960f6a176a6daed6e614cec52921ea4de206b7ec8afbbc2ae128feb9f006d8ac4fe7635a3bedc9c8be65571b38184e05949cb
+'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.46-3ubuntu2.2.dsc' binutils_2.46-3ubuntu2.2.dsc 9151 SHA512:f59a58d068d21882ab8421f77fb70303a05a98079f5c810d3e1740032c1efe8b56ba217ed7fc58415aeaed03de7119d6cfc714618fe5eb318daac5245eb10d56
+```
 
 ### `dpkg` source package: `boost-defaults=1.90.0.1ubuntu3`
 
@@ -1259,11 +1275,11 @@ $ apt-get source -qq --print-uris cppcheck=2.19.0-3
 'http://archive.ubuntu.com/ubuntu/pool/universe/c/cppcheck/cppcheck_2.19.0-3.debian.tar.xz' cppcheck_2.19.0-3.debian.tar.xz 12448 SHA256:4a2bf771c3693fba518082beea44ba970951e72bd35cd4a2aa485bf4258a643f
 ```
 
-### `dpkg` source package: `cups=2.4.16-1ubuntu1.3`
+### `dpkg` source package: `cups=2.4.16-1ubuntu1.6`
 
 Binary Packages:
 
-- `libcups2t64:amd64=2.4.16-1ubuntu1.3`
+- `libcups2t64:amd64=2.4.16-1ubuntu1.6`
 
 Licenses: (parsed from: `/usr/share/doc/libcups2t64/copyright`)
 
@@ -1274,18 +1290,24 @@ Licenses: (parsed from: `/usr/share/doc/libcups2t64/copyright`)
 - `FSFUL`
 - `Zlib`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris cups=2.4.16-1ubuntu1.6
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16.orig.tar.gz' cups_2.4.16.orig.tar.gz 8159166 SHA512:ee0d2afdba7b713c8249912dd738c4fa87efb6f7cdb0a48a48be299d03ae4b1a02773418d6ffc4f7c5731bbae2c859bcc39695f9b93cc422ec6124b7ba179734
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16.orig.tar.gz.asc' cups_2.4.16.orig.tar.gz.asc 228 SHA512:79e6b97d30822e55d75d52fc19aa24a7a3c6f8ed3703c2ebb8447e02d1e3892aa97416687f47451d5db1c2c4a49a3b728d5173fa55ed765b91fc8a1930a83c8d
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu1.6.debian.tar.xz' cups_2.4.16-1ubuntu1.6.debian.tar.xz 430420 SHA512:caaf8b2121699d3fdd90692b1567739304218bf95b94e0928ea59a2eaeedd111d08d4806b6821d0bc6ba65106e7fe9fbcbf16cf3e5d997bc8f7568655e7755fe
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu1.6.dsc' cups_2.4.16-1ubuntu1.6.dsc 3447 SHA512:f9997116782b55464d5f20f3945ab579c376fc5c7c3e2aab7ccc38df1c62e780e1b24c426ea553502ce249db8d0a3b17de4ab85a9661ad8476db0a7497c88a9b
+```
 
-### `dpkg` source package: `curl=8.18.0-1ubuntu2.8`
+### `dpkg` source package: `curl=8.18.0-1ubuntu2.9`
 
 Binary Packages:
 
-- `curl=8.18.0-1ubuntu2.8`
-- `libcurl3t64-gnutls:amd64=8.18.0-1ubuntu2.8`
-- `libcurl4-gnutls-dev:amd64=8.18.0-1ubuntu2.8`
-- `libcurl4t64:amd64=8.18.0-1ubuntu2.8`
+- `curl=8.18.0-1ubuntu2.9`
+- `libcurl3t64-gnutls:amd64=8.18.0-1ubuntu2.9`
+- `libcurl4-gnutls-dev:amd64=8.18.0-1ubuntu2.9`
+- `libcurl4t64:amd64=8.18.0-1ubuntu2.9`
 
 Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl3t64-gnutls/copyright`, `/usr/share/doc/libcurl4-gnutls-dev/copyright`, `/usr/share/doc/libcurl4t64/copyright`)
 
@@ -1301,9 +1323,15 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris curl=8.18.0-1ubuntu2.9
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0.orig.tar.gz' curl_8.18.0.orig.tar.gz 4182005 SHA512:84f193f28369ccb7fba0d8933cfc24f5fbb282b046e7e8c2c1a0da35db8ec13d17e6407c240ce3a12cf4dccac62e5919bd98f3add77065408c6259cfe1071575
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0.orig.tar.gz.asc' curl_8.18.0.orig.tar.gz.asc 488 SHA512:fd31f4ff1dcb6c13f200cc67639b3760e6c47bead73f53f8700d3387792b57c8abe60e23f27d15d3ff9197490aa549e5c9910b271294cc3f75f4b37dc3c9af0c
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.9.debian.tar.xz' curl_8.18.0-1ubuntu2.9.debian.tar.xz 132488 SHA512:3c8a787cc37bcd2ba1b6705c8e360da8538a0550d0df6b4b5eb5558729e264a9185c04d16230ddb479364bb735c7bf7f24afe518291a2f30c58d4b7f5264a7fa
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.9.dsc' curl_8.18.0-1ubuntu2.9.dsc 3270 SHA512:afa0843efa548fb187c84afd437a00f22162ec1cf920b4aece0ddadfece90ca8854a0057d7636ed33bad61d8dc45fe121d2aa6466d1570f81a005a8eafb5b707
+```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-9ubuntu3.1`
 
@@ -1439,17 +1467,17 @@ $ apt-get source -qq --print-uris dbus-python=1.4.0-1build2
 'http://archive.ubuntu.com/ubuntu/pool/main/d/dbus-python/dbus-python_1.4.0-1build2.dsc' dbus-python_1.4.0-1build2.dsc 2990 SHA256:6829e9059df61077c9ffc2272838bbb599dce580f951b073902a22de1d467703
 ```
 
-### `dpkg` source package: `dbus=1.16.2-2ubuntu4`
+### `dpkg` source package: `dbus=1.16.2-2ubuntu4.1`
 
 Binary Packages:
 
-- `dbus=1.16.2-2ubuntu4`
-- `dbus-bin=1.16.2-2ubuntu4`
-- `dbus-daemon=1.16.2-2ubuntu4`
-- `dbus-session-bus-common=1.16.2-2ubuntu4`
-- `dbus-system-bus-common=1.16.2-2ubuntu4`
-- `dbus-user-session=1.16.2-2ubuntu4`
-- `libdbus-1-3:amd64=1.16.2-2ubuntu4`
+- `dbus=1.16.2-2ubuntu4.1`
+- `dbus-bin=1.16.2-2ubuntu4.1`
+- `dbus-daemon=1.16.2-2ubuntu4.1`
+- `dbus-session-bus-common=1.16.2-2ubuntu4.1`
+- `dbus-system-bus-common=1.16.2-2ubuntu4.1`
+- `dbus-user-session=1.16.2-2ubuntu4.1`
+- `libdbus-1-3:amd64=1.16.2-2ubuntu4.1`
 
 Licenses: (parsed from: `/usr/share/doc/dbus/copyright`, `/usr/share/doc/dbus-bin/copyright`, `/usr/share/doc/dbus-daemon/copyright`, `/usr/share/doc/dbus-session-bus-common/copyright`, `/usr/share/doc/dbus-system-bus-common/copyright`, `/usr/share/doc/dbus-user-session/copyright`, `/usr/share/doc/libdbus-1-3/copyright`)
 
@@ -1468,10 +1496,10 @@ Licenses: (parsed from: `/usr/share/doc/dbus/copyright`, `/usr/share/doc/dbus-bi
 Source:
 
 ```console
-$ apt-get source -qq --print-uris dbus=1.16.2-2ubuntu4
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus_1.16.2.orig.tar.xz' dbus_1.16.2.orig.tar.xz 1115644 SHA256:0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus_1.16.2-2ubuntu4.debian.tar.xz' dbus_1.16.2-2ubuntu4.debian.tar.xz 72252 SHA256:f1bccf4ec5d41440d6cb62fd0c60b02231c9b47de6a31e6a548beec1d42d6072
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus_1.16.2-2ubuntu4.dsc' dbus_1.16.2-2ubuntu4.dsc 3470 SHA256:5092503804ba08d1c7c24b3601827fe6490ba981687f42971b1cab1e1f92d502
+$ apt-get source -qq --print-uris dbus=1.16.2-2ubuntu4.1
+'http://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus_1.16.2.orig.tar.xz' dbus_1.16.2.orig.tar.xz 1115644 SHA512:5c26f52d85984bb9ae1dde8d7e73921eacbdf020a61ff15f00a4c240cb38a121553ee04bd66e62b28425ff9bc50f4f5e15135166573ac0888332a01a0db1faa2
+'http://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus_1.16.2-2ubuntu4.1.debian.tar.xz' dbus_1.16.2-2ubuntu4.1.debian.tar.xz 90244 SHA512:a1f5ab2358a1afdf1691004dc84b2b8fd248c85182bce441b4a78ac22fc7e21283d69965fc8f33e705527510cd6644ce5150af3a9a3718903330e6378c69a7cb
+'http://archive.ubuntu.com/ubuntu/pool/main/d/dbus/dbus_1.16.2-2ubuntu4.1.dsc' dbus_1.16.2-2ubuntu4.1.dsc 3555 SHA512:d1ebb865cb8c67aa9a1c2359f7b15e5fb53355170dc4e96bf81ebe8fc67ca0596d84b068f48307a404d87c2b35722946c564f07fea375bf3542289f6da331316
 ```
 
 ### `dpkg` source package: `dconf=0.49.0-4`
@@ -1612,13 +1640,13 @@ $ apt-get source -qq --print-uris double-conversion=3.4.0-1
 'http://archive.ubuntu.com/ubuntu/pool/universe/d/double-conversion/double-conversion_3.4.0-1.debian.tar.xz' double-conversion_3.4.0-1.debian.tar.xz 8896 SHA256:f1f2748a79992bac2c94c3cb75b13b31d40b5f095c06d9e25bbb67e774f85dde
 ```
 
-### `dpkg` source package: `dpkg=1.23.7ubuntu1`
+### `dpkg` source package: `dpkg=1.23.7ubuntu1.1`
 
 Binary Packages:
 
-- `dpkg=1.23.7ubuntu1`
-- `dpkg-dev=1.23.7ubuntu1`
-- `libdpkg-perl=1.23.7ubuntu1`
+- `dpkg=1.23.7ubuntu1.1`
+- `dpkg-dev=1.23.7ubuntu1.1`
+- `libdpkg-perl=1.23.7ubuntu1.1`
 
 Licenses: (parsed from: `/usr/share/doc/dpkg/copyright`, `/usr/share/doc/dpkg-dev/copyright`, `/usr/share/doc/libdpkg-perl/copyright`)
 
@@ -1629,9 +1657,9 @@ Licenses: (parsed from: `/usr/share/doc/dpkg/copyright`, `/usr/share/doc/dpkg-de
 Source:
 
 ```console
-$ apt-get source -qq --print-uris dpkg=1.23.7ubuntu1
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.7ubuntu1.tar.xz' dpkg_1.23.7ubuntu1.tar.xz 5773036 SHA512:94489c924b7d8588ea156fc9593fb576c1fce1b6e159d5095aacbea33c257459af523f77a5c471bbf54f3fb7787c554e90705e40d048db28c00d2e756525c6df
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.7ubuntu1.dsc' dpkg_1.23.7ubuntu1.dsc 3482 SHA512:b8af1554884f9057bfca85a0dc20a7c18f6ef1773b4ab423148360b069b99bed9624c8fdbbf9c0cc0626df9ea993b3f833ba7c2112c12157fd4d7696b3e8dc3a
+$ apt-get source -qq --print-uris dpkg=1.23.7ubuntu1.1
+'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.7ubuntu1.1.tar.xz' dpkg_1.23.7ubuntu1.1.tar.xz 5773128 SHA512:08ff8971b0bd6ab0cf8d9fbd6d0d4bece53072c559982432608eba916ed32c15600c44cd5e0824bafb742703eb284150845aa16b75da145ebac93034e3659930
+'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.7ubuntu1.1.dsc' dpkg_1.23.7ubuntu1.1.dsc 3360 SHA512:ee82df2559346c1481e0fa365f11d99e0f39592eb0e3b7838d5dd22cf426840a2a6b41c4e2c0f50aa0cab4ed2fd46372aac4e85ac08bb787a0c3e50baf91b2b9
 ```
 
 ### `dpkg` source package: `duktape=2.7.0+tests-0ubuntu4`
@@ -1768,20 +1796,25 @@ $ apt-get source -qq --print-uris empy=4.2.1-1
 'http://archive.ubuntu.com/ubuntu/pool/universe/e/empy/empy_4.2.1-1.debian.tar.xz' empy_4.2.1-1.debian.tar.xz 12064 SHA256:008aa39c6b1d3e5f3996dd34e11323707baba2482112a40bbac0dc4166d72b77
 ```
 
-### `dpkg` source package: `expat=2.7.4-1ubuntu0.4`
+### `dpkg` source package: `expat=2.7.4-1ubuntu0.6`
 
 Binary Packages:
 
-- `libexpat1:amd64=2.7.4-1ubuntu0.4`
-- `libexpat1-dev:amd64=2.7.4-1ubuntu0.4`
+- `libexpat1:amd64=2.7.4-1ubuntu0.6`
+- `libexpat1-dev:amd64=2.7.4-1ubuntu0.6`
 
 Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`, `/usr/share/doc/libexpat1-dev/copyright`)
 
 - `MIT`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris expat=2.7.4-1ubuntu0.6
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.7.4.orig.tar.gz' expat_2.7.4.orig.tar.gz 8448897 SHA512:0e157ce875ec993b4e495e0cd04979109c1f0f0dbfa707c113d9b4ed243c668fce20e5ef79ff8df2f30587cc182a0254794b2fb9bb53f938da608ace32903820
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.7.4-1ubuntu0.6.debian.tar.xz' expat_2.7.4-1ubuntu0.6.debian.tar.xz 74304 SHA512:0a7d30b0e746d1ca370b673bde659e531fc0bd9f64db3e409fad266f7f5f5846f92b2053256b7fe3d9603e13a10aba8ff5dbc46de598c763d9796d2f6e3c00a0
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.7.4-1ubuntu0.6.dsc' expat_2.7.4-1ubuntu0.6.dsc 2085 SHA512:92441ba41dc63da1df1ab833ec2a2be0ed28cd0ae98fa5d9c57a5f48b3756974588967e5d46e144b7a72a6169c9fe1d132bdc99c96b563c1c581f8c7e891fc81
+```
 
 ### `dpkg` source package: `exprtk=0.0.3-4`
 
@@ -2311,32 +2344,32 @@ $ apt-get source -qq --print-uris gcc-15=15.2.0-16ubuntu1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-15/gcc-15_15.2.0-16ubuntu1.dsc' gcc-15_15.2.0-16ubuntu1.dsc 47488 SHA256:4effae608555a1ac18393b059270c1d3c27ca3d05accaa528babe40cd22c0ade
 ```
 
-### `dpkg` source package: `gcc-16=16-20260322-1ubuntu1`
+### `dpkg` source package: `gcc-16=16-20260322-1ubuntu1.1`
 
 Binary Packages:
 
-- `cpp-16=16-20260322-1ubuntu1`
-- `cpp-16-x86-64-linux-gnu=16-20260322-1ubuntu1`
-- `gcc-16=16-20260322-1ubuntu1`
-- `gcc-16-base:amd64=16-20260322-1ubuntu1`
-- `gcc-16-x86-64-linux-gnu=16-20260322-1ubuntu1`
-- `gfortran-16=16-20260322-1ubuntu1`
-- `gfortran-16-x86-64-linux-gnu=16-20260322-1ubuntu1`
-- `libasan8:amd64=16-20260322-1ubuntu1`
-- `libatomic1:amd64=16-20260322-1ubuntu1`
-- `libcc1-0:amd64=16-20260322-1ubuntu1`
-- `libgcc-16-dev:amd64=16-20260322-1ubuntu1`
-- `libgcc-s1:amd64=16-20260322-1ubuntu1`
-- `libgfortran-16-dev:amd64=16-20260322-1ubuntu1`
-- `libgfortran5:amd64=16-20260322-1ubuntu1`
-- `libgomp1:amd64=16-20260322-1ubuntu1`
-- `libhwasan0:amd64=16-20260322-1ubuntu1`
-- `libitm1:amd64=16-20260322-1ubuntu1`
-- `liblsan0:amd64=16-20260322-1ubuntu1`
-- `libquadmath0:amd64=16-20260322-1ubuntu1`
-- `libstdc++6:amd64=16-20260322-1ubuntu1`
-- `libtsan2:amd64=16-20260322-1ubuntu1`
-- `libubsan1:amd64=16-20260322-1ubuntu1`
+- `cpp-16=16-20260322-1ubuntu1.1`
+- `cpp-16-x86-64-linux-gnu=16-20260322-1ubuntu1.1`
+- `gcc-16=16-20260322-1ubuntu1.1`
+- `gcc-16-base:amd64=16-20260322-1ubuntu1.1`
+- `gcc-16-x86-64-linux-gnu=16-20260322-1ubuntu1.1`
+- `gfortran-16=16-20260322-1ubuntu1.1`
+- `gfortran-16-x86-64-linux-gnu=16-20260322-1ubuntu1.1`
+- `libasan8:amd64=16-20260322-1ubuntu1.1`
+- `libatomic1:amd64=16-20260322-1ubuntu1.1`
+- `libcc1-0:amd64=16-20260322-1ubuntu1.1`
+- `libgcc-16-dev:amd64=16-20260322-1ubuntu1.1`
+- `libgcc-s1:amd64=16-20260322-1ubuntu1.1`
+- `libgfortran-16-dev:amd64=16-20260322-1ubuntu1.1`
+- `libgfortran5:amd64=16-20260322-1ubuntu1.1`
+- `libgomp1:amd64=16-20260322-1ubuntu1.1`
+- `libhwasan0:amd64=16-20260322-1ubuntu1.1`
+- `libitm1:amd64=16-20260322-1ubuntu1.1`
+- `liblsan0:amd64=16-20260322-1ubuntu1.1`
+- `libquadmath0:amd64=16-20260322-1ubuntu1.1`
+- `libstdc++6:amd64=16-20260322-1ubuntu1.1`
+- `libtsan2:amd64=16-20260322-1ubuntu1.1`
+- `libubsan1:amd64=16-20260322-1ubuntu1.1`
 
 Licenses: (parsed from: `/usr/share/doc/cpp-16/copyright`, `/usr/share/doc/cpp-16-x86-64-linux-gnu/copyright`, `/usr/share/doc/gcc-16/copyright`, `/usr/share/doc/gcc-16-base/copyright`, `/usr/share/doc/gcc-16-x86-64-linux-gnu/copyright`, `/usr/share/doc/gfortran-16/copyright`, `/usr/share/doc/gfortran-16-x86-64-linux-gnu/copyright`, `/usr/share/doc/libasan8/copyright`, `/usr/share/doc/libatomic1/copyright`, `/usr/share/doc/libcc1-0/copyright`, `/usr/share/doc/libgcc-16-dev/copyright`, `/usr/share/doc/libgcc-s1/copyright`, `/usr/share/doc/libgfortran-16-dev/copyright`, `/usr/share/doc/libgfortran5/copyright`, `/usr/share/doc/libgomp1/copyright`, `/usr/share/doc/libhwasan0/copyright`, `/usr/share/doc/libitm1/copyright`, `/usr/share/doc/liblsan0/copyright`, `/usr/share/doc/libquadmath0/copyright`, `/usr/share/doc/libstdc++6/copyright`, `/usr/share/doc/libtsan2/copyright`, `/usr/share/doc/libubsan1/copyright`)
 
@@ -2350,10 +2383,10 @@ Licenses: (parsed from: `/usr/share/doc/cpp-16/copyright`, `/usr/share/doc/cpp-1
 Source:
 
 ```console
-$ apt-get source -qq --print-uris gcc-16=16-20260322-1ubuntu1
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16-20260322.orig.tar.gz' gcc-16_16-20260322.orig.tar.gz 101830903 SHA256:7be0bbf2ed1797e31161993ea641331d230b9b95f1ca263e7e840a5843b61a4a
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16-20260322-1ubuntu1.debian.tar.xz' gcc-16_16-20260322-1ubuntu1.debian.tar.xz 629144 SHA256:d2912b1539846a5bfbe23e22191fb510d70af5d54ec2af5a15edff9b0ab95d9b
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16-20260322-1ubuntu1.dsc' gcc-16_16-20260322-1ubuntu1.dsc 52875 SHA256:64a579a45be2dafef92bf8e0984223dd1c009df061d2890f584fd8c08f41b2f2
+$ apt-get source -qq --print-uris gcc-16=16-20260322-1ubuntu1.1
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16-20260322.orig.tar.gz' gcc-16_16-20260322.orig.tar.gz 101830903 SHA512:cd77ff79376e6ede6d5d3eff82204aa1df437f1d4e73e05f11676e684a2b9619722144d8eb61ef53f966364e4167592bec78f05ba5c8ed54b6e5121fa50e1bfa
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16-20260322-1ubuntu1.1.debian.tar.xz' gcc-16_16-20260322-1ubuntu1.1.debian.tar.xz 629884 SHA512:b5eb4392344fa56d6b124f879c7259f75b0d19bf1bb8afc8bcdbe55cdbab943590500c0c8f63a29c5e51fa75528d87098653a3b9ae93de12285d90638d800d8b
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16-20260322-1ubuntu1.1.dsc' gcc-16_16-20260322-1ubuntu1.1.dsc 52878 SHA512:8efe88bcc92ed166e38d73aabdb53a9f0da970b5958f14e499bc5b6440e03602a639a83d5c36c8ad97ba8d459094e076bef6c99f15da6b1e6b8593b918b38173
 ```
 
 ### `dpkg` source package: `gcc-defaults=1.230ubuntu1`
@@ -2685,15 +2718,15 @@ $ apt-get source -qq --print-uris glib2.0=2.88.0-1ubuntu0.1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/glib2.0/glib2.0_2.88.0-1ubuntu0.1.dsc' glib2.0_2.88.0-1ubuntu0.1.dsc 4936 SHA512:c195c8d769868d46f91f29e3a0af17d833be2fc2007d4bade31276bb80cb895d015dd74824c9e20b03b83a38d322472aa0f4fa4df9cc8e5851b8b04462a4158b
 ```
 
-### `dpkg` source package: `glibc=2.43-2ubuntu2.7`
+### `dpkg` source package: `glibc=2.43-2ubuntu2.9`
 
 Binary Packages:
 
-- `libc-bin=2.43-2ubuntu2.7`
-- `libc-dev-bin=2.43-2ubuntu2.7`
-- `libc-gconv-modules-extra:amd64=2.43-2ubuntu2.7`
-- `libc6:amd64=2.43-2ubuntu2.7`
-- `libc6-dev:amd64=2.43-2ubuntu2.7`
+- `libc-bin=2.43-2ubuntu2.9`
+- `libc-dev-bin=2.43-2ubuntu2.9`
+- `libc-gconv-modules-extra:amd64=2.43-2ubuntu2.9`
+- `libc6:amd64=2.43-2ubuntu2.9`
+- `libc6-dev:amd64=2.43-2ubuntu2.9`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc-dev-bin/copyright`, `/usr/share/doc/libc-gconv-modules-extra/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/libc6-dev/copyright`)
 
@@ -2731,9 +2764,15 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `Univ-Coimbra`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris glibc=2.43-2ubuntu2.9
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz' glibc_2.43.orig.tar.xz 20297012 SHA512:25765f86bf54a22fc69dd13023ec9be59bd7e1f9d6ea1630cf21851898df2043bb8a01538c4b5fdd06495d0163289362b0768b391b0617f709b89a777168291c
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz.asc' glibc_2.43.orig.tar.xz.asc 1018 SHA512:6e26f0edee146710bcb73c3890c455e8b479009f99d284c43ea695b73bfe45e4ba47d1460300ce8c7496689b0c21a1c77e6359e005957973648b86755160c8f5
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.9.debian.tar.xz' glibc_2.43-2ubuntu2.9.debian.tar.xz 561288 SHA512:59f52a6b455c635d76cf41c67aefd6d80f1711eff951b28d4ee4a84a5c1257a398dbc4485a315120f7900e2a4beb69b32d9881458c055d41cd2aa0957f9223c3
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.9.dsc' glibc_2.43-2ubuntu2.9.dsc 9078 SHA512:ead58a9cb72fd7a5ff9dfca2902dbcad74d66112e58a88cd3912ff7f52f30fe0db9acbab552ec0a33f8125397322222bb3e59eb79817fb83c4ea58db4a66b059
+```
 
 ### `dpkg` source package: `glycin=2.1.5+ds-0ubuntu0.2`
 
@@ -2791,16 +2830,9 @@ $ apt-get source -qq --print-uris gmp=2:6.3.0+dfsg-5ubuntu2
 
 Binary Packages:
 
-- `dirmngr=2.4.8-4ubuntu3.1`
-- `gnupg=2.4.8-4ubuntu3.1`
-- `gnupg2=2.4.8-4ubuntu3.1`
-- `gpg=2.4.8-4ubuntu3.1`
-- `gpg-agent=2.4.8-4ubuntu3.1`
-- `gpgconf=2.4.8-4ubuntu3.1`
-- `gpgsm=2.4.8-4ubuntu3.1`
 - `gpgv=2.4.8-4ubuntu3.1`
 
-Licenses: (parsed from: `/usr/share/doc/dirmngr/copyright`, `/usr/share/doc/gnupg/copyright`, `/usr/share/doc/gnupg2/copyright`, `/usr/share/doc/gpg/copyright`, `/usr/share/doc/gpg-agent/copyright`, `/usr/share/doc/gpgconf/copyright`, `/usr/share/doc/gpgsm/copyright`, `/usr/share/doc/gpgv/copyright`)
+Licenses: (parsed from: `/usr/share/doc/gpgv/copyright`)
 
 - `BSD-3-clause`
 - `CC0-1.0`
@@ -2825,6 +2857,44 @@ $ apt-get source -qq --print-uris gnupg2=2.4.8-4ubuntu3.1
 'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.8.orig.tar.bz2.asc' gnupg2_2.4.8.orig.tar.bz2.asc 228 SHA512:f739eb41481149e145724969e94907ac55e082da0456e1343da24488958ecd020225b45e1d5dc4c93abc06fe89d942e892b488a460f3278f9f2bcff5f51c8ca0
 'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.8-4ubuntu3.1.debian.tar.xz' gnupg2_2.4.8-4ubuntu3.1.debian.tar.xz 123432 SHA512:29bb48c1c26419ffecef8a72945c023949f39825e01ae795aff52a043032d5368acb3531b6c3e05c774ab7543192440e0d8749685fcf1760710f2efe3326486c
 'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.8-4ubuntu3.1.dsc' gnupg2_2.4.8-4ubuntu3.1.dsc 5091 SHA512:e718d5cdfd471fcf8b80f8e6938f44c5e15153b4acd3f6cf45f3cbe6c321e6c4f362d991643a2a6aefa804ebdcb01e96a900e20d944f5fbe4ecc42ed0f270941
+```
+
+### `dpkg` source package: `gnupg2=2.4.8-4ubuntu3.2`
+
+Binary Packages:
+
+- `dirmngr=2.4.8-4ubuntu3.2`
+- `gnupg=2.4.8-4ubuntu3.2`
+- `gnupg2=2.4.8-4ubuntu3.2`
+- `gpg=2.4.8-4ubuntu3.2`
+- `gpg-agent=2.4.8-4ubuntu3.2`
+- `gpgconf=2.4.8-4ubuntu3.2`
+- `gpgsm=2.4.8-4ubuntu3.2`
+
+Licenses: (parsed from: `/usr/share/doc/dirmngr/copyright`, `/usr/share/doc/gnupg/copyright`, `/usr/share/doc/gnupg2/copyright`, `/usr/share/doc/gpg/copyright`, `/usr/share/doc/gpg-agent/copyright`, `/usr/share/doc/gpgconf/copyright`, `/usr/share/doc/gpgsm/copyright`)
+
+- `BSD-3-clause`
+- `CC0-1.0`
+- `Expat`
+- `GPL-2+`
+- `GPL-2.0`
+- `GPL-3`
+- `GPL-3+`
+- `LGPL-2.1`
+- `LGPL-2.1+`
+- `LGPL-3`
+- `LGPL-3+`
+- `RFC-Reference`
+- `TinySCHEME`
+- `permissive`
+
+Source:
+
+```console
+$ apt-get source -qq --print-uris gnupg2=2.4.8-4ubuntu3.2
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.8.orig.tar.bz2' gnupg2_2.4.8.orig.tar.bz2 8017685 SHA512:d7f07a258141a583bc8be18c0984d7dfe8508f12c624c053881ee63dfee11adcda8de216bcaaef9f5d24a1e217de70bf69ee2e3cc43b0da66a0e571ce9c4b436
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.8-4ubuntu3.2.debian.tar.xz' gnupg2_2.4.8-4ubuntu3.2.debian.tar.xz 124484 SHA512:1f7502ee3006e07f5d32190f1fae18fbea1d3bdbf9ad2de0cc4d3b46820fb67ef65ba8b58e70a7d71ac3aef07e94fff726eae0375ff88e1a94ccd6bf2577bf29
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.8-4ubuntu3.2.dsc' gnupg2_2.4.8-4ubuntu3.2.dsc 4876 SHA512:e477fa7d439ec53a60d2bc9045df19829146fe4bb03f8f8655566efcb50f5d16349b51a1dab297f666a3c12948ef8d154f14d07d169e02906df6504a715865ed
 ```
 
 ### `dpkg` source package: `gnutls28=3.8.12-2ubuntu1.1`
@@ -2886,12 +2956,12 @@ $ apt-get source -qq --print-uris googletest=1.17.0-1build1
 'http://archive.ubuntu.com/ubuntu/pool/universe/g/googletest/googletest_1.17.0-1build1.dsc' googletest_1.17.0-1build1.dsc 2134 SHA256:74ce4c087bc2b34d77fa7e83b9d0e3ed3998a3e56c72bb0f45f1c6b959d73db6
 ```
 
-### `dpkg` source package: `gpgme1.0=2.0.1-2build1`
+### `dpkg` source package: `gpgme1.0=2.0.1-2ubuntu0.1`
 
 Binary Packages:
 
-- `libgpgme-dev=2.0.1-2build1`
-- `libgpgme45:amd64=2.0.1-2build1`
+- `libgpgme-dev=2.0.1-2ubuntu0.1`
+- `libgpgme45:amd64=2.0.1-2ubuntu0.1`
 
 Licenses: (parsed from: `/usr/share/doc/libgpgme-dev/copyright`, `/usr/share/doc/libgpgme45/copyright`)
 
@@ -2909,11 +2979,10 @@ Licenses: (parsed from: `/usr/share/doc/libgpgme-dev/copyright`, `/usr/share/doc
 Source:
 
 ```console
-$ apt-get source -qq --print-uris gpgme1.0=2.0.1-2build1
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/gpgme1.0_2.0.1.orig.tar.bz2' gpgme1.0_2.0.1.orig.tar.bz2 1392080 SHA256:821ab0695c842eab51752a81980c92b0410c7eadd04103f791d5d2a526784966
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/gpgme1.0_2.0.1.orig.tar.bz2.asc' gpgme1.0_2.0.1.orig.tar.bz2.asc 265 SHA256:278ce6f814c584972775702357640429da8364e609fd1a866549c089497fbcab
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/gpgme1.0_2.0.1-2build1.debian.tar.xz' gpgme1.0_2.0.1-2build1.debian.tar.xz 21264 SHA256:f3bf4f8c92d18a0131128b39cf864526e16d1ca253b1a26fd4098e4dc30884d6
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/gpgme1.0_2.0.1-2build1.dsc' gpgme1.0_2.0.1-2build1.dsc 2645 SHA256:9e03451ec519724837faa63bccd013ca76666c365f12ab7a8dc3e15bfc7fbbff
+$ apt-get source -qq --print-uris gpgme1.0=2.0.1-2ubuntu0.1
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/gpgme1.0_2.0.1.orig.tar.bz2' gpgme1.0_2.0.1.orig.tar.bz2 1392080 SHA512:ad19169594b6048b11df9311080e179232ff03def08f377e7d7536a3a91e12f722cbae93e80364b73db013152b327bc3457ec9a9ddea9c660d74f389f6ab8837
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/gpgme1.0_2.0.1-2ubuntu0.1.debian.tar.xz' gpgme1.0_2.0.1-2ubuntu0.1.debian.tar.xz 21856 SHA512:412f20ddd9f08ca5fbdcff9b3b91bba30825827c260dc433f3447ae9a684292926ab612a365c015bf05c1bcb55d1faed64db64c29ff82b3c7d62cb570bcde81f
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/gpgme1.0_2.0.1-2ubuntu0.1.dsc' gpgme1.0_2.0.1-2ubuntu0.1.dsc 2139 SHA512:64d912bbe253182cb0c378207aa7d016ad50065c1de7a47be54d7a65c3a83738e8d8a737e6d1b4673a3def614b6d1c99be07b492dbf6a4da17f36363cb0e6c21
 ```
 
 ### `dpkg` source package: `gpgmepp=2.0.0-2`
@@ -3044,11 +3113,11 @@ $ apt-get source -qq --print-uris grep=3.12-1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/grep/grep_3.12-1.debian.tar.xz' grep_3.12-1.debian.tar.xz 24160 SHA256:5baef65e599c41285a0393c1c6845c03c9b29f14765447911a1871a50321fd42
 ```
 
-### `dpkg` source package: `gst-plugins-base1.0=1.28.2-1ubuntu0.3`
+### `dpkg` source package: `gst-plugins-base1.0=1.28.2-1ubuntu0.6`
 
 Binary Packages:
 
-- `libgstreamer-plugins-base1.0-0:amd64=1.28.2-1ubuntu0.3`
+- `libgstreamer-plugins-base1.0-0:amd64=1.28.2-1ubuntu0.6`
 
 Licenses: (parsed from: `/usr/share/doc/libgstreamer-plugins-base1.0-0/copyright`)
 
@@ -3063,15 +3132,21 @@ Licenses: (parsed from: `/usr/share/doc/libgstreamer-plugins-base1.0-0/copyright
 - `MIT`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris gst-plugins-base1.0=1.28.2-1ubuntu0.6
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.28.2.orig.tar.xz' gst-plugins-base1.0_1.28.2.orig.tar.xz 2529100 SHA512:68f09ed6c456b2763514ad65153e53139e8fe8fe188045da4a7b21b9bc5c607507bb8d84ad79162444e3281cd8b642dd78f73da59cb3dffbab43d8fe6c943dbe
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.28.2.orig.tar.xz.asc' gst-plugins-base1.0_1.28.2.orig.tar.xz.asc 833 SHA512:b2b86cd61a5e45a9e6d7da19360c933525704e79db9c9ab463da1c79ade44d9ebda19f7a7cfc4715079066906ba8d93457af53b6428efdc69db4c10b8a3d2d8c
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.28.2-1ubuntu0.6.debian.tar.xz' gst-plugins-base1.0_1.28.2-1ubuntu0.6.debian.tar.xz 72712 SHA512:9f0b1f40a2d854459210738d9fce353ce5ddeac3dc1c82906b958b697eec37a861e8768079a29166c5236cba3cef2a01ef601cb40b012f4f891247fc202da4c6
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.28.2-1ubuntu0.6.dsc' gst-plugins-base1.0_1.28.2-1ubuntu0.6.dsc 4247 SHA512:1fe6b0a98fb0b01a3a7123dd19ea3717d378f0facd0ead0c1f020a91e0a7ab5cd5a3da12217131fe6164714bf768bf28b5631f241bf90b854a294e03e0946113
+```
 
-### `dpkg` source package: `gstreamer1.0=1.28.2-1ubuntu0.1`
+### `dpkg` source package: `gstreamer1.0=1.28.2-1ubuntu0.2`
 
 Binary Packages:
 
-- `libgstreamer1.0-0:amd64=1.28.2-1ubuntu0.1`
+- `libgstreamer1.0-0:amd64=1.28.2-1ubuntu0.2`
 
 Licenses: (parsed from: `/usr/share/doc/libgstreamer1.0-0/copyright`)
 
@@ -3084,9 +3159,15 @@ Licenses: (parsed from: `/usr/share/doc/libgstreamer1.0-0/copyright`)
 - `MPL-2.0`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris gstreamer1.0=1.28.2-1ubuntu0.2
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.2.orig.tar.xz' gstreamer1.0_1.28.2.orig.tar.xz 1932984 SHA512:35119aa759d2e81331f35977cbf791594c74ce19643663e093b01a65adedb9a4aadbea39f26057501647be0c00bed8bbfcae2d1fad8ba71586cc817aed70af69
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.2.orig.tar.xz.asc' gstreamer1.0_1.28.2.orig.tar.xz.asc 833 SHA512:075c10ea8f427c7e6a1fbe143a2fc88dfbcf9e6a78088b597ff4f4b97ce1688e3d4a86f1ab49a9c5d5df3966ceac80f6f06b84f66e0432ce9ec0c156b341e983
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.2-1ubuntu0.2.debian.tar.xz' gstreamer1.0_1.28.2-1ubuntu0.2.debian.tar.xz 63652 SHA512:81ef4362f2af92e8f302c2786445fdf4da6886d6362c9abe74fe2f122bb420ade23c0b8256a689f6d1802e381dcb73de7ff6a588f78f5a445649af2a3d03abcf
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.2-1ubuntu0.2.dsc' gstreamer1.0_1.28.2-1ubuntu0.2.dsc 3102 SHA512:6acd6adfb7583aea104f7a6e0df9b06b1cf69909ce1713819332021ff7686be3c1ae6ec3e4288703360c496de5647bd26bf7bd71dfc12640b5f23ad80cc566ba
+```
 
 ### `dpkg` source package: `gtk+3.0=3.24.52-0ubuntu1`
 
@@ -3326,13 +3407,13 @@ $ apt-get source -qq --print-uris hwloc=2.13.0-2
 'http://archive.ubuntu.com/ubuntu/pool/universe/h/hwloc/hwloc_2.13.0-2.debian.tar.xz' hwloc_2.13.0-2.debian.tar.xz 14396 SHA256:ccbb2db0f0ebdd728c6abfe4a80cba63c1b9f0e7070100b8945b38c63cfc4951
 ```
 
-### `dpkg` source package: `icu=78.2-2ubuntu1`
+### `dpkg` source package: `icu=78.2-2ubuntu1.1`
 
 Binary Packages:
 
-- `icu-devtools=78.2-2ubuntu1`
-- `libicu-dev:amd64=78.2-2ubuntu1`
-- `libicu78:amd64=78.2-2ubuntu1`
+- `icu-devtools=78.2-2ubuntu1.1`
+- `libicu-dev:amd64=78.2-2ubuntu1.1`
+- `libicu78:amd64=78.2-2ubuntu1.1`
 
 Licenses: (parsed from: `/usr/share/doc/icu-devtools/copyright`, `/usr/share/doc/libicu-dev/copyright`, `/usr/share/doc/libicu78/copyright`)
 
@@ -3342,11 +3423,11 @@ Licenses: (parsed from: `/usr/share/doc/icu-devtools/copyright`, `/usr/share/doc
 Source:
 
 ```console
-$ apt-get source -qq --print-uris icu=78.2-2ubuntu1
-'http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_78.2.orig.tar.gz' icu_78.2.orig.tar.gz 27970651 SHA256:3e99687b5c435d4b209630e2d2ebb79906c984685e78635078b672e03c89df35
-'http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_78.2.orig.tar.gz.asc' icu_78.2.orig.tar.gz.asc 228 SHA256:09220c6136a2f451a7ba0fc6fb96c1d393464cd0ba44953085f9a23c454fae66
-'http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_78.2-2ubuntu1.debian.tar.xz' icu_78.2-2ubuntu1.debian.tar.xz 66656 SHA256:9b858204fc6defa1d26d9fc9213197931b1c956215129cb499c6f4322794eb0f
-'http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_78.2-2ubuntu1.dsc' icu_78.2-2ubuntu1.dsc 2264 SHA256:c1fb577273b2eb1feb11a8cc594229857bc7d673cae964d1aeca897d2c879d65
+$ apt-get source -qq --print-uris icu=78.2-2ubuntu1.1
+'http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_78.2.orig.tar.gz' icu_78.2.orig.tar.gz 27970651 SHA512:92feddfe81c57336f386c7cbc9f6d976bf349db148a77a247c4559676f51116115c8c52c4d907feb50933f72ab75fd8e48be092bf9c8ca33a3e8fabc9372a5d6
+'http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_78.2.orig.tar.gz.asc' icu_78.2.orig.tar.gz.asc 228 SHA512:7af71f82e1c0d08620a1b27a4adcfa419d14d7726d78a9f8f49f8131008f43cb4723ddbd230689e9b3eeddeca8ac3e3babda64d739e9a17f00d924b53fa18c5d
+'http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_78.2-2ubuntu1.1.debian.tar.xz' icu_78.2-2ubuntu1.1.debian.tar.xz 67128 SHA512:84a046c5033648251e072940a522a603057c2c5f3a3e48635c5905103ed3ca36cd1977637170bb7954d2b9c706f5f8adbf664489d0c07c219d28e5107b067a59
+'http://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_78.2-2ubuntu1.1.dsc' icu_78.2-2ubuntu1.1.dsc 2351 SHA512:3b063d8d7a96a3ab6fef00f4d93ab2988a23cc8991b32ccce11bd637c4cf48add2ea5bbf996c1ea2b1be8124eb93e6158413d98da30dd03434354ae3d29512bd
 ```
 
 ### `dpkg` source package: `imath=3.1.12-1ubuntu5`
@@ -3536,21 +3617,26 @@ $ apt-get source -qq --print-uris jbigkit=2.1-6.1ubuntu3
 'http://archive.ubuntu.com/ubuntu/pool/main/j/jbigkit/jbigkit_2.1-6.1ubuntu3.dsc' jbigkit_2.1-6.1ubuntu3.dsc 2170 SHA256:5e628221c5cff4b55df8134dea3396f151cb8fb86d4c9234e463a093e7382837
 ```
 
-### `dpkg` source package: `jpeg-xl=0.11.1-6ubuntu4.2`
+### `dpkg` source package: `jpeg-xl=0.11.1-6ubuntu4.4`
 
 Binary Packages:
 
-- `libjxl-dev:amd64=0.11.1-6ubuntu4.2`
-- `libjxl0.11:amd64=0.11.1-6ubuntu4.2`
+- `libjxl-dev:amd64=0.11.1-6ubuntu4.4`
+- `libjxl0.11:amd64=0.11.1-6ubuntu4.4`
 
 Licenses: (parsed from: `/usr/share/doc/libjxl-dev/copyright`, `/usr/share/doc/libjxl0.11/copyright`)
 
 - `BSD-3-clause-Google`
 - `ISC-License`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris jpeg-xl=0.11.1-6ubuntu4.4
+'http://archive.ubuntu.com/ubuntu/pool/main/j/jpeg-xl/jpeg-xl_0.11.1.orig.tar.gz' jpeg-xl_0.11.1.orig.tar.gz 1876134 SHA512:0cfd81d9d3b783f96bd04f244d73ffbc12186c89993d46064a2751bef0a446a5e86be05add5c10f60d4482d39333d9bf3f9a866d6eb84f8fa0d4e8b5828fd74c
+'http://archive.ubuntu.com/ubuntu/pool/main/j/jpeg-xl/jpeg-xl_0.11.1-6ubuntu4.4.debian.tar.xz' jpeg-xl_0.11.1-6ubuntu4.4.debian.tar.xz 27268 SHA512:4054498c0c099872244ec8d23c15057d031ee43c851a654b23736be59f92a70c1e4cee1f00f570a824e0daa1772bfc88ed901ef25333e2b2e2bd6aad0934c9e4
+'http://archive.ubuntu.com/ubuntu/pool/main/j/jpeg-xl/jpeg-xl_0.11.1-6ubuntu4.4.dsc' jpeg-xl_0.11.1-6ubuntu4.4.dsc 3324 SHA512:13d6de29e787f2eb7b6b3ef3823c6c47027d1ddc22bc24f47fb779562663b16a72cfb498329340d28c88b22fee0cfc23cd0b33467cc3cb6bd1a36b314735b7e4
+```
 
 ### `dpkg` source package: `jqueryui=1.13.2+dfsg-1build1`
 
@@ -3638,28 +3724,33 @@ $ apt-get source -qq --print-uris kmod=34.2-2ubuntu2
 'http://archive.ubuntu.com/ubuntu/pool/main/k/kmod/kmod_34.2-2ubuntu2.dsc' kmod_34.2-2ubuntu2.dsc 2531 SHA256:a70cb48c8df89cd532e46bf32669bdc97b60eaa631927426cce543bbc3495f23
 ```
 
-### `dpkg` source package: `krb5=1.22.1-2ubuntu4.3`
+### `dpkg` source package: `krb5=1.22.1-2ubuntu4.4`
 
 Binary Packages:
 
-- `krb5-multidev:amd64=1.22.1-2ubuntu4.3`
-- `libgssapi-krb5-2:amd64=1.22.1-2ubuntu4.3`
-- `libgssrpc4t64:amd64=1.22.1-2ubuntu4.3`
-- `libk5crypto3:amd64=1.22.1-2ubuntu4.3`
-- `libkadm5clnt-mit12:amd64=1.22.1-2ubuntu4.3`
-- `libkadm5srv-mit12:amd64=1.22.1-2ubuntu4.3`
-- `libkdb5-10t64:amd64=1.22.1-2ubuntu4.3`
-- `libkrb5-3:amd64=1.22.1-2ubuntu4.3`
-- `libkrb5-dev:amd64=1.22.1-2ubuntu4.3`
-- `libkrb5support0:amd64=1.22.1-2ubuntu4.3`
+- `krb5-multidev:amd64=1.22.1-2ubuntu4.4`
+- `libgssapi-krb5-2:amd64=1.22.1-2ubuntu4.4`
+- `libgssrpc4t64:amd64=1.22.1-2ubuntu4.4`
+- `libk5crypto3:amd64=1.22.1-2ubuntu4.4`
+- `libkadm5clnt-mit12:amd64=1.22.1-2ubuntu4.4`
+- `libkadm5srv-mit12:amd64=1.22.1-2ubuntu4.4`
+- `libkdb5-10t64:amd64=1.22.1-2ubuntu4.4`
+- `libkrb5-3:amd64=1.22.1-2ubuntu4.4`
+- `libkrb5-dev:amd64=1.22.1-2ubuntu4.4`
+- `libkrb5support0:amd64=1.22.1-2ubuntu4.4`
 
 Licenses: (parsed from: `/usr/share/doc/krb5-multidev/copyright`, `/usr/share/doc/libgssapi-krb5-2/copyright`, `/usr/share/doc/libgssrpc4t64/copyright`, `/usr/share/doc/libk5crypto3/copyright`, `/usr/share/doc/libkadm5clnt-mit12/copyright`, `/usr/share/doc/libkadm5srv-mit12/copyright`, `/usr/share/doc/libkdb5-10t64/copyright`, `/usr/share/doc/libkrb5-3/copyright`, `/usr/share/doc/libkrb5-dev/copyright`, `/usr/share/doc/libkrb5support0/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris krb5=1.22.1-2ubuntu4.4
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1.orig.tar.gz' krb5_1.22.1.orig.tar.gz 8747101 SHA512:c33bfada5e0c035133436031d9818ad97b0ff08578691c832b743c55751a2cf9460501d3cc658ab79655ed7a0f9f4795ba94b363d6b616795d9bdca668825c52
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.4.debian.tar.xz' krb5_1.22.1-2ubuntu4.4.debian.tar.xz 136248 SHA512:8647794240c23d409134f081ae419b9091f57278f1ab17c115aa77fccf2647875d55c35f986741b366ad593eeae1cfc02a8601aa3b969e5690a295f5f0d4096a
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.4.dsc' krb5_1.22.1-2ubuntu4.4.dsc 3920 SHA512:806936f8fcf9490a67fd49ba4a3650a07bac0712f0edd94074a39b5e49ce037e1f76bce9871c0b839ea25053cb27b17beeddfc6f552c775764343aefa176382c
+```
 
 ### `dpkg` source package: `lame=3.101~svn6525+dfsg-2ubuntu0.1`
 
@@ -3813,12 +3904,12 @@ $ apt-get source -qq --print-uris libaec=1.1.5-1
 'http://archive.ubuntu.com/ubuntu/pool/universe/liba/libaec/libaec_1.1.5-1.debian.tar.xz' libaec_1.1.5-1.debian.tar.xz 2012436 SHA256:0df8864c35ca0aad8ad30910d7c8c0b129ebe6f2b5309b0a61e197310f220dd7
 ```
 
-### `dpkg` source package: `libarchive=3.8.5-1ubuntu2.3`
+### `dpkg` source package: `libarchive=3.8.5-1ubuntu2.4`
 
 Binary Packages:
 
-- `libarchive-dev:amd64=3.8.5-1ubuntu2.3`
-- `libarchive13t64:amd64=3.8.5-1ubuntu2.3`
+- `libarchive-dev:amd64=3.8.5-1ubuntu2.4`
+- `libarchive13t64:amd64=3.8.5-1ubuntu2.4`
 
 Licenses: (parsed from: `/usr/share/doc/libarchive-dev/copyright`, `/usr/share/doc/libarchive13t64/copyright`)
 
@@ -3833,9 +3924,15 @@ Licenses: (parsed from: `/usr/share/doc/libarchive-dev/copyright`, `/usr/share/d
 - `OpenSSL+SSLeay`
 - `PD`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris libarchive=3.8.5-1ubuntu2.4
+'http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.8.5.orig.tar.xz' libarchive_3.8.5.orig.tar.xz 6009124 SHA512:b050ca8488143503bdec38ffcab7a5010af61f1b93c1207a3fa006d72d643b84aa8c1ab267e890eb39966ccaedd6e18db8fe5b02f2789bbd1b318a3c4cf138f3
+'http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.8.5.orig.tar.xz.asc' libarchive_3.8.5.orig.tar.xz.asc 833 SHA512:80b155e86d9f93efd3f2e65655c1fe66fb0b9b937888fd5b24e65b26418f01ee6fbd66c649079b8591c15ae593980ece3de49778bb1215eaecd9af0f2823fb71
+'http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.8.5-1ubuntu2.4.debian.tar.xz' libarchive_3.8.5-1ubuntu2.4.debian.tar.xz 34548 SHA512:6a6d1f2636faea712b41c9993f43f019c07ae123c4f2476faea83570d6d9dad001e32ec21f8fc41fe7307418ab7be3c86616852276f25c81a7a9754b3f6f011d
+'http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.8.5-1ubuntu2.4.dsc' libarchive_3.8.5-1ubuntu2.4.dsc 2248 SHA512:33c56e194e7722c9e275b4876abfae6f9586ff6cb02b12b0899697971566adc929336271200976de2743d45a0538cd11b73973d6554f7d91dfd80852085f8006
+```
 
 ### `dpkg` source package: `libassuan=3.0.2-2build1`
 
@@ -4108,14 +4205,14 @@ $ apt-get source -qq --print-uris libdeflate=1.23-2ubuntu1
 'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdeflate/libdeflate_1.23-2ubuntu1.dsc' libdeflate_1.23-2ubuntu1.dsc 2340 SHA256:0e5b9a06532fedc044833a6c10d7973a730b1777258560a2f7910e6b84b8286b
 ```
 
-### `dpkg` source package: `libdrm=2.4.131-1`
+### `dpkg` source package: `libdrm=2.4.134-3~ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `libdrm-amdgpu1:amd64=2.4.131-1`
-- `libdrm-common=2.4.131-1`
-- `libdrm-intel1:amd64=2.4.131-1`
-- `libdrm2:amd64=2.4.131-1`
+- `libdrm-amdgpu1:amd64=2.4.134-3~ubuntu0.26.04.1`
+- `libdrm-common=2.4.134-3~ubuntu0.26.04.1`
+- `libdrm-intel1:amd64=2.4.134-3~ubuntu0.26.04.1`
+- `libdrm2:amd64=2.4.134-3~ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libdrm-amdgpu1/copyright`, `/usr/share/doc/libdrm-common/copyright`, `/usr/share/doc/libdrm-intel1/copyright`, `/usr/share/doc/libdrm2/copyright`)
 
@@ -4125,11 +4222,11 @@ Licenses: (parsed from: `/usr/share/doc/libdrm-amdgpu1/copyright`, `/usr/share/d
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libdrm=2.4.131-1
-'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.131-1.dsc' libdrm_2.4.131-1.dsc 3181 SHA256:2745f7192c135869963a495ef93880a39eb080c180e5a53afc9226dbb5c1df60
-'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.131.orig.tar.xz' libdrm_2.4.131.orig.tar.xz 435808 SHA256:45ba9983b51c896406a3d654de81d313b953b76e6391e2797073d543c5f617d5
-'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.131.orig.tar.xz.asc' libdrm_2.4.131.orig.tar.xz.asc 833 SHA256:b2bb056fafc174a61878a81e1dd755eaa6d28f0ab6b8033fdbfa65fc6e0652bb
-'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.131-1.debian.tar.xz' libdrm_2.4.131-1.debian.tar.xz 75996 SHA256:7c68e7cd01686c6eaa596179abe8f9897f20558ff8df047e3259c5987642e8b6
+$ apt-get source -qq --print-uris libdrm=2.4.134-3~ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.134.orig.tar.xz' libdrm_2.4.134.orig.tar.xz 437244 SHA512:ef2abddea59d1e93c83a48de920431b839ab50d6071ef4da3cf126e7d64ba7b235f2e34e1169d49ad9de2937a0a18acd66bb8d324b067239b1136e0ddbe792a1
+'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.134.orig.tar.xz.asc' libdrm_2.4.134.orig.tar.xz.asc 833 SHA512:9f6644160504a6be87e43dd37392cb431bfef47163e627f3b9518d7f10cb42ab4f25f5ef5d83f14a62b7ca9fd76e05b2a7651787f213c6f4cf3f039dbf7b6376
+'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.134-3%7eubuntu0.26.04.1.debian.tar.xz' libdrm_2.4.134-3~ubuntu0.26.04.1.debian.tar.xz 76200 SHA512:bfa9f0a88a80e0c26b8e6a79a3bb61adcea4dab46ad5ed2fa6fd008156d4611640da66de429c440d8a5b664986b4870310d13b0d38c0724a3d868d6ad27bd81d
+'http://archive.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm_2.4.134-3%7eubuntu0.26.04.1.dsc' libdrm_2.4.134-3~ubuntu0.26.04.1.dsc 3259 SHA512:aa234f8b68046c285ea67115a5b8bfad0b2034f42e0e319b3bb3567424ebaa7f0e0d2eb17b7e9cb5e859ba8e9968d96490f2340706785c069fc4d3cc3c7070dd
 ```
 
 ### `dpkg` source package: `libdvdnav=7.0.0-2`
@@ -4217,11 +4314,11 @@ $ apt-get source -qq --print-uris libepoxy=1.5.10-2build1
 'http://archive.ubuntu.com/ubuntu/pool/main/libe/libepoxy/libepoxy_1.5.10-2build1.dsc' libepoxy_1.5.10-2build1.dsc 2107 SHA256:1a110220397276bb6e0d0dbaa8718c9c87b11bf74a6804bc1d652a9153cb70e7
 ```
 
-### `dpkg` source package: `liberror-perl=0.17030-1`
+### `dpkg` source package: `liberror-perl=0.17030-1ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `liberror-perl=0.17030-1`
+- `liberror-perl=0.17030-1ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/liberror-perl/copyright`)
 
@@ -4233,10 +4330,10 @@ Licenses: (parsed from: `/usr/share/doc/liberror-perl/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris liberror-perl=0.17030-1
-'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030-1.dsc' liberror-perl_0.17030-1.dsc 2337 SHA256:44590c5e4057ee2b2090b7ca661cdbead886528a2b5b5fa7ae708f8b9c1814bf
-'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030.orig.tar.gz' liberror-perl_0.17030.orig.tar.gz 33488 SHA256:34d382276c0fb0d6b38355b94c96a30b12d834d5662eb53f088ee25e3e712924
-'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030-1.debian.tar.xz' liberror-perl_0.17030-1.debian.tar.xz 4660 SHA256:6824b886f5068d9345279e2425b423fd47623c3ffe74732074b67c5863040ac7
+$ apt-get source -qq --print-uris liberror-perl=0.17030-1ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030.orig.tar.gz' liberror-perl_0.17030.orig.tar.gz 33488 SHA512:842e33fbc2f2bd6eaf03459263070311fde9ae06105438baf8920826ca26d3f46c18d0d49bfe85a3eb25dfe94e671db0e7d1f30a143b8d82bea47410bfbf7f01
+'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030-1ubuntu0.26.04.1.debian.tar.xz' liberror-perl_0.17030-1ubuntu0.26.04.1.debian.tar.xz 5824 SHA512:fafa7fd3f1ce6deeaaf8209936e2c790fce7ff0eac8f8e6c037148f7caab51e9c001e64246d605155f0d18351f2ca71233d923427d3353f7c5ed5a45e168d67e
+'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17030-1ubuntu0.26.04.1.dsc' liberror-perl_0.17030-1ubuntu0.26.04.1.dsc 2253 SHA512:28b0023ef34af418dc0d222ef7e22dde5677fa72466211578828a7df14cc0820b80ff907c23dded60ed8b70f6b0ea52e7a9912501e2d5fdd829b12d21e68f411
 ```
 
 ### `dpkg` source package: `libevdev=1.13.6+dfsg-1`
@@ -4435,11 +4532,11 @@ $ apt-get source -qq --print-uris libgcrypt20=1.12.0-2ubuntu1.1
 'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgcrypt20/libgcrypt20_1.12.0-2ubuntu1.1.dsc' libgcrypt20_1.12.0-2ubuntu1.1.dsc 3077 SHA512:93bf99ab375df053d9b9ad7fc61b87f308cd77a902776cf6985ea1ea3b6e94f32c5a608af09d4a114946aaf61ef4d0cb429a39cdd5c063c9e62628b526e9199f
 ```
 
-### `dpkg` source package: `libgd2=2.3.3-13ubuntu2`
+### `dpkg` source package: `libgd2=2.3.3-13ubuntu2.1`
 
 Binary Packages:
 
-- `libgd3:amd64=2.3.3-13ubuntu2`
+- `libgd3:amd64=2.3.3-13ubuntu2.1`
 
 Licenses: (parsed from: `/usr/share/doc/libgd3/copyright`)
 
@@ -4458,10 +4555,10 @@ Licenses: (parsed from: `/usr/share/doc/libgd3/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libgd2=2.3.3-13ubuntu2
-'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3.orig.tar.gz' libgd2_2.3.3.orig.tar.gz 3593182 SHA256:dd3f1f0bb016edcc0b2d082e8229c822ad1d02223511997c80461481759b1ed2
-'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3-13ubuntu2.debian.tar.xz' libgd2_2.3.3-13ubuntu2.debian.tar.xz 33052 SHA256:32fbdc4c9e8e75ef43362b6176e15327051ff695394f9ce87e7cdf8288b86c22
-'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3-13ubuntu2.dsc' libgd2_2.3.3-13ubuntu2.dsc 2298 SHA256:04dc178fdeb7e6d2df604efd5aaf51439d531b807a2505313117aecbb43ba1a4
+$ apt-get source -qq --print-uris libgd2=2.3.3-13ubuntu2.1
+'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3.orig.tar.gz' libgd2_2.3.3.orig.tar.gz 3593182 SHA512:170699c03386a231d2de20868f34405aafda4c03ee69f5590e32d8400e371b73f6f01bda0fd03f1c0c62ac5fee9562b5e6d097a361c809a895dc508a438ded36
+'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3-13ubuntu2.1.debian.tar.xz' libgd2_2.3.3-13ubuntu2.1.debian.tar.xz 33616 SHA512:92fd145eab934483b201f008d1fe5c0bd415aec584d09a1df32806cd3fef4785811533a01f049e616f5e098388edd1ccf0e030b2d1ea3c7b9dca34bb4ca8d9ab
+'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3-13ubuntu2.1.dsc' libgd2_2.3.3-13ubuntu2.1.dsc 2385 SHA512:c9a2d9bc3ad6b99508232f55e9cdafe0f80fb2ce6ab0cc9dacaa7c5d36e27c0158c822cd31d90f74f85cafb2d1652a1bda3d8cd2f16b5df7d8e9713bc3d84789
 ```
 
 ### `dpkg` source package: `libgeotiff=1.7.4-1build1`
@@ -4569,13 +4666,13 @@ $ apt-get source -qq --print-uris libgpg-error=1.58-2
 'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgpg-error/libgpg-error_1.58-2.debian.tar.xz' libgpg-error_1.58-2.debian.tar.xz 19792 SHA256:2e4f501ba6b2375ce23492d65192bfaf4658b68daa9c03965720bb1bc3a52cac
 ```
 
-### `dpkg` source package: `libgphoto2=2.5.33-1ubuntu1.2`
+### `dpkg` source package: `libgphoto2=2.5.33-1ubuntu1.3`
 
 Binary Packages:
 
-- `libgphoto2-6t64:amd64=2.5.33-1ubuntu1.2`
-- `libgphoto2-dev:amd64=2.5.33-1ubuntu1.2`
-- `libgphoto2-port12t64:amd64=2.5.33-1ubuntu1.2`
+- `libgphoto2-6t64:amd64=2.5.33-1ubuntu1.3`
+- `libgphoto2-dev:amd64=2.5.33-1ubuntu1.3`
+- `libgphoto2-port12t64:amd64=2.5.33-1ubuntu1.3`
 
 Licenses: (parsed from: `/usr/share/doc/libgphoto2-6t64/copyright`, `/usr/share/doc/libgphoto2-dev/copyright`, `/usr/share/doc/libgphoto2-port12t64/copyright`)
 
@@ -4600,9 +4697,15 @@ Licenses: (parsed from: `/usr/share/doc/libgphoto2-6t64/copyright`, `/usr/share/
 - `public-domain`
 - `public-domain-1`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris libgphoto2=2.5.33-1ubuntu1.3
+'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgphoto2/libgphoto2_2.5.33.orig.tar.xz' libgphoto2_2.5.33.orig.tar.xz 6958144 SHA512:249338968d0cbe36a3a400719794a738f5c28ea4e5d9540e0c5b1ed27592071d5fdd499845ef7ef5826a9314c95e43b3a1ee5d5c92efa320729af6ec3f5cb925
+'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgphoto2/libgphoto2_2.5.33.orig.tar.xz.asc' libgphoto2_2.5.33.orig.tar.xz.asc 833 SHA512:3b6cb2beac8f03df47ff9f44aba6e8dfd7db2e5119b176eb84b723252fc37ff2f8482f37076be85794a9cbe00725525a727f86ca9248dda8d8ebdaa146e8a9ae
+'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgphoto2/libgphoto2_2.5.33-1ubuntu1.3.debian.tar.xz' libgphoto2_2.5.33-1ubuntu1.3.debian.tar.xz 108224 SHA512:d446552c1c88a87d9863ab3cbf0e4877726cd2e2892dc0a34a209658ce0778fb20a05d1dc2fd5d17b2b7302cd3a7e3ec8abdcdea30e60d64f30889b3748e0714
+'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgphoto2/libgphoto2_2.5.33-1ubuntu1.3.dsc' libgphoto2_2.5.33-1ubuntu1.3.dsc 3038 SHA512:fc96509eaededcc4de45f1c66bbff7b532a40252e89ed03bca4b73af86aebae8934c18da406eb2b15ab6d5a0b718cf2a8d328cb08a9058be1a167a299b2cf385
+```
 
 ### `dpkg` source package: `libgsm=1.0.23-2`
 
@@ -4672,13 +4775,13 @@ $ apt-get source -qq --print-uris libhdf4=4.3.1-2
 'http://archive.ubuntu.com/ubuntu/pool/universe/libh/libhdf4/libhdf4_4.3.1-2.debian.tar.xz' libhdf4_4.3.1-2.debian.tar.xz 37948 SHA256:95619ec1196a0771972a35e36ba34990b589d38b14981277f54f74679c8a051d
 ```
 
-### `dpkg` source package: `libheif=1.21.2-3ubuntu0.7`
+### `dpkg` source package: `libheif=1.21.2-3ubuntu0.8`
 
 Binary Packages:
 
-- `libheif-dev:amd64=1.21.2-3ubuntu0.7`
-- `libheif-plugin-aomdec:amd64=1.21.2-3ubuntu0.7`
-- `libheif1:amd64=1.21.2-3ubuntu0.7`
+- `libheif-dev:amd64=1.21.2-3ubuntu0.8`
+- `libheif-plugin-aomdec:amd64=1.21.2-3ubuntu0.8`
+- `libheif1:amd64=1.21.2-3ubuntu0.8`
 
 Licenses: (parsed from: `/usr/share/doc/libheif-dev/copyright`, `/usr/share/doc/libheif-plugin-aomdec/copyright`, `/usr/share/doc/libheif1/copyright`)
 
@@ -4692,9 +4795,14 @@ Licenses: (parsed from: `/usr/share/doc/libheif-dev/copyright`, `/usr/share/doc/
 - `LGPL-3`
 - `LGPL-3+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris libheif=1.21.2-3ubuntu0.8
+'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.21.2.orig.tar.gz' libheif_1.21.2.orig.tar.gz 1859435 SHA512:ec7cf3a1ceafc6df01fa57b488c763da8b88971f01b71385d377036e4301d1145d743af942654e5b741468fd9d0c8ab520a9bf205c5a7d3cdd60767cec4df232
+'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.21.2-3ubuntu0.8.debian.tar.xz' libheif_1.21.2-3ubuntu0.8.debian.tar.xz 68788 SHA512:d0eef00668f554e13260054517c12f5533c902d0d9141d79925b642570c46acb159ef0d2a2909db925e3543fc60a9238b6acef5f2629ec97102d9f73b36c501f
+'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.21.2-3ubuntu0.8.dsc' libheif_1.21.2-3ubuntu0.8.dsc 3952 SHA512:e413fb04b0b0ad8557e7a5a48b19f531e1921c83ec038c91516ec04fd39ebf006f939702a42c760ce44aeebc46bdab03ea748746ae274bb6f2a7881764b72acd
+```
 
 ### `dpkg` source package: `libice=2:1.1.1-1build1`
 
@@ -5766,13 +5874,13 @@ $ apt-get source -qq --print-uris libuv1=1.51.0-2ubuntu1
 'http://archive.ubuntu.com/ubuntu/pool/main/libu/libuv1/libuv1_1.51.0-2ubuntu1.dsc' libuv1_1.51.0-2ubuntu1.dsc 2223 SHA256:aacd895b13f3f098f1a84db70dd2eddacae39cbfa99cf067c0f65c65dfdc1390
 ```
 
-### `dpkg` source package: `libva=2.23.0-1ubuntu1`
+### `dpkg` source package: `libva=2.23.0-1ubuntu1.1`
 
 Binary Packages:
 
-- `libva-drm2:amd64=2.23.0-1ubuntu1`
-- `libva-x11-2:amd64=2.23.0-1ubuntu1`
-- `libva2:amd64=2.23.0-1ubuntu1`
+- `libva-drm2:amd64=2.23.0-1ubuntu1.1`
+- `libva-x11-2:amd64=2.23.0-1ubuntu1.1`
+- `libva2:amd64=2.23.0-1ubuntu1.1`
 
 Licenses: (parsed from: `/usr/share/doc/libva-drm2/copyright`, `/usr/share/doc/libva-x11-2/copyright`, `/usr/share/doc/libva2/copyright`)
 
@@ -5785,10 +5893,10 @@ Licenses: (parsed from: `/usr/share/doc/libva-drm2/copyright`, `/usr/share/doc/l
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libva=2.23.0-1ubuntu1
-'http://archive.ubuntu.com/ubuntu/pool/main/libv/libva/libva_2.23.0.orig.tar.gz' libva_2.23.0.orig.tar.gz 304617 SHA256:b10aceb30e93ddf13b2030eb70079574ba437be9b3b76065caf28a72c07e23e7
-'http://archive.ubuntu.com/ubuntu/pool/main/libv/libva/libva_2.23.0-1ubuntu1.debian.tar.xz' libva_2.23.0-1ubuntu1.debian.tar.xz 12928 SHA256:157843dc8f3431da82b59d4851141145137bcd16cff181ddd3ef8e48eb5be1ff
-'http://archive.ubuntu.com/ubuntu/pool/main/libv/libva/libva_2.23.0-1ubuntu1.dsc' libva_2.23.0-1ubuntu1.dsc 2555 SHA256:4ea6a794cef9425f242ce7c5ad4ad220e5c9792bd264402fe5ce9f33ba1e5f56
+$ apt-get source -qq --print-uris libva=2.23.0-1ubuntu1.1
+'http://archive.ubuntu.com/ubuntu/pool/main/libv/libva/libva_2.23.0.orig.tar.gz' libva_2.23.0.orig.tar.gz 304617 SHA512:03e3648b43a0c82c7840203d0b6286879317667ad9d4cf8d7813a29023ffebaf6cd5719a1a9f5fb0f2671738bd675c69a08fd27aa73b7339c8524a8f794150bc
+'http://archive.ubuntu.com/ubuntu/pool/main/libv/libva/libva_2.23.0-1ubuntu1.1.debian.tar.xz' libva_2.23.0-1ubuntu1.1.debian.tar.xz 14156 SHA512:b639ff68577d3fb4e76ea245b99dbd3b21e9260894ccc615657bc51fedf8e468d7724f1fcb9d48c0551c30226bdf2d053d21c11b176417995170594345189a12
+'http://archive.ubuntu.com/ubuntu/pool/main/libv/libva/libva_2.23.0-1ubuntu1.1.dsc' libva_2.23.0-1ubuntu1.1.dsc 2591 SHA512:5f4f01797a61b13c3a81d405c43dc87468ee301fce1f9b176371155e3fc9f4bc94860b6d549eecac41bb899e355ec861be2857794cf65461ff5822bfa4fdc4bc
 ```
 
 ### `dpkg` source package: `libvdpau=1.5-4`
@@ -6141,19 +6249,25 @@ $ apt-get source -qq --print-uris libxfixes=1:6.0.0-2build2
 'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxfixes/libxfixes_6.0.0-2build2.dsc' libxfixes_6.0.0-2build2.dsc 2343 SHA256:b6efb125ef7de85b396b106f231ec4123c3337da78136cba8a477a58ce4948a1
 ```
 
-### `dpkg` source package: `libxi=2:1.8.2-2ubuntu0.26.04.1`
+### `dpkg` source package: `libxi=2:1.8.2-2ubuntu0.26.04.2`
 
 Binary Packages:
 
-- `libxi6:amd64=2:1.8.2-2ubuntu0.26.04.1`
+- `libxi6:amd64=2:1.8.2-2ubuntu0.26.04.2`
 
 **WARNING:** unable to detect licenses! (package likely not compliant with DEP-5)  
 If source is available (seen below), check the contents of `debian/copyright` within it.
 
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris libxi=2:1.8.2-2ubuntu0.26.04.2
+'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8.2.orig.tar.gz' libxi_1.8.2.orig.tar.gz 611246 SHA512:bbfdcd17338afce956cd50768a4b81e7aa102209d64d14f44c2d8c81f79fa770c14b8d5a31d75c4992a448fcc3c46c2533cc8afcd893ae654600fdf4a6ea81a2
+'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8.2.orig.tar.gz.asc' libxi_1.8.2.orig.tar.gz.asc 195 SHA512:6afdb89e370eda646c21829a9870feabd2338e38291b2280f6fe24794016738734f552c085283f3074607139adf7423a2cf739c411320b1930f3603acda969e9
+'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8.2-2ubuntu0.26.04.2.diff.gz' libxi_1.8.2-2ubuntu0.26.04.2.diff.gz 36102 SHA512:20acae6f49428129db87f47419015ec8a033e6f385e64cf0469127391986ff888e9e9a6401249620e3c57921b642e399f67eec3f61a609479b00b53607246622
+'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8.2-2ubuntu0.26.04.2.dsc' libxi_1.8.2-2ubuntu0.26.04.2.dsc 2456 SHA512:804916f3ef82b0b7e4660c33d2f70fb09b79563ce39e886445268e622f11eeed33faea920d686193c097d5eee0228425439e2fb953363bf9ec81fb7226d52d60
+```
 
 ### `dpkg` source package: `libxinerama=2:1.1.4-3build2`
 
@@ -6458,12 +6572,12 @@ $ apt-get source -qq --print-uris libyuv=0.0.1922.20260106-1
 'http://archive.ubuntu.com/ubuntu/pool/main/liby/libyuv/libyuv_0.0.1922.20260106-1.debian.tar.xz' libyuv_0.0.1922.20260106-1.debian.tar.xz 7212 SHA256:c5919ebdd494fc86de6edb05ef32e8b58ecc61ba368b3de209eb8b8379c2c78b
 ```
 
-### `dpkg` source package: `libzstd=1.5.7+dfsg-3`
+### `dpkg` source package: `libzstd=1.5.7+dfsg-3ubuntu0.1`
 
 Binary Packages:
 
-- `libzstd-dev:amd64=1.5.7+dfsg-3`
-- `libzstd1:amd64=1.5.7+dfsg-3`
+- `libzstd-dev:amd64=1.5.7+dfsg-3ubuntu0.1`
+- `libzstd1:amd64=1.5.7+dfsg-3ubuntu0.1`
 
 Licenses: (parsed from: `/usr/share/doc/libzstd-dev/copyright`, `/usr/share/doc/libzstd1/copyright`)
 
@@ -6475,25 +6589,30 @@ Licenses: (parsed from: `/usr/share/doc/libzstd-dev/copyright`, `/usr/share/doc/
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-3
-'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-3.dsc' libzstd_1.5.7+dfsg-3.dsc 2490 SHA256:e32b7bb90ac7b312238add6abb77023cec6f59385b1c9a78b41b69ea2ef5001a
-'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg.orig.tar.xz' libzstd_1.5.7+dfsg.orig.tar.xz 1834780 SHA256:0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5
-'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-3.debian.tar.xz' libzstd_1.5.7+dfsg-3.debian.tar.xz 23164 SHA256:ada18b02a46878f2f0a845fd003179ab9591f7f96f0b984db06a024ab46ae81f
+$ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-3ubuntu0.1
+'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg.orig.tar.xz' libzstd_1.5.7+dfsg.orig.tar.xz 1834780 SHA512:74604a877f899df6a47e88b895334c0fe35af9d096d472f535e772b156bf61e5529833173ea766dbf5e58fc20ce40a2e47ff1cbed8ff7f2bbd506c6634ae5145
+'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-3ubuntu0.1.debian.tar.xz' libzstd_1.5.7+dfsg-3ubuntu0.1.debian.tar.xz 24528 SHA512:74f5318947b9135cb91e55b40f2cf058f7c66b836399519a381a40d35806b4e4e95b0895f61f8d6ff3ab5ffcc99b74479d8f94d0295b3fb524494416fa7974e0
+'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-3ubuntu0.1.dsc' libzstd_1.5.7+dfsg-3ubuntu0.1.dsc 2524 SHA512:1a80a08211460ece4e28a200e1112cf5d26423ca34aa436473bd91dd50da1df14c484024f166f9b6565c7a083af0aa974dc2c39480363e50eb5d9cbb30e1142c
 ```
 
-### `dpkg` source package: `linux=7.0.0-44.44`
+### `dpkg` source package: `linux=7.0.0-56.56`
 
 Binary Packages:
 
-- `linux-libc-dev:amd64=7.0.0-44.44`
+- `linux-libc-dev:amd64=7.0.0-56.56`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris linux=7.0.0-56.56
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0.orig.tar.gz' linux_7.0.0.orig.tar.gz 254937830 SHA512:d7906686b560bf771c919278f44285e0d646baf20e7a794b17a1759b49c122d373bdfe2069fbe0baa5b57fe49d5b7eb534939cd3cce4ca71d975d1ed1551587a
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-56.56.diff.gz' linux_7.0.0-56.56.diff.gz 7727149 SHA512:ba3d7e46ba7137e13678425c135db133f32adfbb206206414c8c018e0dba4c856c865a8479cf142fb10181434399c9424a6d168484da82cc82ab571612e05081
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-56.56.dsc' linux_7.0.0-56.56.dsc 7845 SHA512:fecf59eab67fbf4d775a13238d8b7a17aa0e2b398c934298fa430358d1ce5237d9676da44995a1059b38eea324106ef5ab470d4ecd1a7da924dea24faa5896f8
+```
 
 ### `dpkg` source package: `llvm-toolchain-21=1:21.1.8-6ubuntu1`
 
@@ -6517,6 +6636,30 @@ $ apt-get source -qq --print-uris llvm-toolchain-21=1:21.1.8-6ubuntu1
 'http://archive.ubuntu.com/ubuntu/pool/main/l/llvm-toolchain-21/llvm-toolchain-21_21.1.8.orig.tar.xz' llvm-toolchain-21_21.1.8.orig.tar.xz 184897296 SHA256:d983d6b6ffce1d413a1910a9fd00f794bb99a5ae4c4e7d23d18a99254640f4eb
 'http://archive.ubuntu.com/ubuntu/pool/main/l/llvm-toolchain-21/llvm-toolchain-21_21.1.8-6ubuntu1.debian.tar.xz' llvm-toolchain-21_21.1.8-6ubuntu1.debian.tar.xz 175888 SHA256:4b569b7f7bbadb83e75e37bb810ffffffa0fcdc4e02a51d6ddf7d10162a05a7d
 'http://archive.ubuntu.com/ubuntu/pool/main/l/llvm-toolchain-21/llvm-toolchain-21_21.1.8-6ubuntu1.dsc' llvm-toolchain-21_21.1.8-6ubuntu1.dsc 14530 SHA256:2c11b3229557161cf15054b30627765b274fda20c7294878b10eb3cc050bc6e9
+```
+
+### `dpkg` source package: `llvm-toolchain-22=1:22.1.2-1ubuntu1`
+
+Binary Packages:
+
+- `libllvm22:amd64=1:22.1.2-1ubuntu1`
+
+Licenses: (parsed from: `/usr/share/doc/libllvm22/copyright`)
+
+- `APACHE-2-LLVM-EXCEPTIONS`
+- `Apache-2.0`
+- `BSD-3-Clause`
+- `BSD-3-clause`
+- `MIT`
+- `solar-public-domain`
+
+Source:
+
+```console
+$ apt-get source -qq --print-uris llvm-toolchain-22=1:22.1.2-1ubuntu1
+'http://archive.ubuntu.com/ubuntu/pool/universe/l/llvm-toolchain-22/llvm-toolchain-22_22.1.2.orig.tar.xz' llvm-toolchain-22_22.1.2.orig.tar.xz 196589744 SHA512:1e766fb1ca497be19e4f6e619a63809872535c7c626937dc169c801aa6d7678c33edc60af90271609556f8c1ca3fcf57b3a7ce9e88748ab3744243fee3217bf3
+'http://archive.ubuntu.com/ubuntu/pool/universe/l/llvm-toolchain-22/llvm-toolchain-22_22.1.2-1ubuntu1.debian.tar.xz' llvm-toolchain-22_22.1.2-1ubuntu1.debian.tar.xz 175272 SHA512:274f70f45ccc942b907f447c371c2865f1808388ac9eaad3caf7d5d54241cb91a2b2234b20ca1f324bd804379eed1028cd4f3c9f54b4166b8e761e0dba7ea808
+'http://archive.ubuntu.com/ubuntu/pool/universe/l/llvm-toolchain-22/llvm-toolchain-22_22.1.2-1ubuntu1.dsc' llvm-toolchain-22_22.1.2-1ubuntu1.dsc 15317 SHA512:818adfae9e63a214d25cefd21368df0a261e325fa65f962a67fa3c80a1de67f09438b7f584dfa61944428ad4bfd4368c5cd2c0ab84691321ec404888045b5486
 ```
 
 ### `dpkg` source package: `lm-sensors=1:3.6.2-2build1`
@@ -6778,15 +6921,15 @@ $ apt-get source -qq --print-uris media-types=14.0.0build1
 'http://archive.ubuntu.com/ubuntu/pool/main/m/media-types/media-types_14.0.0build1.dsc' media-types_14.0.0build1.dsc 1671 SHA256:274c82804a0267b72f2394c01d1d240fe47267350bb04adcbd4c646cd235d264
 ```
 
-### `dpkg` source package: `mesa=26.0.8-1ubuntu0.3`
+### `dpkg` source package: `mesa=26.2.4-1ubuntu1~26.04.1`
 
 Binary Packages:
 
-- `libegl-mesa0:amd64=26.0.8-1ubuntu0.3`
-- `libgbm1:amd64=26.0.8-1ubuntu0.3`
-- `libgl1-mesa-dri:amd64=26.0.8-1ubuntu0.3`
-- `libglx-mesa0:amd64=26.0.8-1ubuntu0.3`
-- `mesa-libgallium:amd64=26.0.8-1ubuntu0.3`
+- `libegl-mesa0:amd64=26.2.4-1ubuntu1~26.04.1`
+- `libgbm1:amd64=26.2.4-1ubuntu1~26.04.1`
+- `libgl1-mesa-dri:amd64=26.2.4-1ubuntu1~26.04.1`
+- `libglx-mesa0:amd64=26.2.4-1ubuntu1~26.04.1`
+- `mesa-libgallium:amd64=26.2.4-1ubuntu1~26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libegl-mesa0/copyright`, `/usr/share/doc/libgbm1/copyright`, `/usr/share/doc/libgl1-mesa-dri/copyright`, `/usr/share/doc/libglx-mesa0/copyright`, `/usr/share/doc/mesa-libgallium/copyright`)
 
@@ -6803,9 +6946,15 @@ Licenses: (parsed from: `/usr/share/doc/libegl-mesa0/copyright`, `/usr/share/doc
 - `MLAA`
 - `SGI`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris mesa=26.2.4-1ubuntu1~26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa_26.2.4.orig.tar.xz' mesa_26.2.4.orig.tar.xz 68613948 SHA512:42e793561661a567e72c7324d071ab9f82d3a9f1e000827ed989b8d5fcc2cd16e50c02808d43465b3135c25a3cad77649ba0bf9e35d95b848f8fc8d8b9ce327c
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa_26.2.4.orig.tar.xz.asc' mesa_26.2.4.orig.tar.xz.asc 488 SHA512:cf999e5343737e29e817784e72ea280221c6df83823ba679c33b00701da46568e745216c49878330b75812f602e540f0e90e08b6ad27997b7a1a241ae3cfad6b
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa_26.2.4-1ubuntu1%7e26.04.1.debian.tar.xz' mesa_26.2.4-1ubuntu1~26.04.1.debian.tar.xz 108228 SHA512:e022446306154c0c4619ecfc7f110055f7c0f1e8c26686c882c03a9326595277d0a3042792d959ee7f099dc9766cbc663283e52c03863d2abe5022c11117b467
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa_26.2.4-1ubuntu1%7e26.04.1.dsc' mesa_26.2.4-1ubuntu1~26.04.1.dsc 6069 SHA512:b639d423e67d4171c6db05b50533d9c39efb476d5c2224cfa1936f52f7383a4c65921b57878cc158cb3227f0bbf7e6b3f7f7a594ab943070382eee61b5c8888b
+```
 
 ### `dpkg` source package: `more-itertools=10.8.0-1build1`
 
@@ -7012,12 +7161,12 @@ $ apt-get source -qq --print-uris mypy=1.19.1-5build1
 'http://archive.ubuntu.com/ubuntu/pool/universe/m/mypy/mypy_1.19.1-5build1.dsc' mypy_1.19.1-5build1.dsc 3147 SHA256:4321c08e71c6cf9b7440b00939e9c51776716c2eb6fa43c3bb4db01588e63d9d
 ```
 
-### `dpkg` source package: `mysql-8.4=8.4.13-0ubuntu0.26.04.2`
+### `dpkg` source package: `mysql-8.4=8.4.13.1-0ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `libmysqlclient-dev=8.4.13-0ubuntu0.26.04.2`
-- `libmysqlclient24:amd64=8.4.13-0ubuntu0.26.04.2`
+- `libmysqlclient-dev=8.4.13.1-0ubuntu0.26.04.1`
+- `libmysqlclient24:amd64=8.4.13.1-0ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libmysqlclient-dev/copyright`, `/usr/share/doc/libmysqlclient24/copyright`)
 
@@ -7032,9 +7181,15 @@ Licenses: (parsed from: `/usr/share/doc/libmysqlclient-dev/copyright`, `/usr/sha
 - `public-domain`
 - `zlib/libpng`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris mysql-8.4=8.4.13.1-0ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-8.4/mysql-8.4_8.4.13.1.orig.tar.gz' mysql-8.4_8.4.13.1.orig.tar.gz 479389106 SHA512:d0ecb1fddd8b3f660ca6bf096eae3f5c1e31a0d90be81199ad664007cafd5816710a59e122086cf1c7c5f57c4a06940c90c3ce83ffb05b0759af3b5db4a9404a
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-8.4/mysql-8.4_8.4.13.1.orig.tar.gz.asc' mysql-8.4_8.4.13.1.orig.tar.gz.asc 833 SHA512:df55c8cdd1e92acdc082474196a60ef28aa8534b858f2abfa2d89381bbcf7b662be21709b83b6248d8cfe6596c2ea1bdfce111f0cf33e136e7675204419ab749
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-8.4/mysql-8.4_8.4.13.1-0ubuntu0.26.04.1.debian.tar.xz' mysql-8.4_8.4.13.1-0ubuntu0.26.04.1.debian.tar.xz 136716 SHA512:3c92d33b8383308b85b71c87049d9cd37ef8552a85265743092eca7e06a97390b66b2a4782a7d9c93080199409e3296022c5bcd1a46635b744d55cec030c8c8f
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-8.4/mysql-8.4_8.4.13.1-0ubuntu0.26.04.1.dsc' mysql-8.4_8.4.13.1-0ubuntu0.26.04.1.dsc 3826 SHA512:7df706a6e32197e4c6f007419f3586333eb9e0256407df3b70709edece4a0e8529ec26a8294a585f8120c496860b9745540de51b2d8bc801501e2645ada28800
+```
 
 ### `dpkg` source package: `mysql-defaults=1.1.1ubuntu2`
 
@@ -7163,12 +7318,12 @@ $ apt-get source -qq --print-uris nettle=3.10.2-1
 'http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.10.2-1.debian.tar.xz' nettle_3.10.2-1.debian.tar.xz 25052 SHA256:6f5be658d8bfbc5ffd3c75bd15b8a40fd51c5dd4ae10519d7835be135944f0a7
 ```
 
-### `dpkg` source package: `nghttp2=1.68.0-2ubuntu0.2`
+### `dpkg` source package: `nghttp2=1.68.0-2ubuntu0.3`
 
 Binary Packages:
 
-- `libnghttp2-14:amd64=1.68.0-2ubuntu0.2`
-- `libnghttp2-dev:amd64=1.68.0-2ubuntu0.2`
+- `libnghttp2-14:amd64=1.68.0-2ubuntu0.3`
+- `libnghttp2-dev:amd64=1.68.0-2ubuntu0.3`
 
 Licenses: (parsed from: `/usr/share/doc/libnghttp2-14/copyright`, `/usr/share/doc/libnghttp2-dev/copyright`)
 
@@ -7179,9 +7334,15 @@ Licenses: (parsed from: `/usr/share/doc/libnghttp2-14/copyright`, `/usr/share/do
 - `MIT`
 - `all-permissive`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris nghttp2=1.68.0-2ubuntu0.3
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0.orig.tar.gz' nghttp2_1.68.0.orig.tar.gz 2638098 SHA512:5f9204463b7a97060ff8ca2edbb1576ec194cb8c545bd4b90a3a35d72eb2a1c39bb588f85f7e21bfb31396552e90a47c5c8ecada5273d49b7e81b23d08eb0fa5
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0.orig.tar.gz.asc' nghttp2_1.68.0.orig.tar.gz.asc 833 SHA512:93eba11415c29789dac80874b2cb4f6341195f52d2b43ab9a00542bf7bf8c96d4ed776a0f91c8803998e6dea337a0635bc0a93835a5284e921867f6de1fa2581
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0-2ubuntu0.3.debian.tar.xz' nghttp2_1.68.0-2ubuntu0.3.debian.tar.xz 18556 SHA512:7d73d2151b1be466c1087cd69d2bac85da9827e8fdae7d5498ab57b0b507a99209636d73ae2b5c55005b6881d61e6ac52f411503dc53f27ccb00dfa920c179e6
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0-2ubuntu0.3.dsc' nghttp2_1.68.0-2ubuntu0.3.dsc 2868 SHA512:8101c3d61217b5059a011cb9cd3f770681fe33162acd5a1cb04461edaf89427c9a4b8179cb04eff85b4fb6ec0aaa78629d0f3489badd1ead2f437776f2a859d5
+```
 
 ### `dpkg` source package: `nlohmann-json3=3.12.0.really.3.12.0.really.3.11.3-3build1`
 
@@ -7576,12 +7737,12 @@ $ apt-get source -qq --print-uris openjdk-25=25.0.5.1+2-1~26.04.1
 'http://archive.ubuntu.com/ubuntu/pool/main/o/openjdk-25/openjdk-25_25.0.5.1%2b2-1%7e26.04.1.dsc' openjdk-25_25.0.5.1+2-1~26.04.1.dsc 5229 SHA512:40af287bf889acc35a2cf0b2bfbceda16674eddfcd69413c1448c8b0c83317aa3518a876c30f0d4707bcc0a887faad8999350e59bc71dcc15c717f23619db6cb
 ```
 
-### `dpkg` source package: `openjpeg2=2.5.4-1ubuntu0.1`
+### `dpkg` source package: `openjpeg2=2.5.4-1ubuntu0.2`
 
 Binary Packages:
 
-- `libopenjp2-7:amd64=2.5.4-1ubuntu0.1`
-- `libopenjp2-7-dev:amd64=2.5.4-1ubuntu0.1`
+- `libopenjp2-7:amd64=2.5.4-1ubuntu0.2`
+- `libopenjp2-7-dev:amd64=2.5.4-1ubuntu0.2`
 
 Licenses: (parsed from: `/usr/share/doc/libopenjp2-7/copyright`, `/usr/share/doc/libopenjp2-7-dev/copyright`)
 
@@ -7594,17 +7755,22 @@ Licenses: (parsed from: `/usr/share/doc/libopenjp2-7/copyright`, `/usr/share/doc
 - `MIT`
 - `ZLIB`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris openjpeg2=2.5.4-1ubuntu0.2
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.5.4.orig.tar.xz' openjpeg2_2.5.4.orig.tar.xz 1395184 SHA512:343594a672429833389e2826456dd9800bb0118618ec9e84ea10f3846736bb32b46baa95a702e69b84c93cff70ddc7fa1baec78ae6a801c01b9cc723f072233b
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.5.4-1ubuntu0.2.debian.tar.xz' openjpeg2_2.5.4-1ubuntu0.2.debian.tar.xz 19496 SHA512:33a8f6b2be9ab69c945d3e7628b59e7283ab657aaa7ba8709ef08b09659e520c44128593ba4d558d4a176d263b1478e216729277b9676ae773de52fd1f6aed5f
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.5.4-1ubuntu0.2.dsc' openjpeg2_2.5.4-1ubuntu0.2.dsc 2713 SHA512:6f176f4c2b6fc7e86c663069b774681f3ebef6901a8f8ba6f4b69eba8d5fd59c4b12ecb0203c42257b0d5b7284f9cd2a249d8b862bbdb827762ad31b144583c2
+```
 
-### `dpkg` source package: `openldap=2.6.10+dfsg-1ubuntu5`
+### `dpkg` source package: `openldap=2.6.13+dfsg-0ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `libldap-common=2.6.10+dfsg-1ubuntu5`
-- `libldap-dev:amd64=2.6.10+dfsg-1ubuntu5`
-- `libldap2:amd64=2.6.10+dfsg-1ubuntu5`
+- `libldap-common=2.6.13+dfsg-0ubuntu0.26.04.1`
+- `libldap-dev:amd64=2.6.13+dfsg-0ubuntu0.26.04.1`
+- `libldap2:amd64=2.6.13+dfsg-0ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libldap-common/copyright`, `/usr/share/doc/libldap-dev/copyright`, `/usr/share/doc/libldap2/copyright`)
 
@@ -7636,10 +7802,10 @@ Licenses: (parsed from: `/usr/share/doc/libldap-common/copyright`, `/usr/share/d
 Source:
 
 ```console
-$ apt-get source -qq --print-uris openldap=2.6.10+dfsg-1ubuntu5
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg.orig.tar.xz' openldap_2.6.10+dfsg.orig.tar.xz 3754560 SHA256:e871102bda1e42155fd4d6be4825a297e1c593cb0907b84fc7dde888dc847877
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg-1ubuntu5.debian.tar.xz' openldap_2.6.10+dfsg-1ubuntu5.debian.tar.xz 189056 SHA256:73927f8ff5e24076cbee78701c2ed6e5d5060b85c5f79f0341386c2790624c88
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg-1ubuntu5.dsc' openldap_2.6.10+dfsg-1ubuntu5.dsc 3426 SHA256:88dcaf31dac1a493430427d7d9ff2cb5c4138b1e0ab6c53c5be7c1d9c87f403c
+$ apt-get source -qq --print-uris openldap=2.6.13+dfsg-0ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.13%2bdfsg.orig.tar.xz' openldap_2.6.13+dfsg.orig.tar.xz 3801012 SHA512:738fdac5c2b3f5a61afc33725af3d6e4acd1381bfa948aa284641c2b344183531bc25de971fbdde849d011547a0430556071a7fda8ad76c2477018ed8efc10c3
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.13%2bdfsg-0ubuntu0.26.04.1.debian.tar.xz' openldap_2.6.13+dfsg-0ubuntu0.26.04.1.debian.tar.xz 190072 SHA512:426d6a7ccf37328e0b8920ef5f1d2f85bdba3f78f9e6a75ff540fefc0e0d051c76982d4bc29947489b52d93aa6e1676b381834bebeb1d2cc993d61c81804daae
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.13%2bdfsg-0ubuntu0.26.04.1.dsc' openldap_2.6.13+dfsg-0ubuntu0.26.04.1.dsc 2968 SHA512:63ce84fad1e33158f7ccfb5b58992305845273542e1b21574d77418ebdbff1c714a8ab4b969984afe3bf096809bd41a0c47d447cde624b24f993f60b25e19ae6
 ```
 
 ### `dpkg` source package: `openmpi=5.0.10-1`
@@ -7745,14 +7911,14 @@ $ apt-get source -qq --print-uris openssh=1:10.2p1-2ubuntu3.8
 'http://archive.ubuntu.com/ubuntu/pool/main/o/openssh/openssh_10.2p1-2ubuntu3.8.dsc' openssh_10.2p1-2ubuntu3.8.dsc 3328 SHA512:568fd6cfc44c30930a35e54e6758991343b5777f3b037810aa6b590b599eed103aa9712a4b5e77afde761b53bdecb1b0079f08f2998738b61c54c2766ce20c1e
 ```
 
-### `dpkg` source package: `openssl=3.5.5-1ubuntu3.7`
+### `dpkg` source package: `openssl=3.5.5-1ubuntu3.8`
 
 Binary Packages:
 
-- `libssl-dev:amd64=3.5.5-1ubuntu3.7`
-- `libssl3t64:amd64=3.5.5-1ubuntu3.7`
-- `openssl=3.5.5-1ubuntu3.7`
-- `openssl-provider-legacy=3.5.5-1ubuntu3.7`
+- `libssl-dev:amd64=3.5.5-1ubuntu3.8`
+- `libssl3t64:amd64=3.5.5-1ubuntu3.8`
+- `openssl=3.5.5-1ubuntu3.8`
+- `openssl-provider-legacy=3.5.5-1ubuntu3.8`
 
 Licenses: (parsed from: `/usr/share/doc/libssl-dev/copyright`, `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/openssl/copyright`, `/usr/share/doc/openssl-provider-legacy/copyright`)
 
@@ -7761,9 +7927,15 @@ Licenses: (parsed from: `/usr/share/doc/libssl-dev/copyright`, `/usr/share/doc/l
 - `GPL-1`
 - `GPL-1+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris openssl=3.5.5-1ubuntu3.8
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5.orig.tar.gz' openssl_3.5.5.orig.tar.gz 53104821 SHA512:7cf0eb91bac175f7fe0adcafef457790d43fe7f98e2d4bef681c2fd5ca365e1fa5b562c645a60ab602365adedf9d91c074624eea66d3d7e155639fc50d5861ec
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5.orig.tar.gz.asc' openssl_3.5.5.orig.tar.gz.asc 833 SHA512:82645f4fb427467b1e52f096ef6c6ccbdaa5aefcd28c8d3149a92f7c7711d0936e1e097f4168db6196809c19f83c1b85068d327cc1f0c5ad9f33d9d3686003d7
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5-1ubuntu3.8.debian.tar.xz' openssl_3.5.5-1ubuntu3.8.debian.tar.xz 205888 SHA512:1cd85026ded5d1d6c93e2f1f4c7f1be06639309008f6a36a2c737b3bed8d90da073d06cc9f4f80b95d6eac4b8e186f4069977dd417b9fc45b033f490c111b4a2
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5-1ubuntu3.8.dsc' openssl_3.5.5-1ubuntu3.8.dsc 2742 SHA512:9ddfaa03d224eb98af80ed52d285848177efb53cf8dc6f1c5746cd639827abcedc33e19860a5a6110fe0579236c15f0b3a8a5658c38146a19025d968257d6491
+```
 
 ### `dpkg` source package: `opus=1.6.1-1`
 
@@ -7893,13 +8065,13 @@ $ apt-get source -qq --print-uris pam=1.7.0-5ubuntu3.2
 'http://archive.ubuntu.com/ubuntu/pool/main/p/pam/pam_1.7.0-5ubuntu3.2.dsc' pam_1.7.0-5ubuntu3.2.dsc 2979 SHA512:aa163ec24f99cae6c36dc0ac1873ad9cea4f23568ae46a6d1a43ca457a388dc53a64f7f8a524771dbc7f9e0ef194688f3c5c0ad21a61bad0c1d57c57999c4ea3
 ```
 
-### `dpkg` source package: `pango1.0=1.57.0-1`
+### `dpkg` source package: `pango1.0=1.57.0-1ubuntu0.1`
 
 Binary Packages:
 
-- `libpango-1.0-0:amd64=1.57.0-1`
-- `libpangocairo-1.0-0:amd64=1.57.0-1`
-- `libpangoft2-1.0-0:amd64=1.57.0-1`
+- `libpango-1.0-0:amd64=1.57.0-1ubuntu0.1`
+- `libpangocairo-1.0-0:amd64=1.57.0-1ubuntu0.1`
+- `libpangoft2-1.0-0:amd64=1.57.0-1ubuntu0.1`
 
 Licenses: (parsed from: `/usr/share/doc/libpango-1.0-0/copyright`, `/usr/share/doc/libpangocairo-1.0-0/copyright`, `/usr/share/doc/libpangoft2-1.0-0/copyright`)
 
@@ -7920,17 +8092,17 @@ Licenses: (parsed from: `/usr/share/doc/libpango-1.0-0/copyright`, `/usr/share/d
 Source:
 
 ```console
-$ apt-get source -qq --print-uris pango1.0=1.57.0-1
-'http://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.57.0-1.dsc' pango1.0_1.57.0-1.dsc 3704 SHA256:d8a6e375236a70b7a84fb96b29c5f63b26a635beaa97ba2a19ec0e0c99430482
-'http://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.57.0.orig.tar.xz' pango1.0_1.57.0.orig.tar.xz 2566400 SHA256:890640c841dae77d3ae3d8fe8953784b930fa241b17423e6120c7bfdf8b891e7
-'http://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.57.0-1.debian.tar.xz' pango1.0_1.57.0-1.debian.tar.xz 44172 SHA256:640e0f81fa5623faf64a499a64d8cca65bb0155f04d7e702466934c4b622ebca
+$ apt-get source -qq --print-uris pango1.0=1.57.0-1ubuntu0.1
+'http://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.57.0.orig.tar.xz' pango1.0_1.57.0.orig.tar.xz 2566400 SHA512:e3d251e0c2d5cb7f2e9d26e675aa2fae0c3cedce9e73b77f92a4abbeff55eaa819811e4c064ca036d3964a3ee4592f596ebfa7c0a760189b9d8c38a5f3a4ea3a
+'http://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.57.0-1ubuntu0.1.debian.tar.xz' pango1.0_1.57.0-1ubuntu0.1.debian.tar.xz 46052 SHA512:57d95ad770cb71ea3de9ab944e1f4fd1dcf509aaf1979a37af251b5eb539ba0294ac7910a5705ba895da52f1c4879a5ab376a381748f0e3109ab717caa87b8fd
+'http://archive.ubuntu.com/ubuntu/pool/main/p/pango1.0/pango1.0_1.57.0-1ubuntu0.1.dsc' pango1.0_1.57.0-1ubuntu0.1.dsc 3861 SHA512:571ba3e68960f7bfcc62bc0e3e8503096fe747f1b3a1a1f48662eb1e36416767729f706c896de05c5fb449e12c980ec8005857c4978af3517746488f8462bb27
 ```
 
-### `dpkg` source package: `patch=2.8-2build1`
+### `dpkg` source package: `patch=2.8-2ubuntu0.26.04.2`
 
 Binary Packages:
 
-- `patch=2.8-2build1`
+- `patch=2.8-2ubuntu0.26.04.2`
 
 Licenses: (parsed from: `/usr/share/doc/patch/copyright`)
 
@@ -7940,10 +8112,10 @@ Licenses: (parsed from: `/usr/share/doc/patch/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris patch=2.8-2build1
-'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8.orig.tar.xz' patch_2.8.orig.tar.xz 907208 SHA256:f87cee69eec2b4fcbf60a396b030ad6aa3415f192aa5f7ee84cad5e11f7f5ae3
-'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8-2build1.debian.tar.xz' patch_2.8-2build1.debian.tar.xz 9512 SHA256:8dac0e1a23863e98b5303898d574bd25a9efaeeaf1deb2ef8f877575deb333f8
-'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8-2build1.dsc' patch_2.8-2build1.dsc 1713 SHA256:f54ca76cf72db489c59b385fd1a8478cee1a9b39af3f425c146bb52393ec18fd
+$ apt-get source -qq --print-uris patch=2.8-2ubuntu0.26.04.2
+'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8.orig.tar.xz' patch_2.8.orig.tar.xz 907208 SHA512:d689d696660a662753e8660792733c3be0a94c76abfe7a28b0f9f70300c3a42d6437d081553a59bfde6e1b0d5ee13ed89be48d0b00b6da2cadbfc14a15ada603
+'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8-2ubuntu0.26.04.2.debian.tar.xz' patch_2.8-2ubuntu0.26.04.2.debian.tar.xz 11500 SHA512:4094e1d0eb83e9b37587adf4cfafc8fe79e6c09bc1d9f4390757888582559251a80cfb1c28922ff101d75e2e8e0a78c2f56a3dba877470ae55db26dccdb6592e
+'http://archive.ubuntu.com/ubuntu/pool/main/p/patch/patch_2.8-2ubuntu0.26.04.2.dsc' patch_2.8-2ubuntu0.26.04.2.dsc 1831 SHA512:224602df332ad554cda807f5c486a2293853ea5ce5b3b9956ccea0ade2d7a61d1a0fa2298b871f2f7b9a95430b4b3156764e8cee74ade86561cf06e800576f94
 ```
 
 ### `dpkg` source package: `pcl=1.15.1+dfsg-2`
@@ -8045,14 +8217,14 @@ $ apt-get source -qq --print-uris pcsc-lite=2.4.1-1
 'http://archive.ubuntu.com/ubuntu/pool/main/p/pcsc-lite/pcsc-lite_2.4.1-1.debian.tar.xz' pcsc-lite_2.4.1-1.debian.tar.xz 20096 SHA256:46e5398c9d00b4de884e0b055de6bfb56e07e928545ac904e187ae575e60610a
 ```
 
-### `dpkg` source package: `perl=5.40.1-7ubuntu0.4`
+### `dpkg` source package: `perl=5.40.1-7ubuntu0.7`
 
 Binary Packages:
 
-- `libperl5.40:amd64=5.40.1-7ubuntu0.4`
-- `perl=5.40.1-7ubuntu0.4`
-- `perl-base=5.40.1-7ubuntu0.4`
-- `perl-modules-5.40=5.40.1-7ubuntu0.4`
+- `libperl5.40:amd64=5.40.1-7ubuntu0.7`
+- `perl=5.40.1-7ubuntu0.7`
+- `perl-base=5.40.1-7ubuntu0.7`
+- `perl-modules-5.40=5.40.1-7ubuntu0.7`
 
 Licenses: (parsed from: `/usr/share/doc/libperl5.40/copyright`, `/usr/share/doc/perl/copyright`, `/usr/share/doc/perl-base/copyright`, `/usr/share/doc/perl-modules-5.40/copyright`)
 
@@ -8082,9 +8254,15 @@ Licenses: (parsed from: `/usr/share/doc/libperl5.40/copyright`, `/usr/share/doc/
 - `Unicode`
 - `ZLIB`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris perl=5.40.1-7ubuntu0.7
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1.orig-regen-configure.tar.xz' perl_5.40.1.orig-regen-configure.tar.xz 421056 SHA512:933261779f476b0edda581270949c92e8e7dbe4bcaf1417398e708a321cdb748fe329acb703b2e74446cdfb03c20cefcab1eb972b852418ed3ea9b870db1fa86
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1.orig.tar.xz' perl_5.40.1.orig.tar.xz 13930924 SHA512:3ff16b3462ce43ff38dab21b3dfc20f81772b8c9eac19ab96ba2d5e6cbb390e2302fa76c4879f915249357cd11c7ec0d548bcbf3ab2c156df1b9fca95da3f545
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.7.debian.tar.xz' perl_5.40.1-7ubuntu0.7.debian.tar.xz 199908 SHA512:76aec594bc67bdf6b21977d3c28c5ad24f145f1041d3d9ff3179ff9a91f0887f2bd267d3bf0c37a53d854e83eb186ccb56d2360e9f3f177ceaba0de5357381bf
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.40.1-7ubuntu0.7.dsc' perl_5.40.1-7ubuntu0.7.dsc 3023 SHA512:2e4afa268e51bf2befafbfabacd94cffa29649afc4cd14f0558e46189cc0d6fcebcff4b818940522a28d0d651ac428b0bf64fa3ad33c0e9d03d2510dd3dffc4f
+```
 
 ### `dpkg` source package: `pinentry=1.3.2-3ubuntu1`
 
@@ -8201,11 +8379,11 @@ $ apt-get source -qq --print-uris poppler=26.01.0-2ubuntu0.3
 'http://archive.ubuntu.com/ubuntu/pool/main/p/poppler/poppler_26.01.0-2ubuntu0.3.dsc' poppler_26.01.0-2ubuntu0.3.dsc 4275 SHA512:51995fa41470808ae6875be3753b84499297251d3f7777dcb00c584f1b5972c2315532f73ec3310b1462a77b969b0b6038955ff554fa2e866d149d738b2af608
 ```
 
-### `dpkg` source package: `popt=1.19+dfsg-2build1`
+### `dpkg` source package: `popt=1.19+dfsg-2ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `libpopt0:amd64=1.19+dfsg-2build1`
+- `libpopt0:amd64=1.19+dfsg-2ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libpopt0/copyright`)
 
@@ -8217,18 +8395,18 @@ Licenses: (parsed from: `/usr/share/doc/libpopt0/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris popt=1.19+dfsg-2build1
-'http://archive.ubuntu.com/ubuntu/pool/main/p/popt/popt_1.19%2bdfsg.orig.tar.xz' popt_1.19+dfsg.orig.tar.xz 353032 SHA256:4cd0cd2963d0c4078f65949599d97135c15ee6c09cf3a36a9a1b2753025bb06b
-'http://archive.ubuntu.com/ubuntu/pool/main/p/popt/popt_1.19%2bdfsg-2build1.debian.tar.xz' popt_1.19+dfsg-2build1.debian.tar.xz 12376 SHA256:da7cc022ba36984beaf61cf8af9a95cceba069c6eb7de804204cee173736cd17
-'http://archive.ubuntu.com/ubuntu/pool/main/p/popt/popt_1.19%2bdfsg-2build1.dsc' popt_1.19+dfsg-2build1.dsc 2084 SHA256:ef57ca18061956b0f184ee90f8dddfd47e9c1f77c438e67b787e60830e14466b
+$ apt-get source -qq --print-uris popt=1.19+dfsg-2ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/p/popt/popt_1.19%2bdfsg.orig.tar.xz' popt_1.19+dfsg.orig.tar.xz 353032 SHA512:84bc4c1f71b33560567055d53d2e21e408cc35d36a9dde17750853793f7a0fbd14d2960faa3e3efddf94a66bbc9a1d0caed12bf3de24a77f63a29ddee88a1540
+'http://archive.ubuntu.com/ubuntu/pool/main/p/popt/popt_1.19%2bdfsg-2ubuntu0.26.04.1.debian.tar.xz' popt_1.19+dfsg-2ubuntu0.26.04.1.debian.tar.xz 16748 SHA512:70cb0d4b687708dc8e0c266c404919b49db05356043a1720f79113cbe91db68ee22b30b9cb614c4d9a615ed61bb58ddb1458fd2a73a985584fa5e6cc188737e8
+'http://archive.ubuntu.com/ubuntu/pool/main/p/popt/popt_1.19%2bdfsg-2ubuntu0.26.04.1.dsc' popt_1.19+dfsg-2ubuntu0.26.04.1.dsc 1654 SHA512:f97688d25353512b8e4f978eef8634d5c9a725e5968097e8067cc37757fc72cd38cdfef6abc8b79d154278951bdff123625651a13d99d6961e47c16889fd82ec
 ```
 
-### `dpkg` source package: `postgresql-18=18.6-0ubuntu0.26.04.1`
+### `dpkg` source package: `postgresql-18=18.7-0ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `libpq-dev=18.6-0ubuntu0.26.04.1`
-- `libpq5:amd64=18.6-0ubuntu0.26.04.1`
+- `libpq-dev=18.7-0ubuntu0.26.04.1`
+- `libpq5:amd64=18.7-0ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libpq-dev/copyright`, `/usr/share/doc/libpq5/copyright`)
 
@@ -8245,9 +8423,14 @@ Licenses: (parsed from: `/usr/share/doc/libpq-dev/copyright`, `/usr/share/doc/li
 - `double-metaphone`
 - `nagaysau-ishii`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris postgresql-18=18.7-0ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7.orig.tar.gz' postgresql-18_18.7.orig.tar.gz 30399584 SHA512:c10e59489ca77ecdfe6f61043b6d0b894756321ddfcb7c2668c944cd5273f9f392512177097049fa7c74cc79e413185f9abb1e771616c0fe8aaf380c0dd1980a
+'http://archive.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1.debian.tar.xz' postgresql-18_18.7-0ubuntu0.26.04.1.debian.tar.xz 36084 SHA512:28596d33452f884a1fcf423055209d9f31ba495e177de0dd3484eb781d653327fcb7b7a4a03fe521ba00ed17c8ca555629d1fb71d91688b88d1216bf532d9d58
+'http://archive.ubuntu.com/ubuntu/pool/main/p/postgresql-18/postgresql-18_18.7-0ubuntu0.26.04.1.dsc' postgresql-18_18.7-0ubuntu0.26.04.1.dsc 4328 SHA512:0f0afcd7e6544c7efc0abbd87fa4f7fad102a9c6a22b1a3512c417afef2157be55464522e5f18b910ec86c2a5fe63f7f8d1ae2e97c4e676ea5adff2e007ec0ee
+```
 
 ### `dpkg` source package: `procps=2:4.0.4-9ubuntu1`
 
@@ -8946,11 +9129,11 @@ $ apt-get source -qq --print-uris python-psutil=7.1.0-1ubuntu1
 'http://archive.ubuntu.com/ubuntu/pool/main/p/python-psutil/python-psutil_7.1.0-1ubuntu1.dsc' python-psutil_7.1.0-1ubuntu1.dsc 2226 SHA256:ea39b208ba4fe31a5aa80c00024ab1a8db4c6cbca4317992b93dbdbd86249f78
 ```
 
-### `dpkg` source package: `python-semver=3.0.2-1`
+### `dpkg` source package: `python-semver=3.0.2-1ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `python3-semver=3.0.2-1`
+- `python3-semver=3.0.2-1ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/python3-semver/copyright`)
 
@@ -8959,10 +9142,10 @@ Licenses: (parsed from: `/usr/share/doc/python3-semver/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris python-semver=3.0.2-1
-'http://archive.ubuntu.com/ubuntu/pool/universe/p/python-semver/python-semver_3.0.2-1.dsc' python-semver_3.0.2-1.dsc 2168 SHA256:85d98bac776d158078cc4f3e234dcd2104e6c3c33b0bfd52a0d4471fc9be1122
-'http://archive.ubuntu.com/ubuntu/pool/universe/p/python-semver/python-semver_3.0.2.orig.tar.xz' python-semver_3.0.2.orig.tar.xz 196556 SHA256:e6f4d94fa22672b259dd31592807faacf9cc0bb6d772ce2a6cc98af23203a962
-'http://archive.ubuntu.com/ubuntu/pool/universe/p/python-semver/python-semver_3.0.2-1.debian.tar.xz' python-semver_3.0.2-1.debian.tar.xz 3436 SHA256:def2ed4c8433bcaa17ac5d41ad0bb0a0f43d4bfbf417cd05eb7b881a81096b2a
+$ apt-get source -qq --print-uris python-semver=3.0.2-1ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/universe/p/python-semver/python-semver_3.0.2.orig.tar.xz' python-semver_3.0.2.orig.tar.xz 196556 SHA512:dcabb49eba8f718a6b547d935b67c976dcbec08495994ad3a06579ed52ccfa045ac999d9d8f751991bb44479d87b749b4a0214d1d1c0094183f517ac87fe1555
+'http://archive.ubuntu.com/ubuntu/pool/universe/p/python-semver/python-semver_3.0.2-1ubuntu0.26.04.1.debian.tar.xz' python-semver_3.0.2-1ubuntu0.26.04.1.debian.tar.xz 4880 SHA512:bd8f2b0f8a8a67407273a6cf6db3e89925164ce023602a1c80c10c1f18e208a2a3e4d276e81fc005e381bfb383e07018136ca219e77de588025d610c0e902d67
+'http://archive.ubuntu.com/ubuntu/pool/universe/p/python-semver/python-semver_3.0.2-1ubuntu0.26.04.1.dsc' python-semver_3.0.2-1ubuntu0.26.04.1.dsc 2305 SHA512:5e0c87f2393ddef3bda7196c67996dade98a9af52712f146728d0ee3305aa7436b95987cd4edf249865f77c7df28ada7825abcd9936ef727c2c7781ad1a7f6b0
 ```
 
 ### `dpkg` source package: `python-typeguard=4.4.4-2`
@@ -9780,11 +9963,11 @@ $ apt-get source -qq --print-uris roman-numerals=4.1.0-1
 'http://archive.ubuntu.com/ubuntu/pool/main/r/roman-numerals/roman-numerals_4.1.0-1.debian.tar.xz' roman-numerals_4.1.0-1.debian.tar.xz 4736 SHA256:2d5f2ce66ad500cd63b74bfa52533516e1863a7c8778594cfd1e2b5acc59360b
 ```
 
-### `dpkg` source package: `ros-apt-source=1.2.0~resolute`
+### `dpkg` source package: `ros-apt-source=1.3.0~resolute`
 
 Binary Packages:
 
-- `ros2-apt-source=1.2.0~resolute`
+- `ros2-apt-source=1.3.0~resolute`
 
 Licenses: (parsed from: `/usr/share/doc/ros2-apt-source/copyright`)
 
@@ -9794,11 +9977,11 @@ Licenses: (parsed from: `/usr/share/doc/ros2-apt-source/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-action-msgs=2.4.5-1resolute.20260915.041037`
+### `dpkg` source package: `ros-lyrical-action-msgs=2.4.5-1resolute.20261211.041641`
 
 Binary Packages:
 
-- `ros-lyrical-action-msgs=2.4.5-1resolute.20260915.041037`
+- `ros-lyrical-action-msgs=2.4.5-1resolute.20261211.041641`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-action-msgs/copyright`)
 
@@ -9808,11 +9991,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-action-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-auto=2.8.8-1resolute.20260728.210738`
+### `dpkg` source package: `ros-lyrical-ament-cmake-auto=2.8.10-1resolute.20261210.211258`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-auto=2.8.8-1resolute.20260728.210738`
+- `ros-lyrical-ament-cmake-auto=2.8.10-1resolute.20261210.211258`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-auto/copyright`)
 
@@ -9822,11 +10005,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-auto/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-copyright=0.20.6-1resolute.20260728.204014`
+### `dpkg` source package: `ros-lyrical-ament-cmake-copyright=0.20.7-1resolute.20261210.194409`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-copyright=0.20.6-1resolute.20260728.204014`
+- `ros-lyrical-ament-cmake-copyright=0.20.7-1resolute.20261210.194409`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-copyright/copyright`)
 
@@ -9836,11 +10019,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-copyright/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-core=2.8.8-1resolute.20260728.162608`
+### `dpkg` source package: `ros-lyrical-ament-cmake-core=2.8.10-1resolute.20261210.033029`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-core=2.8.8-1resolute.20260728.162608`
+- `ros-lyrical-ament-cmake-core=2.8.10-1resolute.20261210.033029`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-core/copyright`)
 
@@ -9850,11 +10033,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-core/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-cppcheck=0.20.6-1resolute.20260728.204151`
+### `dpkg` source package: `ros-lyrical-ament-cmake-cppcheck=0.20.7-1resolute.20261210.191043`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-cppcheck=0.20.6-1resolute.20260728.204151`
+- `ros-lyrical-ament-cmake-cppcheck=0.20.7-1resolute.20261210.191043`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-cppcheck/copyright`)
 
@@ -9864,11 +10047,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-cppcheck/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-cpplint=0.20.6-1resolute.20260728.204159`
+### `dpkg` source package: `ros-lyrical-ament-cmake-cpplint=0.20.7-1resolute.20261210.190810`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-cpplint=0.20.6-1resolute.20260728.204159`
+- `ros-lyrical-ament-cmake-cpplint=0.20.7-1resolute.20261210.190810`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-cpplint/copyright`)
 
@@ -9878,11 +10061,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-cpplint/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-export-definitions=2.8.8-1resolute.20260728.173325`
+### `dpkg` source package: `ros-lyrical-ament-cmake-export-definitions=2.8.10-1resolute.20261210.181219`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-export-definitions=2.8.8-1resolute.20260728.173325`
+- `ros-lyrical-ament-cmake-export-definitions=2.8.10-1resolute.20261210.181219`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-definitions/copyright`)
 
@@ -9892,11 +10075,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-definitio
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-export-dependencies=2.8.8-1resolute.20260728.173500`
+### `dpkg` source package: `ros-lyrical-ament-cmake-export-dependencies=2.8.10-1resolute.20261210.190619`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-export-dependencies=2.8.8-1resolute.20260728.173500`
+- `ros-lyrical-ament-cmake-export-dependencies=2.8.10-1resolute.20261210.190619`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-dependencies/copyright`)
 
@@ -9906,11 +10089,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-dependenc
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-export-include-directories=2.8.8-1resolute.20260728.172444`
+### `dpkg` source package: `ros-lyrical-ament-cmake-export-include-directories=2.8.10-1resolute.20261210.181243`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-export-include-directories=2.8.8-1resolute.20260728.172444`
+- `ros-lyrical-ament-cmake-export-include-directories=2.8.10-1resolute.20261210.181243`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-include-directories/copyright`)
 
@@ -9920,11 +10103,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-include-d
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-export-libraries=2.8.8-1resolute.20260728.173328`
+### `dpkg` source package: `ros-lyrical-ament-cmake-export-libraries=2.8.10-1resolute.20261210.181158`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-export-libraries=2.8.8-1resolute.20260728.173328`
+- `ros-lyrical-ament-cmake-export-libraries=2.8.10-1resolute.20261210.181158`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-libraries/copyright`)
 
@@ -9934,11 +10117,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-libraries
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-export-link-flags=2.8.8-1resolute.20260728.173334`
+### `dpkg` source package: `ros-lyrical-ament-cmake-export-link-flags=2.8.10-1resolute.20261210.181242`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-export-link-flags=2.8.8-1resolute.20260728.173334`
+- `ros-lyrical-ament-cmake-export-link-flags=2.8.10-1resolute.20261210.181242`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-link-flags/copyright`)
 
@@ -9948,11 +10131,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-link-flag
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-export-targets=2.8.8-1resolute.20260728.173432`
+### `dpkg` source package: `ros-lyrical-ament-cmake-export-targets=2.8.10-1resolute.20261210.194309`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-export-targets=2.8.8-1resolute.20260728.173432`
+- `ros-lyrical-ament-cmake-export-targets=2.8.10-1resolute.20261210.194309`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-targets/copyright`)
 
@@ -9962,11 +10145,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-export-targets/c
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-flake8=0.20.6-1resolute.20260728.204007`
+### `dpkg` source package: `ros-lyrical-ament-cmake-flake8=0.20.7-1resolute.20261210.194419`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-flake8=0.20.6-1resolute.20260728.204007`
+- `ros-lyrical-ament-cmake-flake8=0.20.7-1resolute.20261210.194419`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-flake8/copyright`)
 
@@ -9976,11 +10159,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-flake8/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-gen-version-h=2.8.8-1resolute.20260728.173325`
+### `dpkg` source package: `ros-lyrical-ament-cmake-gen-version-h=2.8.10-1resolute.20261210.181419`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-gen-version-h=2.8.8-1resolute.20260728.173325`
+- `ros-lyrical-ament-cmake-gen-version-h=2.8.10-1resolute.20261210.181419`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-gen-version-h/copyright`)
 
@@ -9990,11 +10173,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-gen-version-h/co
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-gmock=2.8.8-1resolute.20260728.175747`
+### `dpkg` source package: `ros-lyrical-ament-cmake-gmock=2.8.10-1resolute.20261210.194724`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-gmock=2.8.8-1resolute.20260728.175747`
+- `ros-lyrical-ament-cmake-gmock=2.8.10-1resolute.20261210.194724`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-gmock/copyright`)
 
@@ -10004,11 +10187,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-gmock/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-gtest=2.8.8-1resolute.20260728.175609`
+### `dpkg` source package: `ros-lyrical-ament-cmake-gtest=2.8.10-1resolute.20261210.194506`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-gtest=2.8.8-1resolute.20260728.175609`
+- `ros-lyrical-ament-cmake-gtest=2.8.10-1resolute.20261210.194506`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-gtest/copyright`)
 
@@ -10018,11 +10201,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-gtest/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-include-directories=2.8.8-1resolute.20260728.173227`
+### `dpkg` source package: `ros-lyrical-ament-cmake-include-directories=2.8.10-1resolute.20261210.181014`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-include-directories=2.8.8-1resolute.20260728.173227`
+- `ros-lyrical-ament-cmake-include-directories=2.8.10-1resolute.20261210.181014`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-include-directories/copyright`)
 
@@ -10032,11 +10215,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-include-director
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-libraries=2.8.8-1resolute.20260728.173352`
+### `dpkg` source package: `ros-lyrical-ament-cmake-libraries=2.8.10-1resolute.20261210.181253`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-libraries=2.8.8-1resolute.20260728.173352`
+- `ros-lyrical-ament-cmake-libraries=2.8.10-1resolute.20261210.181253`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-libraries/copyright`)
 
@@ -10046,11 +10229,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-libraries/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-lint-cmake=0.20.6-1resolute.20260728.204241`
+### `dpkg` source package: `ros-lyrical-ament-cmake-lint-cmake=0.20.7-1resolute.20261210.190855`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-lint-cmake=0.20.6-1resolute.20260728.204241`
+- `ros-lyrical-ament-cmake-lint-cmake=0.20.7-1resolute.20261210.190855`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-lint-cmake/copyright`)
 
@@ -10060,11 +10243,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-lint-cmake/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-mypy=0.20.6-1resolute.20260728.204152`
+### `dpkg` source package: `ros-lyrical-ament-cmake-mypy=0.20.7-1resolute.20261210.190930`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-mypy=0.20.6-1resolute.20260728.204152`
+- `ros-lyrical-ament-cmake-mypy=0.20.7-1resolute.20261210.190930`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-mypy/copyright`)
 
@@ -10074,11 +10257,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-mypy/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-pep257=0.20.6-1resolute.20260728.204012`
+### `dpkg` source package: `ros-lyrical-ament-cmake-pep257=0.20.7-1resolute.20261210.194407`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-pep257=0.20.6-1resolute.20260728.204012`
+- `ros-lyrical-ament-cmake-pep257=0.20.7-1resolute.20261210.194407`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-pep257/copyright`)
 
@@ -10088,11 +10271,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-pep257/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-pytest=2.8.8-1resolute.20260728.175653`
+### `dpkg` source package: `ros-lyrical-ament-cmake-pytest=2.8.10-1resolute.20261210.194522`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-pytest=2.8.8-1resolute.20260728.175653`
+- `ros-lyrical-ament-cmake-pytest=2.8.10-1resolute.20261210.194522`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-pytest/copyright`)
 
@@ -10102,11 +10285,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-pytest/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-python=2.8.8-1resolute.20260728.173021`
+### `dpkg` source package: `ros-lyrical-ament-cmake-python=2.8.10-1resolute.20261210.181259`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-python=2.8.8-1resolute.20260728.173021`
+- `ros-lyrical-ament-cmake-python=2.8.10-1resolute.20261210.181259`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-python/copyright`)
 
@@ -10116,11 +10299,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-python/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-ros-core=0.15.8-1resolute.20260728.173607`
+### `dpkg` source package: `ros-lyrical-ament-cmake-ros-core=0.15.8-1resolute.20261210.194522`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-ros-core=0.15.8-1resolute.20260728.173607`
+- `ros-lyrical-ament-cmake-ros-core=0.15.8-1resolute.20261210.194522`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-ros-core/copyright`)
 
@@ -10130,11 +10313,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-ros-core/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-ros=0.15.8-1resolute.20260915.054806`
+### `dpkg` source package: `ros-lyrical-ament-cmake-ros=0.15.8-1resolute.20261215.221634`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-ros=0.15.8-1resolute.20260915.054806`
+- `ros-lyrical-ament-cmake-ros=0.15.8-1resolute.20261215.221634`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-ros/copyright`)
 
@@ -10144,11 +10327,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-ros/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-target-dependencies=2.8.8-1resolute.20260728.173503`
+### `dpkg` source package: `ros-lyrical-ament-cmake-target-dependencies=2.8.10-1resolute.20261210.190340`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-target-dependencies=2.8.8-1resolute.20260728.173503`
+- `ros-lyrical-ament-cmake-target-dependencies=2.8.10-1resolute.20261210.190340`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-target-dependencies/copyright`)
 
@@ -10158,11 +10341,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-target-dependenc
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-test=2.8.8-1resolute.20260728.175319`
+### `dpkg` source package: `ros-lyrical-ament-cmake-test=2.8.10-1resolute.20261210.190350`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-test=2.8.8-1resolute.20260728.175319`
+- `ros-lyrical-ament-cmake-test=2.8.10-1resolute.20261210.190350`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-test/copyright`)
 
@@ -10172,11 +10355,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-test/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-uncrustify=0.20.6-1resolute.20260728.210813`
+### `dpkg` source package: `ros-lyrical-ament-cmake-uncrustify=0.20.7-1resolute.20261211.033451`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-uncrustify=0.20.6-1resolute.20260728.210813`
+- `ros-lyrical-ament-cmake-uncrustify=0.20.7-1resolute.20261211.033451`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-uncrustify/copyright`)
 
@@ -10186,11 +10369,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-uncrustify/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-version=2.8.8-1resolute.20260728.173013`
+### `dpkg` source package: `ros-lyrical-ament-cmake-version=2.8.10-1resolute.20261210.181339`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-version=2.8.8-1resolute.20260728.173013`
+- `ros-lyrical-ament-cmake-version=2.8.10-1resolute.20261210.181339`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-version/copyright`)
 
@@ -10200,11 +10383,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-version/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake-xmllint=0.20.6-1resolute.20260728.204019`
+### `dpkg` source package: `ros-lyrical-ament-cmake-xmllint=0.20.7-1resolute.20261210.194537`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake-xmllint=0.20.6-1resolute.20260728.204019`
+- `ros-lyrical-ament-cmake-xmllint=0.20.7-1resolute.20261210.194537`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-xmllint/copyright`)
 
@@ -10214,11 +10397,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake-xmllint/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cmake=2.8.8-1resolute.20260728.175713`
+### `dpkg` source package: `ros-lyrical-ament-cmake=2.8.10-1resolute.20261210.205730`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cmake=2.8.8-1resolute.20260728.175713`
+- `ros-lyrical-ament-cmake=2.8.10-1resolute.20261210.205730`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake/copyright`)
 
@@ -10228,11 +10411,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-copyright=0.20.6-1resolute.20260728.172704`
+### `dpkg` source package: `ros-lyrical-ament-copyright=0.20.7-1resolute.20261210.190632`
 
 Binary Packages:
 
-- `ros-lyrical-ament-copyright=0.20.6-1resolute.20260728.172704`
+- `ros-lyrical-ament-copyright=0.20.7-1resolute.20261210.190632`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-copyright/copyright`)
 
@@ -10242,11 +10425,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-copyright/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cppcheck=0.20.6-1resolute.20260728.173125`
+### `dpkg` source package: `ros-lyrical-ament-cppcheck=0.20.7-1resolute.20261210.181559`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cppcheck=0.20.6-1resolute.20260728.173125`
+- `ros-lyrical-ament-cppcheck=0.20.7-1resolute.20261210.181559`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cppcheck/copyright`)
 
@@ -10256,11 +10439,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cppcheck/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-cpplint=0.20.6-1resolute.20260728.173508`
+### `dpkg` source package: `ros-lyrical-ament-cpplint=0.20.7-1resolute.20261210.181230`
 
 Binary Packages:
 
-- `ros-lyrical-ament-cpplint=0.20.6-1resolute.20260728.173508`
+- `ros-lyrical-ament-cpplint=0.20.7-1resolute.20261210.181230`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cpplint/copyright`)
 
@@ -10271,11 +10454,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-cpplint/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-flake8=0.20.6-1resolute.20260728.172702`
+### `dpkg` source package: `ros-lyrical-ament-flake8=0.20.7-1resolute.20261210.190455`
 
 Binary Packages:
 
-- `ros-lyrical-ament-flake8=0.20.6-1resolute.20260728.172702`
+- `ros-lyrical-ament-flake8=0.20.7-1resolute.20261210.190455`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-flake8/copyright`)
 
@@ -10285,11 +10468,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-flake8/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-index-cpp=1.13.3-3resolute.20260728.204744`
+### `dpkg` source package: `ros-lyrical-ament-index-cpp=1.13.3-3resolute.20261210.211404`
 
 Binary Packages:
 
-- `ros-lyrical-ament-index-cpp=1.13.3-3resolute.20260728.204744`
+- `ros-lyrical-ament-index-cpp=1.13.3-3resolute.20261210.211404`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-index-cpp/copyright`)
 
@@ -10299,11 +10482,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-index-cpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-index-python=1.13.3-3resolute.20260728.172618`
+### `dpkg` source package: `ros-lyrical-ament-index-python=1.13.3-3resolute.20261210.181429`
 
 Binary Packages:
 
-- `ros-lyrical-ament-index-python=1.13.3-3resolute.20260728.172618`
+- `ros-lyrical-ament-index-python=1.13.3-3resolute.20261210.181429`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-index-python/copyright`)
 
@@ -10313,11 +10496,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-index-python/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-lint-auto=0.20.6-1resolute.20260728.204247`
+### `dpkg` source package: `ros-lyrical-ament-lint-auto=0.20.7-1resolute.20261210.194532`
 
 Binary Packages:
 
-- `ros-lyrical-ament-lint-auto=0.20.6-1resolute.20260728.204247`
+- `ros-lyrical-ament-lint-auto=0.20.7-1resolute.20261210.194532`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-lint-auto/copyright`)
 
@@ -10327,11 +10510,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-lint-auto/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-lint-cmake=0.20.6-1resolute.20260728.173508`
+### `dpkg` source package: `ros-lyrical-ament-lint-cmake=0.20.7-1resolute.20261210.181511`
 
 Binary Packages:
 
-- `ros-lyrical-ament-lint-cmake=0.20.6-1resolute.20260728.173508`
+- `ros-lyrical-ament-lint-cmake=0.20.7-1resolute.20261210.181511`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-lint-cmake/copyright`)
 
@@ -10341,11 +10524,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-lint-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-lint-common=0.20.6-1resolute.20260728.211054`
+### `dpkg` source package: `ros-lyrical-ament-lint-common=0.20.7-1resolute.20261211.033738`
 
 Binary Packages:
 
-- `ros-lyrical-ament-lint-common=0.20.6-1resolute.20260728.211054`
+- `ros-lyrical-ament-lint-common=0.20.7-1resolute.20261211.033738`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-lint-common/copyright`)
 
@@ -10355,11 +10538,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-lint-common/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-lint=0.20.6-1resolute.20260728.172451`
+### `dpkg` source package: `ros-lyrical-ament-lint=0.20.7-1resolute.20261210.181510`
 
 Binary Packages:
 
-- `ros-lyrical-ament-lint=0.20.6-1resolute.20260728.172451`
+- `ros-lyrical-ament-lint=0.20.7-1resolute.20261210.181510`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-lint/copyright`)
 
@@ -10369,11 +10552,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-lint/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-mypy=0.20.6-1resolute.20260728.173532`
+### `dpkg` source package: `ros-lyrical-ament-mypy=0.20.7-1resolute.20261210.181511`
 
 Binary Packages:
 
-- `ros-lyrical-ament-mypy=0.20.6-1resolute.20260728.173532`
+- `ros-lyrical-ament-mypy=0.20.7-1resolute.20261210.181511`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-mypy/copyright`)
 
@@ -10397,11 +10580,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-package/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-pep257=0.20.6-1resolute.20260728.172706`
+### `dpkg` source package: `ros-lyrical-ament-pep257=0.20.7-1resolute.20261210.190527`
 
 Binary Packages:
 
-- `ros-lyrical-ament-pep257=0.20.6-1resolute.20260728.172706`
+- `ros-lyrical-ament-pep257=0.20.7-1resolute.20261210.190527`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-pep257/copyright`)
 
@@ -10412,11 +10595,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-pep257/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-uncrustify=0.20.6-1resolute.20260728.210701`
+### `dpkg` source package: `ros-lyrical-ament-uncrustify=0.20.7-1resolute.20261211.032308`
 
 Binary Packages:
 
-- `ros-lyrical-ament-uncrustify=0.20.6-1resolute.20260728.210701`
+- `ros-lyrical-ament-uncrustify=0.20.7-1resolute.20261211.032308`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-uncrustify/copyright`)
 
@@ -10426,11 +10609,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-uncrustify/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ament-xmllint=0.20.6-1resolute.20260728.172708`
+### `dpkg` source package: `ros-lyrical-ament-xmllint=0.20.7-1resolute.20261210.190950`
 
 Binary Packages:
 
-- `ros-lyrical-ament-xmllint=0.20.6-1resolute.20260728.172708`
+- `ros-lyrical-ament-xmllint=0.20.7-1resolute.20261210.190950`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-xmllint/copyright`)
 
@@ -10440,11 +10623,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ament-xmllint/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-angles=1.16.1-3resolute.20260728.204755`
+### `dpkg` source package: `ros-lyrical-angles=1.16.1-3resolute.20261210.211434`
 
 Binary Packages:
 
-- `ros-lyrical-angles=1.16.1-3resolute.20260728.204755`
+- `ros-lyrical-angles=1.16.1-3resolute.20261210.211434`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-angles/copyright`)
 
@@ -10454,11 +10637,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-angles/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-builtin-interfaces=2.4.5-1resolute.20260915.031157`
+### `dpkg` source package: `ros-lyrical-builtin-interfaces=2.4.5-1resolute.20261211.040927`
 
 Binary Packages:
 
-- `ros-lyrical-builtin-interfaces=2.4.5-1resolute.20260915.031157`
+- `ros-lyrical-builtin-interfaces=2.4.5-1resolute.20261211.040927`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-builtin-interfaces/copyright`)
 
@@ -10468,11 +10651,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-builtin-interfaces/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-camera-calibration-parsers=6.4.10-1resolute.20260915.073520`
+### `dpkg` source package: `ros-lyrical-camera-calibration-parsers=6.4.11-1resolute.20261216.002127`
 
 Binary Packages:
 
-- `ros-lyrical-camera-calibration-parsers=6.4.10-1resolute.20260915.073520`
+- `ros-lyrical-camera-calibration-parsers=6.4.11-1resolute.20261216.002127`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-camera-calibration-parsers/copyright`)
 
@@ -10482,11 +10665,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-camera-calibration-parsers/c
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-camera-calibration=7.1.7-1resolute.20260915.074429`
+### `dpkg` source package: `ros-lyrical-camera-calibration=7.1.7-1resolute.20261216.005158`
 
 Binary Packages:
 
-- `ros-lyrical-camera-calibration=7.1.7-1resolute.20260915.074429`
+- `ros-lyrical-camera-calibration=7.1.7-1resolute.20261216.005158`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-camera-calibration/copyright`)
 
@@ -10496,11 +10679,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-camera-calibration/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-camera-info-manager=6.4.10-1resolute.20260915.073940`
+### `dpkg` source package: `ros-lyrical-camera-info-manager=6.4.11-1resolute.20261216.003611`
 
 Binary Packages:
 
-- `ros-lyrical-camera-info-manager=6.4.10-1resolute.20260915.073940`
+- `ros-lyrical-camera-info-manager=6.4.11-1resolute.20261216.003611`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-camera-info-manager/copyright`)
 
@@ -10510,11 +10693,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-camera-info-manager/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-class-loader=2.9.4-3resolute.20260831.171005`
+### `dpkg` source package: `ros-lyrical-class-loader=2.9.5-1resolute.20261211.032320`
 
 Binary Packages:
 
-- `ros-lyrical-class-loader=2.9.4-3resolute.20260831.171005`
+- `ros-lyrical-class-loader=2.9.5-1resolute.20261211.032320`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-class-loader/copyright`)
 
@@ -10524,11 +10707,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-class-loader/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-common-interfaces=5.9.3-1resolute.20260915.053335`
+### `dpkg` source package: `ros-lyrical-common-interfaces=5.9.4-1resolute.20261211.053726`
 
 Binary Packages:
 
-- `ros-lyrical-common-interfaces=5.9.3-1resolute.20260915.053335`
+- `ros-lyrical-common-interfaces=5.9.4-1resolute.20261211.053726`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-common-interfaces/copyright`)
 
@@ -10538,11 +10721,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-common-interfaces/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-composition-interfaces=2.4.5-1resolute.20260915.050451`
+### `dpkg` source package: `ros-lyrical-composition-interfaces=2.4.5-1resolute.20261211.055605`
 
 Binary Packages:
 
-- `ros-lyrical-composition-interfaces=2.4.5-1resolute.20260915.050451`
+- `ros-lyrical-composition-interfaces=2.4.5-1resolute.20261211.055605`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-composition-interfaces/copyright`)
 
@@ -10552,11 +10735,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-composition-interfaces/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-compressed-depth-image-transport=6.2.6-1resolute.20260915.074341`
+### `dpkg` source package: `ros-lyrical-compressed-depth-image-transport=6.2.6-1resolute.20261216.000710`
 
 Binary Packages:
 
-- `ros-lyrical-compressed-depth-image-transport=6.2.6-1resolute.20260915.074341`
+- `ros-lyrical-compressed-depth-image-transport=6.2.6-1resolute.20261216.000710`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-compressed-depth-image-transport/copyright`)
 
@@ -10567,11 +10750,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-compressed-depth-image-trans
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-compressed-image-transport=6.2.6-1resolute.20260915.081411`
+### `dpkg` source package: `ros-lyrical-compressed-image-transport=6.2.6-1resolute.20261216.011437`
 
 Binary Packages:
 
-- `ros-lyrical-compressed-image-transport=6.2.6-1resolute.20260915.081411`
+- `ros-lyrical-compressed-image-transport=6.2.6-1resolute.20261216.011437`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-compressed-image-transport/copyright`)
 
@@ -10581,11 +10764,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-compressed-image-transport/c
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-console-bridge-vendor=1.9.1-3resolute.20260728.205113`
+### `dpkg` source package: `ros-lyrical-console-bridge-vendor=1.9.1-3resolute.20261210.211942`
 
 Binary Packages:
 
-- `ros-lyrical-console-bridge-vendor=1.9.1-3resolute.20260728.205113`
+- `ros-lyrical-console-bridge-vendor=1.9.1-3resolute.20261210.211942`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-console-bridge-vendor/copyright`)
 
@@ -10596,11 +10779,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-console-bridge-vendor/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-cv-bridge=4.1.0-3resolute.20260915.073513`
+### `dpkg` source package: `ros-lyrical-cv-bridge=4.1.0-3resolute.20261215.234643`
 
 Binary Packages:
 
-- `ros-lyrical-cv-bridge=4.1.0-3resolute.20260915.073513`
+- `ros-lyrical-cv-bridge=4.1.0-3resolute.20261215.234643`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-cv-bridge/copyright`)
 
@@ -10611,11 +10794,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-cv-bridge/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-depth-image-proc=7.1.7-1resolute.20260915.145059`
+### `dpkg` source package: `ros-lyrical-depth-image-proc=7.1.7-1resolute.20261216.004109`
 
 Binary Packages:
 
-- `ros-lyrical-depth-image-proc=7.1.7-1resolute.20260915.145059`
+- `ros-lyrical-depth-image-proc=7.1.7-1resolute.20261216.004109`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-depth-image-proc/copyright`)
 
@@ -10625,11 +10808,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-depth-image-proc/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-diagnostic-msgs=5.9.3-1resolute.20260915.051854`
+### `dpkg` source package: `ros-lyrical-diagnostic-msgs=5.9.4-1resolute.20261211.051455`
 
 Binary Packages:
 
-- `ros-lyrical-diagnostic-msgs=5.9.3-1resolute.20260915.051854`
+- `ros-lyrical-diagnostic-msgs=5.9.4-1resolute.20261211.051455`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-diagnostic-msgs/copyright`)
 
@@ -10639,11 +10822,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-diagnostic-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-diagnostic-updater=4.4.7-1resolute.20260915.065027`
+### `dpkg` source package: `ros-lyrical-diagnostic-updater=4.4.7-1resolute.20261215.231859`
 
 Binary Packages:
 
-- `ros-lyrical-diagnostic-updater=4.4.7-1resolute.20260915.065027`
+- `ros-lyrical-diagnostic-updater=4.4.7-1resolute.20261215.231859`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-diagnostic-updater/copyright`)
 
@@ -10653,11 +10836,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-diagnostic-updater/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-eigen3-cmake-module=0.5.1-3resolute.20260728.205221`
+### `dpkg` source package: `ros-lyrical-eigen3-cmake-module=0.5.1-3resolute.20261210.212311`
 
 Binary Packages:
 
-- `ros-lyrical-eigen3-cmake-module=0.5.1-3resolute.20260728.205221`
+- `ros-lyrical-eigen3-cmake-module=0.5.1-3resolute.20261210.212311`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-eigen3-cmake-module/copyright`)
 
@@ -10667,11 +10850,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-eigen3-cmake-module/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-fastcdr=2.3.6-1resolute.20260728.172850`
+### `dpkg` source package: `ros-lyrical-fastcdr=2.3.8-1resolute.20261210.181654`
 
 Binary Packages:
 
-- `ros-lyrical-fastcdr=2.3.6-1resolute.20260728.172850`
+- `ros-lyrical-fastcdr=2.3.8-1resolute.20261210.181654`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-fastcdr/copyright`)
 
@@ -10681,25 +10864,25 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-fastcdr/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-fastdds=3.6.2-1resolute.20260728.174239`
+### `dpkg` source package: `ros-lyrical-fastdds=3.6.3-2resolute.20261215.211722`
 
 Binary Packages:
 
-- `ros-lyrical-fastdds=3.6.2-1resolute.20260728.174239`
+- `ros-lyrical-fastdds=3.6.3-2resolute.20261215.211722`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-fastdds/copyright`)
 
-- `Apache 2.0`
+- `Apache-2.0`
 
 **WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-filters=2.2.2-3resolute.20260915.080512`
+### `dpkg` source package: `ros-lyrical-filters=2.2.2-3resolute.20261215.235525`
 
 Binary Packages:
 
-- `ros-lyrical-filters=2.2.2-3resolute.20260915.080512`
+- `ros-lyrical-filters=2.2.2-3resolute.20261215.235525`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-filters/copyright`)
 
@@ -10709,11 +10892,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-filters/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-foonathan-memory-vendor=1.4.1-1resolute.20260728.173726`
+### `dpkg` source package: `ros-lyrical-foonathan-memory-vendor=1.4.1-1resolute.20261210.181721`
 
 Binary Packages:
 
-- `ros-lyrical-foonathan-memory-vendor=1.4.1-1resolute.20260728.173726`
+- `ros-lyrical-foonathan-memory-vendor=1.4.1-1resolute.20261210.181721`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-foonathan-memory-vendor/copyright`)
 
@@ -10724,11 +10907,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-foonathan-memory-vendor/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-geometry-msgs=5.9.3-1resolute.20260915.045122`
+### `dpkg` source package: `ros-lyrical-geometry-msgs=5.9.4-1resolute.20261211.050439`
 
 Binary Packages:
 
-- `ros-lyrical-geometry-msgs=5.9.3-1resolute.20260915.045122`
+- `ros-lyrical-geometry-msgs=5.9.4-1resolute.20261211.050439`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-geometry-msgs/copyright`)
 
@@ -10738,11 +10921,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-geometry-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-geometry2=0.45.10-1resolute.20260915.143444`
+### `dpkg` source package: `ros-lyrical-geometry2=0.45.12-1resolute.20261216.011157`
 
 Binary Packages:
 
-- `ros-lyrical-geometry2=0.45.10-1resolute.20260915.143444`
+- `ros-lyrical-geometry2=0.45.12-1resolute.20261216.011157`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-geometry2/copyright`)
 
@@ -10752,11 +10935,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-geometry2/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-image-common=6.4.10-1resolute.20260915.081414`
+### `dpkg` source package: `ros-lyrical-image-common=6.4.11-1resolute.20261216.004629`
 
 Binary Packages:
 
-- `ros-lyrical-image-common=6.4.10-1resolute.20260915.081414`
+- `ros-lyrical-image-common=6.4.11-1resolute.20261216.004629`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-common/copyright`)
 
@@ -10766,11 +10949,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-common/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-image-geometry=4.1.0-3resolute.20260915.055055`
+### `dpkg` source package: `ros-lyrical-image-geometry=4.1.0-3resolute.20261215.222312`
 
 Binary Packages:
 
-- `ros-lyrical-image-geometry=4.1.0-3resolute.20260915.055055`
+- `ros-lyrical-image-geometry=4.1.0-3resolute.20261215.222312`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-geometry/copyright`)
 
@@ -10781,11 +10964,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-geometry/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-image-pipeline=7.1.7-1resolute.20260915.153607`
+### `dpkg` source package: `ros-lyrical-image-pipeline=7.1.7-1resolute.20261216.033753`
 
 Binary Packages:
 
-- `ros-lyrical-image-pipeline=7.1.7-1resolute.20260915.153607`
+- `ros-lyrical-image-pipeline=7.1.7-1resolute.20261216.033753`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-pipeline/copyright`)
 
@@ -10795,11 +10978,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-pipeline/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-image-proc=7.1.7-1resolute.20260915.143749`
+### `dpkg` source package: `ros-lyrical-image-proc=7.1.7-1resolute.20261216.002822`
 
 Binary Packages:
 
-- `ros-lyrical-image-proc=7.1.7-1resolute.20260915.143749`
+- `ros-lyrical-image-proc=7.1.7-1resolute.20261216.002822`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-proc/copyright`)
 
@@ -10809,11 +10992,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-proc/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-image-publisher=7.1.7-1resolute.20260915.074354`
+### `dpkg` source package: `ros-lyrical-image-publisher=7.1.7-1resolute.20261216.004349`
 
 Binary Packages:
 
-- `ros-lyrical-image-publisher=7.1.7-1resolute.20260915.074354`
+- `ros-lyrical-image-publisher=7.1.7-1resolute.20261216.004349`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-publisher/copyright`)
 
@@ -10823,11 +11006,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-publisher/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-image-rotate=7.1.7-1resolute.20260915.143523`
+### `dpkg` source package: `ros-lyrical-image-rotate=7.1.7-1resolute.20261216.032832`
 
 Binary Packages:
 
-- `ros-lyrical-image-rotate=7.1.7-1resolute.20260915.143523`
+- `ros-lyrical-image-rotate=7.1.7-1resolute.20261216.032832`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-rotate/copyright`)
 
@@ -10837,11 +11020,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-rotate/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-image-transport-plugins=6.2.6-1resolute.20260915.082409`
+### `dpkg` source package: `ros-lyrical-image-transport-plugins=6.2.6-1resolute.20261216.030323`
 
 Binary Packages:
 
-- `ros-lyrical-image-transport-plugins=6.2.6-1resolute.20260915.082409`
+- `ros-lyrical-image-transport-plugins=6.2.6-1resolute.20261216.030323`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-transport-plugins/copyright`)
 
@@ -10851,11 +11034,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-transport-plugins/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-image-transport=6.4.10-1resolute.20260915.073117`
+### `dpkg` source package: `ros-lyrical-image-transport=6.4.11-1resolute.20261215.232917`
 
 Binary Packages:
 
-- `ros-lyrical-image-transport=6.4.10-1resolute.20260915.073117`
+- `ros-lyrical-image-transport=6.4.11-1resolute.20261215.232917`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-transport/copyright`)
 
@@ -10865,11 +11048,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-transport/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-image-view=7.1.7-1resolute.20260915.074449`
+### `dpkg` source package: `ros-lyrical-image-view=7.1.7-1resolute.20261216.002754`
 
 Binary Packages:
 
-- `ros-lyrical-image-view=7.1.7-1resolute.20260915.074449`
+- `ros-lyrical-image-view=7.1.7-1resolute.20261216.002754`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-view/copyright`)
 
@@ -10879,11 +11062,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-image-view/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-kdl-parser=3.0.1-3resolute.20260915.060157`
+### `dpkg` source package: `ros-lyrical-kdl-parser=3.0.1-3resolute.20261215.223545`
 
 Binary Packages:
 
-- `ros-lyrical-kdl-parser=3.0.1-3resolute.20260915.060157`
+- `ros-lyrical-kdl-parser=3.0.1-3resolute.20261215.223545`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-kdl-parser/copyright`)
 
@@ -10893,11 +11076,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-kdl-parser/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-keyboard-handler=0.5.1-1resolute.20260728.205547`
+### `dpkg` source package: `ros-lyrical-keyboard-handler=0.5.2-1resolute.20261211.180035`
 
 Binary Packages:
 
-- `ros-lyrical-keyboard-handler=0.5.1-1resolute.20260728.205547`
+- `ros-lyrical-keyboard-handler=0.5.2-1resolute.20261211.180035`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-keyboard-handler/copyright`)
 
@@ -10907,11 +11090,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-keyboard-handler/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-laser-filters=2.3.2-3resolute.20260915.143526`
+### `dpkg` source package: `ros-lyrical-laser-filters=2.3.2-3resolute.20261216.002020`
 
 Binary Packages:
 
-- `ros-lyrical-laser-filters=2.3.2-3resolute.20260915.143526`
+- `ros-lyrical-laser-filters=2.3.2-3resolute.20261216.002020`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-laser-filters/copyright`)
 
@@ -10921,11 +11104,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-laser-filters/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-laser-geometry=2.11.3-6resolute.20260915.135129`
+### `dpkg` source package: `ros-lyrical-laser-geometry=2.11.3-6resolute.20261215.232111`
 
 Binary Packages:
 
-- `ros-lyrical-laser-geometry=2.11.3-6resolute.20260915.135129`
+- `ros-lyrical-laser-geometry=2.11.3-6resolute.20261215.232111`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-laser-geometry/copyright`)
 
@@ -10935,11 +11118,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-laser-geometry/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-launch-ros=0.29.9-1resolute.20260915.064616`
+### `dpkg` source package: `ros-lyrical-launch-ros=0.29.11-1resolute.20261215.230237`
 
 Binary Packages:
 
-- `ros-lyrical-launch-ros=0.29.9-1resolute.20260915.064616`
+- `ros-lyrical-launch-ros=0.29.11-1resolute.20261215.230237`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-ros/copyright`)
 
@@ -10949,11 +11132,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-ros/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-launch-testing-ament-cmake=3.9.8-1resolute.20260728.205136`
+### `dpkg` source package: `ros-lyrical-launch-testing-ament-cmake=3.9.10-1resolute.20261210.212607`
 
 Binary Packages:
 
-- `ros-lyrical-launch-testing-ament-cmake=3.9.8-1resolute.20260728.205136`
+- `ros-lyrical-launch-testing-ament-cmake=3.9.10-1resolute.20261210.212607`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-testing-ament-cmake/copyright`)
 
@@ -10964,11 +11147,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-testing-ament-cmake/c
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-launch-testing-ros=0.29.9-1resolute.20260915.073741`
+### `dpkg` source package: `ros-lyrical-launch-testing-ros=0.29.11-1resolute.20261215.231719`
 
 Binary Packages:
 
-- `ros-lyrical-launch-testing-ros=0.29.9-1resolute.20260915.073741`
+- `ros-lyrical-launch-testing-ros=0.29.11-1resolute.20261215.231719`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-testing-ros/copyright`)
 
@@ -10978,11 +11161,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-testing-ros/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-launch-testing=3.9.8-1resolute.20260728.175423`
+### `dpkg` source package: `ros-lyrical-launch-testing=3.9.10-1resolute.20261210.194719`
 
 Binary Packages:
 
-- `ros-lyrical-launch-testing=3.9.8-1resolute.20260728.175423`
+- `ros-lyrical-launch-testing=3.9.10-1resolute.20261210.194719`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-testing/copyright`)
 
@@ -10992,11 +11175,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-testing/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-launch-xml=3.9.8-1resolute.20260728.175211`
+### `dpkg` source package: `ros-lyrical-launch-xml=3.9.10-1resolute.20261210.194601`
 
 Binary Packages:
 
-- `ros-lyrical-launch-xml=3.9.8-1resolute.20260728.175211`
+- `ros-lyrical-launch-xml=3.9.10-1resolute.20261210.194601`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-xml/copyright`)
 
@@ -11006,11 +11189,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-xml/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-launch-yaml=3.9.8-1resolute.20260728.172929`
+### `dpkg` source package: `ros-lyrical-launch-yaml=3.9.10-1resolute.20261210.194554`
 
 Binary Packages:
 
-- `ros-lyrical-launch-yaml=3.9.8-1resolute.20260728.172929`
+- `ros-lyrical-launch-yaml=3.9.10-1resolute.20261210.194554`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-yaml/copyright`)
 
@@ -11020,11 +11203,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch-yaml/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-launch=3.9.8-1resolute.20260728.172811`
+### `dpkg` source package: `ros-lyrical-launch=3.9.10-1resolute.20261210.190625`
 
 Binary Packages:
 
-- `ros-lyrical-launch=3.9.8-1resolute.20260728.172811`
+- `ros-lyrical-launch=3.9.10-1resolute.20261210.190625`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch/copyright`)
 
@@ -11034,11 +11217,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-launch/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-libstatistics-collector=2.1.2-1resolute.20260915.061028`
+### `dpkg` source package: `ros-lyrical-libstatistics-collector=2.1.2-1resolute.20261215.224510`
 
 Binary Packages:
 
-- `ros-lyrical-libstatistics-collector=2.1.2-1resolute.20260915.061028`
+- `ros-lyrical-libstatistics-collector=2.1.2-1resolute.20261215.224510`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-libstatistics-collector/copyright`)
 
@@ -11048,11 +11231,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-libstatistics-collector/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-libyaml-vendor=1.8.1-3resolute.20260728.205613`
+### `dpkg` source package: `ros-lyrical-libyaml-vendor=1.8.1-3resolute.20261210.212808`
 
 Binary Packages:
 
-- `ros-lyrical-libyaml-vendor=1.8.1-3resolute.20260728.205613`
+- `ros-lyrical-libyaml-vendor=1.8.1-3resolute.20261210.212808`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-libyaml-vendor/copyright`)
 
@@ -11063,11 +11246,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-libyaml-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-lifecycle-msgs=2.4.5-1resolute.20260915.045218`
+### `dpkg` source package: `ros-lyrical-lifecycle-msgs=2.4.5-1resolute.20261211.044913`
 
 Binary Packages:
 
-- `ros-lyrical-lifecycle-msgs=2.4.5-1resolute.20260915.045218`
+- `ros-lyrical-lifecycle-msgs=2.4.5-1resolute.20261211.044913`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-lifecycle-msgs/copyright`)
 
@@ -11077,11 +11260,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-lifecycle-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-lz4-cmake-module=0.33.4-1resolute.20260919.185746`
+### `dpkg` source package: `ros-lyrical-lz4-cmake-module=0.33.5-1resolute.20261211.024118`
 
 Binary Packages:
 
-- `ros-lyrical-lz4-cmake-module=0.33.4-1resolute.20260919.185746`
+- `ros-lyrical-lz4-cmake-module=0.33.5-1resolute.20261211.024118`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-lz4-cmake-module/copyright`)
 
@@ -11091,11 +11274,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-lz4-cmake-module/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-mcap-vendor=0.33.4-1resolute.20260919.190559`
+### `dpkg` source package: `ros-lyrical-mcap-vendor=0.33.5-1resolute.20261211.030151`
 
 Binary Packages:
 
-- `ros-lyrical-mcap-vendor=0.33.4-1resolute.20260919.190559`
+- `ros-lyrical-mcap-vendor=0.33.5-1resolute.20261211.030151`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-mcap-vendor/copyright`)
 
@@ -11105,11 +11288,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-mcap-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-message-filters=7.4.2-1resolute.20260915.064044`
+### `dpkg` source package: `ros-lyrical-message-filters=7.4.4-1resolute.20261215.232155`
 
 Binary Packages:
 
-- `ros-lyrical-message-filters=7.4.2-1resolute.20260915.064044`
+- `ros-lyrical-message-filters=7.4.4-1resolute.20261215.232155`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-message-filters/copyright`)
 
@@ -11119,11 +11302,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-message-filters/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-nav-msgs=5.9.3-1resolute.20260915.051911`
+### `dpkg` source package: `ros-lyrical-nav-msgs=5.9.4-1resolute.20261211.051706`
 
 Binary Packages:
 
-- `ros-lyrical-nav-msgs=5.9.3-1resolute.20260915.051911`
+- `ros-lyrical-nav-msgs=5.9.4-1resolute.20261211.051706`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-nav-msgs/copyright`)
 
@@ -11133,11 +11316,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-nav-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-pcl-conversions=2.10.0-1resolute.20260915.065230`
+### `dpkg` source package: `ros-lyrical-pcl-conversions=2.11.0-1resolute.20261216.085744`
 
 Binary Packages:
 
-- `ros-lyrical-pcl-conversions=2.10.0-1resolute.20260915.065230`
+- `ros-lyrical-pcl-conversions=2.11.0-1resolute.20261216.085744`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-pcl-conversions/copyright`)
 
@@ -11147,11 +11330,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-pcl-conversions/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-pcl-msgs=1.0.0-10resolute.20260915.052856`
+### `dpkg` source package: `ros-lyrical-pcl-msgs=1.0.0-10resolute.20261211.053049`
 
 Binary Packages:
 
-- `ros-lyrical-pcl-msgs=1.0.0-10resolute.20260915.052856`
+- `ros-lyrical-pcl-msgs=1.0.0-10resolute.20261211.053049`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-pcl-msgs/copyright`)
 
@@ -11161,11 +11344,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-pcl-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-pcl-ros=2.10.0-1resolute.20260919.192625`
+### `dpkg` source package: `ros-lyrical-pcl-ros=2.11.0-1resolute.20261216.100924`
 
 Binary Packages:
 
-- `ros-lyrical-pcl-ros=2.10.0-1resolute.20260919.192625`
+- `ros-lyrical-pcl-ros=2.11.0-1resolute.20261216.100924`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-pcl-ros/copyright`)
 
@@ -11175,11 +11358,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-pcl-ros/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-perception-pcl=2.10.0-1resolute.20260919.195031`
+### `dpkg` source package: `ros-lyrical-perception-pcl=2.11.0-1resolute.20261216.104436`
 
 Binary Packages:
 
-- `ros-lyrical-perception-pcl=2.10.0-1resolute.20260919.195031`
+- `ros-lyrical-perception-pcl=2.11.0-1resolute.20261216.104436`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-perception-pcl/copyright`)
 
@@ -11189,11 +11372,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-perception-pcl/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-perception=0.13.0-3resolute.20260919.195245`
+### `dpkg` source package: `ros-lyrical-perception=0.13.0-3resolute.20261216.120433`
 
 Binary Packages:
 
-- `ros-lyrical-perception=0.13.0-3resolute.20260919.195245`
+- `ros-lyrical-perception=0.13.0-3resolute.20261216.120433`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-perception/copyright`)
 
@@ -11203,11 +11386,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-perception/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-pluginlib=5.8.5-1resolute.20260831.172534`
+### `dpkg` source package: `ros-lyrical-pluginlib=5.8.6-1resolute.20261211.033534`
 
 Binary Packages:
 
-- `ros-lyrical-pluginlib=5.8.5-1resolute.20260831.172534`
+- `ros-lyrical-pluginlib=5.8.6-1resolute.20261211.033534`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-pluginlib/copyright`)
 
@@ -11217,11 +11400,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-pluginlib/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcl-action=10.4.5-1resolute.20260915.061100`
+### `dpkg` source package: `ros-lyrical-rcl-action=10.4.6-1resolute.20261215.224510`
 
 Binary Packages:
 
-- `ros-lyrical-rcl-action=10.4.5-1resolute.20260915.061100`
+- `ros-lyrical-rcl-action=10.4.6-1resolute.20261215.224510`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-action/copyright`)
 
@@ -11231,11 +11414,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-action/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcl-interfaces=2.4.5-1resolute.20260915.045418`
+### `dpkg` source package: `ros-lyrical-rcl-interfaces=2.4.5-1resolute.20261211.045026`
 
 Binary Packages:
 
-- `ros-lyrical-rcl-interfaces=2.4.5-1resolute.20260915.045418`
+- `ros-lyrical-rcl-interfaces=2.4.5-1resolute.20261211.045026`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-interfaces/copyright`)
 
@@ -11245,11 +11428,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-interfaces/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcl-lifecycle=10.4.5-1resolute.20260915.061109`
+### `dpkg` source package: `ros-lyrical-rcl-lifecycle=10.4.6-1resolute.20261215.224515`
 
 Binary Packages:
 
-- `ros-lyrical-rcl-lifecycle=10.4.5-1resolute.20260915.061109`
+- `ros-lyrical-rcl-lifecycle=10.4.6-1resolute.20261215.224515`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-lifecycle/copyright`)
 
@@ -11259,11 +11442,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-lifecycle/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcl-logging-implementation=3.4.1-3resolute.20260915.055807`
+### `dpkg` source package: `ros-lyrical-rcl-logging-implementation=3.4.1-3resolute.20261215.223822`
 
 Binary Packages:
 
-- `ros-lyrical-rcl-logging-implementation=3.4.1-3resolute.20260915.055807`
+- `ros-lyrical-rcl-logging-implementation=3.4.1-3resolute.20261215.223822`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-logging-implementation/copyright`)
 
@@ -11273,11 +11456,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-logging-implementation/c
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcl-logging-interface=3.4.1-3resolute.20260915.055121`
+### `dpkg` source package: `ros-lyrical-rcl-logging-interface=3.4.1-3resolute.20261215.222854`
 
 Binary Packages:
 
-- `ros-lyrical-rcl-logging-interface=3.4.1-3resolute.20260915.055121`
+- `ros-lyrical-rcl-logging-interface=3.4.1-3resolute.20261215.222854`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-logging-interface/copyright`)
 
@@ -11287,11 +11470,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-logging-interface/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcl-logging-spdlog=3.4.1-3resolute.20260915.055418`
+### `dpkg` source package: `ros-lyrical-rcl-logging-spdlog=3.4.1-3resolute.20261215.223724`
 
 Binary Packages:
 
-- `ros-lyrical-rcl-logging-spdlog=3.4.1-3resolute.20260915.055418`
+- `ros-lyrical-rcl-logging-spdlog=3.4.1-3resolute.20261215.223724`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-logging-spdlog/copyright`)
 
@@ -11301,11 +11484,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-logging-spdlog/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcl-yaml-param-parser=10.4.5-1resolute.20260915.055121`
+### `dpkg` source package: `ros-lyrical-rcl-yaml-param-parser=10.4.6-1resolute.20261215.222519`
 
 Binary Packages:
 
-- `ros-lyrical-rcl-yaml-param-parser=10.4.5-1resolute.20260915.055121`
+- `ros-lyrical-rcl-yaml-param-parser=10.4.6-1resolute.20261215.222519`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-yaml-param-parser/copyright`)
 
@@ -11315,11 +11498,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl-yaml-param-parser/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcl=10.4.5-1resolute.20260915.060844`
+### `dpkg` source package: `ros-lyrical-rcl=10.4.6-1resolute.20261215.224103`
 
 Binary Packages:
 
-- `ros-lyrical-rcl=10.4.5-1resolute.20260915.060844`
+- `ros-lyrical-rcl=10.4.6-1resolute.20261215.224103`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl/copyright`)
 
@@ -11329,11 +11512,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcl/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rclcpp-action=32.0.3-1resolute.20260915.064317`
+### `dpkg` source package: `ros-lyrical-rclcpp-action=32.0.7-1resolute.20261215.232023`
 
 Binary Packages:
 
-- `ros-lyrical-rclcpp-action=32.0.3-1resolute.20260915.064317`
+- `ros-lyrical-rclcpp-action=32.0.7-1resolute.20261215.232023`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclcpp-action/copyright`)
 
@@ -11343,11 +11526,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclcpp-action/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rclcpp-components=32.0.3-1resolute.20260915.065011`
+### `dpkg` source package: `ros-lyrical-rclcpp-components=32.0.7-1resolute.20261215.232225`
 
 Binary Packages:
 
-- `ros-lyrical-rclcpp-components=32.0.3-1resolute.20260915.065011`
+- `ros-lyrical-rclcpp-components=32.0.7-1resolute.20261215.232225`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclcpp-components/copyright`)
 
@@ -11357,11 +11540,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclcpp-components/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rclcpp-lifecycle=32.0.3-1resolute.20260915.064713`
+### `dpkg` source package: `ros-lyrical-rclcpp-lifecycle=32.0.7-1resolute.20261215.234833`
 
 Binary Packages:
 
-- `ros-lyrical-rclcpp-lifecycle=32.0.3-1resolute.20260915.064713`
+- `ros-lyrical-rclcpp-lifecycle=32.0.7-1resolute.20261215.234833`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclcpp-lifecycle/copyright`)
 
@@ -11371,11 +11554,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclcpp-lifecycle/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rclcpp=32.0.3-1resolute.20260915.061505`
+### `dpkg` source package: `ros-lyrical-rclcpp=32.0.7-1resolute.20261215.224951`
 
 Binary Packages:
 
-- `ros-lyrical-rclcpp=32.0.3-1resolute.20260915.061505`
+- `ros-lyrical-rclcpp=32.0.7-1resolute.20261215.224951`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclcpp/copyright`)
 
@@ -11385,11 +11568,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclcpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rclpy=10.0.11-1resolute.20260915.061807`
+### `dpkg` source package: `ros-lyrical-rclpy=10.0.12-1resolute.20261215.224931`
 
 Binary Packages:
 
-- `ros-lyrical-rclpy=10.0.11-1resolute.20260915.061807`
+- `ros-lyrical-rclpy=10.0.12-1resolute.20261215.224931`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclpy/copyright`)
 
@@ -11399,11 +11582,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rclpy/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcpputils=2.14.5-1resolute.20260831.170316`
+### `dpkg` source package: `ros-lyrical-rcpputils=2.14.5-1resolute.20261211.031957`
 
 Binary Packages:
 
-- `ros-lyrical-rcpputils=2.14.5-1resolute.20260831.170316`
+- `ros-lyrical-rcpputils=2.14.5-1resolute.20261211.031957`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcpputils/copyright`)
 
@@ -11414,11 +11597,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcpputils/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rcutils=7.1.3-1resolute.20260831.165446`
+### `dpkg` source package: `ros-lyrical-rcutils=7.1.5-1resolute.20261211.024931`
 
 Binary Packages:
 
-- `ros-lyrical-rcutils=7.1.3-1resolute.20260831.165446`
+- `ros-lyrical-rcutils=7.1.5-1resolute.20261211.024931`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcutils/copyright`)
 
@@ -11428,11 +11611,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rcutils/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rmw-dds-common=6.0.0-3resolute.20260915.045630`
+### `dpkg` source package: `ros-lyrical-rmw-dds-common=6.0.0-3resolute.20261211.045400`
 
 Binary Packages:
 
-- `ros-lyrical-rmw-dds-common=6.0.0-3resolute.20260915.045630`
+- `ros-lyrical-rmw-dds-common=6.0.0-3resolute.20261211.045400`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-dds-common/copyright`)
 
@@ -11442,11 +11625,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-dds-common/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rmw-fastrtps-cpp=9.4.10-1resolute.20260915.053043`
+### `dpkg` source package: `ros-lyrical-rmw-fastrtps-cpp=9.4.12-1resolute.20261215.214834`
 
 Binary Packages:
 
-- `ros-lyrical-rmw-fastrtps-cpp=9.4.10-1resolute.20260915.053043`
+- `ros-lyrical-rmw-fastrtps-cpp=9.4.12-1resolute.20261215.214834`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-fastrtps-cpp/copyright`)
 
@@ -11456,11 +11639,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-fastrtps-cpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rmw-fastrtps-shared-cpp=9.4.10-1resolute.20260915.051845`
+### `dpkg` source package: `ros-lyrical-rmw-fastrtps-shared-cpp=9.4.12-1resolute.20261215.214230`
 
 Binary Packages:
 
-- `ros-lyrical-rmw-fastrtps-shared-cpp=9.4.10-1resolute.20260915.051845`
+- `ros-lyrical-rmw-fastrtps-shared-cpp=9.4.12-1resolute.20261215.214230`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-fastrtps-shared-cpp/copyright`)
 
@@ -11470,11 +11653,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-fastrtps-shared-cpp/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rmw-implementation-cmake=7.10.2-3resolute.20260901.091219`
+### `dpkg` source package: `ros-lyrical-rmw-implementation-cmake=7.10.3-1resolute.20261211.025138`
 
 Binary Packages:
 
-- `ros-lyrical-rmw-implementation-cmake=7.10.2-3resolute.20260901.091219`
+- `ros-lyrical-rmw-implementation-cmake=7.10.3-1resolute.20261211.025138`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-implementation-cmake/copyright`)
 
@@ -11484,11 +11667,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-implementation-cmake/cop
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rmw-implementation=3.1.6-1resolute.20260915.053750`
+### `dpkg` source package: `ros-lyrical-rmw-implementation=3.1.8-1resolute.20261215.215647`
 
 Binary Packages:
 
-- `ros-lyrical-rmw-implementation=3.1.6-1resolute.20260915.053750`
+- `ros-lyrical-rmw-implementation=3.1.8-1resolute.20261215.215647`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-implementation/copyright`)
 
@@ -11498,11 +11681,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-implementation/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rmw-security-common=7.10.2-3resolute.20260901.091646`
+### `dpkg` source package: `ros-lyrical-rmw-security-common=7.10.3-1resolute.20261211.034354`
 
 Binary Packages:
 
-- `ros-lyrical-rmw-security-common=7.10.2-3resolute.20260901.091646`
+- `ros-lyrical-rmw-security-common=7.10.3-1resolute.20261211.034354`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-security-common/copyright`)
 
@@ -11512,11 +11695,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-security-common/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rmw-test-fixture-implementation=0.15.8-1resolute.20260915.054330`
+### `dpkg` source package: `ros-lyrical-rmw-test-fixture-implementation=0.15.8-1resolute.20261215.220751`
 
 Binary Packages:
 
-- `ros-lyrical-rmw-test-fixture-implementation=0.15.8-1resolute.20260915.054330`
+- `ros-lyrical-rmw-test-fixture-implementation=0.15.8-1resolute.20261215.220751`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-test-fixture-implementation/copyright`)
 
@@ -11526,11 +11709,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-test-fixture-implementat
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rmw-test-fixture=0.15.8-1resolute.20260901.092020`
+### `dpkg` source package: `ros-lyrical-rmw-test-fixture=0.15.8-1resolute.20261211.105354`
 
 Binary Packages:
 
-- `ros-lyrical-rmw-test-fixture=0.15.8-1resolute.20260901.092020`
+- `ros-lyrical-rmw-test-fixture=0.15.8-1resolute.20261211.105354`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-test-fixture/copyright`)
 
@@ -11540,11 +11723,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw-test-fixture/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rmw=7.10.2-3resolute.20260901.091148`
+### `dpkg` source package: `ros-lyrical-rmw=7.10.3-1resolute.20261211.033726`
 
 Binary Packages:
 
-- `ros-lyrical-rmw=7.10.2-3resolute.20260901.091148`
+- `ros-lyrical-rmw=7.10.3-1resolute.20261211.033726`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw/copyright`)
 
@@ -11554,11 +11737,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rmw/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-robot-state-publisher=3.5.6-1resolute.20260915.141620`
+### `dpkg` source package: `ros-lyrical-robot-state-publisher=3.5.6-1resolute.20261216.000157`
 
 Binary Packages:
 
-- `ros-lyrical-robot-state-publisher=3.5.6-1resolute.20260915.141620`
+- `ros-lyrical-robot-state-publisher=3.5.6-1resolute.20261216.000157`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-robot-state-publisher/copyright`)
 
@@ -11568,11 +11751,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-robot-state-publisher/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros-base=0.13.0-3resolute.20260919.194435`
+### `dpkg` source package: `ros-lyrical-ros-base=0.13.0-3resolute.20261216.040519`
 
 Binary Packages:
 
-- `ros-lyrical-ros-base=0.13.0-3resolute.20260919.194435`
+- `ros-lyrical-ros-base=0.13.0-3resolute.20261216.040519`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros-base/copyright`)
 
@@ -11582,11 +11765,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros-base/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros-core=0.13.0-3resolute.20260915.090714`
+### `dpkg` source package: `ros-lyrical-ros-core=0.13.0-3resolute.20261216.001153`
 
 Binary Packages:
 
-- `ros-lyrical-ros-core=0.13.0-3resolute.20260915.090714`
+- `ros-lyrical-ros-core=0.13.0-3resolute.20261216.001153`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros-core/copyright`)
 
@@ -11596,11 +11779,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros-core/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros-environment=4.5.1-1resolute.20260728.172811`
+### `dpkg` source package: `ros-lyrical-ros-environment=4.5.1-1resolute.20261210.181322`
 
 Binary Packages:
 
-- `ros-lyrical-ros-environment=4.5.1-1resolute.20260728.172811`
+- `ros-lyrical-ros-environment=4.5.1-1resolute.20261210.181322`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros-environment/copyright`)
 
@@ -11610,11 +11793,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros-environment/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros-workspace=1.0.3-9resolute.20260728.162902`
+### `dpkg` source package: `ros-lyrical-ros-workspace=1.0.3-9resolute.20261210.034239`
 
 Binary Packages:
 
-- `ros-lyrical-ros-workspace=1.0.3-9resolute.20260728.162902`
+- `ros-lyrical-ros-workspace=1.0.3-9resolute.20261210.034239`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros-workspace/copyright`)
 
@@ -11624,11 +11807,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros-workspace/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2action=0.40.9-1resolute.20260915.075756`
+### `dpkg` source package: `ros-lyrical-ros2action=0.40.11-2resolute.20261215.230819`
 
 Binary Packages:
 
-- `ros-lyrical-ros2action=0.40.9-1resolute.20260915.075756`
+- `ros-lyrical-ros2action=0.40.11-2resolute.20261215.230819`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2action/copyright`)
 
@@ -11638,11 +11821,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2action/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2bag=0.33.4-1resolute.20260919.194003`
+### `dpkg` source package: `ros-lyrical-ros2bag=0.33.5-1resolute.20261216.035953`
 
 Binary Packages:
 
-- `ros-lyrical-ros2bag=0.33.4-1resolute.20260919.194003`
+- `ros-lyrical-ros2bag=0.33.5-1resolute.20261216.035953`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2bag/copyright`)
 
@@ -11652,11 +11835,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2bag/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2cli-common-extensions=0.5.2-3resolute.20260915.090532`
+### `dpkg` source package: `ros-lyrical-ros2cli-common-extensions=0.5.2-3resolute.20261216.000739`
 
 Binary Packages:
 
-- `ros-lyrical-ros2cli-common-extensions=0.5.2-3resolute.20260915.090532`
+- `ros-lyrical-ros2cli-common-extensions=0.5.2-3resolute.20261216.000739`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2cli-common-extensions/copyright`)
 
@@ -11666,11 +11849,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2cli-common-extensions/co
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2cli=0.40.9-1resolute.20260915.075638`
+### `dpkg` source package: `ros-lyrical-ros2cli=0.40.11-2resolute.20261215.230355`
 
 Binary Packages:
 
-- `ros-lyrical-ros2cli=0.40.9-1resolute.20260915.075638`
+- `ros-lyrical-ros2cli=0.40.11-2resolute.20261215.230355`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2cli/copyright`)
 
@@ -11680,11 +11863,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2cli/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2component=0.40.9-1resolute.20260915.082453`
+### `dpkg` source package: `ros-lyrical-ros2component=0.40.11-2resolute.20261215.233218`
 
 Binary Packages:
 
-- `ros-lyrical-ros2component=0.40.9-1resolute.20260915.082453`
+- `ros-lyrical-ros2component=0.40.11-2resolute.20261215.233218`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2component/copyright`)
 
@@ -11694,11 +11877,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2component/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2doctor=0.40.9-1resolute.20260915.075912`
+### `dpkg` source package: `ros-lyrical-ros2doctor=0.40.11-2resolute.20261215.230930`
 
 Binary Packages:
 
-- `ros-lyrical-ros2doctor=0.40.9-1resolute.20260915.075912`
+- `ros-lyrical-ros2doctor=0.40.11-2resolute.20261215.230930`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2doctor/copyright`)
 
@@ -11708,11 +11891,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2doctor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2interface=0.40.9-1resolute.20260915.082233`
+### `dpkg` source package: `ros-lyrical-ros2interface=0.40.11-2resolute.20261215.231742`
 
 Binary Packages:
 
-- `ros-lyrical-ros2interface=0.40.9-1resolute.20260915.082233`
+- `ros-lyrical-ros2interface=0.40.11-2resolute.20261215.231742`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2interface/copyright`)
 
@@ -11722,11 +11905,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2interface/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2launch=0.29.9-1resolute.20260915.085616`
+### `dpkg` source package: `ros-lyrical-ros2launch=0.29.11-1resolute.20261215.231921`
 
 Binary Packages:
 
-- `ros-lyrical-ros2launch=0.29.9-1resolute.20260915.085616`
+- `ros-lyrical-ros2launch=0.29.11-1resolute.20261215.231921`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2launch/copyright`)
 
@@ -11736,11 +11919,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2launch/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2lifecycle=0.40.9-1resolute.20260915.080451`
+### `dpkg` source package: `ros-lyrical-ros2lifecycle=0.40.11-2resolute.20261215.231223`
 
 Binary Packages:
 
-- `ros-lyrical-ros2lifecycle=0.40.9-1resolute.20260915.080451`
+- `ros-lyrical-ros2lifecycle=0.40.11-2resolute.20261215.231223`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2lifecycle/copyright`)
 
@@ -11750,11 +11933,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2lifecycle/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2multicast=0.40.9-1resolute.20260915.082157`
+### `dpkg` source package: `ros-lyrical-ros2multicast=0.40.11-2resolute.20261215.231746`
 
 Binary Packages:
 
-- `ros-lyrical-ros2multicast=0.40.9-1resolute.20260915.082157`
+- `ros-lyrical-ros2multicast=0.40.11-2resolute.20261215.231746`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2multicast/copyright`)
 
@@ -11764,11 +11947,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2multicast/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2node=0.40.9-1resolute.20260915.080017`
+### `dpkg` source package: `ros-lyrical-ros2node=0.40.11-2resolute.20261215.230826`
 
 Binary Packages:
 
-- `ros-lyrical-ros2node=0.40.9-1resolute.20260915.080017`
+- `ros-lyrical-ros2node=0.40.11-2resolute.20261215.230826`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2node/copyright`)
 
@@ -11778,11 +11961,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2node/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2param=0.40.9-1resolute.20260915.080636`
+### `dpkg` source package: `ros-lyrical-ros2param=0.40.11-2resolute.20261215.231248`
 
 Binary Packages:
 
-- `ros-lyrical-ros2param=0.40.9-1resolute.20260915.080636`
+- `ros-lyrical-ros2param=0.40.11-2resolute.20261215.231248`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2param/copyright`)
 
@@ -11792,11 +11975,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2param/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2pkg=0.40.9-1resolute.20260915.082312`
+### `dpkg` source package: `ros-lyrical-ros2pkg=0.40.11-2resolute.20261215.231742`
 
 Binary Packages:
 
-- `ros-lyrical-ros2pkg=0.40.9-1resolute.20260915.082312`
+- `ros-lyrical-ros2pkg=0.40.11-2resolute.20261215.231742`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2pkg/copyright`)
 
@@ -11806,11 +11989,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2pkg/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2plugin=5.8.5-1resolute.20260915.085453`
+### `dpkg` source package: `ros-lyrical-ros2plugin=5.8.6-1resolute.20261215.231749`
 
 Binary Packages:
 
-- `ros-lyrical-ros2plugin=5.8.5-1resolute.20260915.085453`
+- `ros-lyrical-ros2plugin=5.8.6-1resolute.20261215.231749`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2plugin/copyright`)
 
@@ -11820,11 +12003,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2plugin/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2run=0.40.9-1resolute.20260915.090402`
+### `dpkg` source package: `ros-lyrical-ros2run=0.40.11-2resolute.20261215.231927`
 
 Binary Packages:
 
-- `ros-lyrical-ros2run=0.40.9-1resolute.20260915.090402`
+- `ros-lyrical-ros2run=0.40.11-2resolute.20261215.231927`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2run/copyright`)
 
@@ -11834,11 +12017,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2run/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2service=0.40.9-1resolute.20260915.080006`
+### `dpkg` source package: `ros-lyrical-ros2service=0.40.11-2resolute.20261215.230917`
 
 Binary Packages:
 
-- `ros-lyrical-ros2service=0.40.9-1resolute.20260915.080006`
+- `ros-lyrical-ros2service=0.40.11-2resolute.20261215.230917`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2service/copyright`)
 
@@ -11848,11 +12031,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2service/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-ros2topic=0.40.9-1resolute.20260915.080326`
+### `dpkg` source package: `ros-lyrical-ros2topic=0.40.11-2resolute.20261215.230911`
 
 Binary Packages:
 
-- `ros-lyrical-ros2topic=0.40.9-1resolute.20260915.080326`
+- `ros-lyrical-ros2topic=0.40.11-2resolute.20261215.230911`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2topic/copyright`)
 
@@ -11863,11 +12046,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-ros2topic/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-compression-zstd=0.33.4-1resolute.20260919.191823`
+### `dpkg` source package: `ros-lyrical-rosbag2-compression-zstd=0.33.5-1resolute.20261216.035653`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-compression-zstd=0.33.4-1resolute.20260919.191823`
+- `ros-lyrical-rosbag2-compression-zstd=0.33.5-1resolute.20261216.035653`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-compression-zstd/copyright`)
 
@@ -11877,11 +12060,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-compression-zstd/cop
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-compression=0.33.4-1resolute.20260919.191353`
+### `dpkg` source package: `ros-lyrical-rosbag2-compression=0.33.5-1resolute.20261216.011258`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-compression=0.33.4-1resolute.20260919.191353`
+- `ros-lyrical-rosbag2-compression=0.33.5-1resolute.20261216.011258`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-compression/copyright`)
 
@@ -11891,11 +12074,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-compression/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-cpp=0.33.4-1resolute.20260919.191117`
+### `dpkg` source package: `ros-lyrical-rosbag2-cpp=0.33.5-1resolute.20261216.005524`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-cpp=0.33.4-1resolute.20260919.191117`
+- `ros-lyrical-rosbag2-cpp=0.33.5-1resolute.20261216.005524`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-cpp/copyright`)
 
@@ -11905,11 +12088,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-cpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-interfaces=0.33.4-1resolute.20260919.185736`
+### `dpkg` source package: `ros-lyrical-rosbag2-interfaces=0.33.5-1resolute.20261211.045450`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-interfaces=0.33.4-1resolute.20260919.185736`
+- `ros-lyrical-rosbag2-interfaces=0.33.5-1resolute.20261211.045450`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-interfaces/copyright`)
 
@@ -11919,11 +12102,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-interfaces/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-py=0.33.4-1resolute.20260919.193253`
+### `dpkg` source package: `ros-lyrical-rosbag2-py=0.33.5-1resolute.20261216.025228`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-py=0.33.4-1resolute.20260919.193253`
+- `ros-lyrical-rosbag2-py=0.33.5-1resolute.20261216.025228`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-py/copyright`)
 
@@ -11933,11 +12116,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-storage-default-plugins=0.33.4-1resolute.20260919.191340`
+### `dpkg` source package: `ros-lyrical-rosbag2-storage-default-plugins=0.33.5-1resolute.20261216.033537`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-storage-default-plugins=0.33.4-1resolute.20260919.191340`
+- `ros-lyrical-rosbag2-storage-default-plugins=0.33.5-1resolute.20261216.033537`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-storage-default-plugins/copyright`)
 
@@ -11947,11 +12130,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-storage-default-plug
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-storage-mcap=0.33.4-1resolute.20260919.190758`
+### `dpkg` source package: `ros-lyrical-rosbag2-storage-mcap=0.33.5-1resolute.20261216.005528`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-storage-mcap=0.33.4-1resolute.20260919.190758`
+- `ros-lyrical-rosbag2-storage-mcap=0.33.5-1resolute.20261216.005528`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-storage-mcap/copyright`)
 
@@ -11961,11 +12144,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-storage-mcap/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-storage-sqlite3=0.33.4-1resolute.20260919.190505`
+### `dpkg` source package: `ros-lyrical-rosbag2-storage-sqlite3=0.33.5-1resolute.20261216.005524`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-storage-sqlite3=0.33.4-1resolute.20260919.190505`
+- `ros-lyrical-rosbag2-storage-sqlite3=0.33.5-1resolute.20261216.005524`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-storage-sqlite3/copyright`)
 
@@ -11975,11 +12158,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-storage-sqlite3/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-storage=0.33.4-1resolute.20260919.185751`
+### `dpkg` source package: `ros-lyrical-rosbag2-storage=0.33.5-1resolute.20261215.235702`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-storage=0.33.4-1resolute.20260919.185751`
+- `ros-lyrical-rosbag2-storage=0.33.5-1resolute.20261215.235702`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-storage/copyright`)
 
@@ -11989,11 +12172,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-storage/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2-transport=0.33.4-1resolute.20260919.191828`
+### `dpkg` source package: `ros-lyrical-rosbag2-transport=0.33.5-1resolute.20261216.011726`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2-transport=0.33.4-1resolute.20260919.191828`
+- `ros-lyrical-rosbag2-transport=0.33.5-1resolute.20261216.011726`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-transport/copyright`)
 
@@ -12003,11 +12186,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2-transport/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosbag2=0.33.4-1resolute.20260919.194218`
+### `dpkg` source package: `ros-lyrical-rosbag2=0.33.5-1resolute.20261216.040423`
 
 Binary Packages:
 
-- `ros-lyrical-rosbag2=0.33.4-1resolute.20260919.194218`
+- `ros-lyrical-rosbag2=0.33.5-1resolute.20261216.040423`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2/copyright`)
 
@@ -12017,11 +12200,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosbag2/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosgraph-msgs=2.4.5-1resolute.20260915.050401`
+### `dpkg` source package: `ros-lyrical-rosgraph-msgs=2.4.5-1resolute.20261211.055601`
 
 Binary Packages:
 
-- `ros-lyrical-rosgraph-msgs=2.4.5-1resolute.20260915.050401`
+- `ros-lyrical-rosgraph-msgs=2.4.5-1resolute.20261211.055601`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosgraph-msgs/copyright`)
 
@@ -12031,11 +12214,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosgraph-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-adapter=5.2.1-1resolute.20260728.204010`
+### `dpkg` source package: `ros-lyrical-rosidl-adapter=5.2.3-1resolute.20261211.025323`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-adapter=5.2.1-1resolute.20260728.204010`
+- `ros-lyrical-rosidl-adapter=5.2.3-1resolute.20261211.025323`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-adapter/copyright`)
 
@@ -12045,11 +12228,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-adapter/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-buffer-backend-registry=5.2.1-1resolute.20260901.091931`
+### `dpkg` source package: `ros-lyrical-rosidl-buffer-backend-registry=5.2.3-1resolute.20261211.040232`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-buffer-backend-registry=5.2.1-1resolute.20260901.091931`
+- `ros-lyrical-rosidl-buffer-backend-registry=5.2.3-1resolute.20261211.040232`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-buffer-backend-registry/copyright`)
 
@@ -12059,11 +12242,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-buffer-backend-regist
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-buffer-backend=5.2.1-1resolute.20260901.091711`
+### `dpkg` source package: `ros-lyrical-rosidl-buffer-backend=5.2.3-1resolute.20261211.040135`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-buffer-backend=5.2.1-1resolute.20260901.091711`
+- `ros-lyrical-rosidl-buffer-backend=5.2.3-1resolute.20261211.040135`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-buffer-backend/copyright`)
 
@@ -12073,11 +12256,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-buffer-backend/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-buffer-py=5.2.1-1resolute.20260728.210209`
+### `dpkg` source package: `ros-lyrical-rosidl-buffer-py=5.2.3-1resolute.20261211.025444`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-buffer-py=5.2.1-1resolute.20260728.210209`
+- `ros-lyrical-rosidl-buffer-py=5.2.3-1resolute.20261211.025444`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-buffer-py/copyright`)
 
@@ -12087,11 +12270,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-buffer-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-buffer=5.2.1-1resolute.20260728.210115`
+### `dpkg` source package: `ros-lyrical-rosidl-buffer=5.2.3-1resolute.20261211.025320`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-buffer=5.2.1-1resolute.20260728.210115`
+- `ros-lyrical-rosidl-buffer=5.2.3-1resolute.20261211.025320`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-buffer/copyright`)
 
@@ -12101,11 +12284,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-buffer/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-cli=5.2.1-1resolute.20260728.173046`
+### `dpkg` source package: `ros-lyrical-rosidl-cli=5.2.3-1resolute.20261210.182315`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-cli=5.2.1-1resolute.20260728.173046`
+- `ros-lyrical-rosidl-cli=5.2.3-1resolute.20261210.182315`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-cli/copyright`)
 
@@ -12115,11 +12298,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-cli/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-cmake=5.2.1-1resolute.20260728.210427`
+### `dpkg` source package: `ros-lyrical-rosidl-cmake=5.2.3-1resolute.20261211.033525`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-cmake=5.2.1-1resolute.20260728.210427`
+- `ros-lyrical-rosidl-cmake=5.2.3-1resolute.20261211.033525`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-cmake/copyright`)
 
@@ -12129,11 +12312,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-core-generators=0.4.3-3resolute.20260915.030113`
+### `dpkg` source package: `ros-lyrical-rosidl-core-generators=0.4.3-3resolute.20261211.040826`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-core-generators=0.4.3-3resolute.20260915.030113`
+- `ros-lyrical-rosidl-core-generators=0.4.3-3resolute.20261211.040826`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-core-generators/copyright`)
 
@@ -12143,11 +12326,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-core-generators/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-core-runtime=0.4.3-3resolute.20260915.030238`
+### `dpkg` source package: `ros-lyrical-rosidl-core-runtime=0.4.3-3resolute.20261211.040839`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-core-runtime=0.4.3-3resolute.20260915.030238`
+- `ros-lyrical-rosidl-core-runtime=0.4.3-3resolute.20261211.040839`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-core-runtime/copyright`)
 
@@ -12157,11 +12340,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-core-runtime/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-default-generators=1.8.1-3resolute.20260915.042236`
+### `dpkg` source package: `ros-lyrical-rosidl-default-generators=1.8.1-3resolute.20261211.044632`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-default-generators=1.8.1-3resolute.20260915.042236`
+- `ros-lyrical-rosidl-default-generators=1.8.1-3resolute.20261211.044632`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-default-generators/copyright`)
 
@@ -12171,11 +12354,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-default-generators/co
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-default-runtime=1.8.1-3resolute.20260915.042259`
+### `dpkg` source package: `ros-lyrical-rosidl-default-runtime=1.8.1-3resolute.20261211.044632`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-default-runtime=1.8.1-3resolute.20260915.042259`
+- `ros-lyrical-rosidl-default-runtime=1.8.1-3resolute.20261211.044632`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-default-runtime/copyright`)
 
@@ -12185,11 +12368,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-default-runtime/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-dynamic-typesupport-fastrtps=0.5.1-3resolute.20260831.171643`
+### `dpkg` source package: `ros-lyrical-rosidl-dynamic-typesupport-fastrtps=0.5.1-3resolute.20261215.214240`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-dynamic-typesupport-fastrtps=0.5.1-3resolute.20260831.171643`
+- `ros-lyrical-rosidl-dynamic-typesupport-fastrtps=0.5.1-3resolute.20261215.214240`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-dynamic-typesupport-fastrtps/copyright`)
 
@@ -12199,11 +12382,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-dynamic-typesupport-f
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-dynamic-typesupport=0.4.1-3resolute.20260831.170948`
+### `dpkg` source package: `ros-lyrical-rosidl-dynamic-typesupport=0.4.1-3resolute.20261211.033432`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-dynamic-typesupport=0.4.1-3resolute.20260831.170948`
+- `ros-lyrical-rosidl-dynamic-typesupport=0.4.1-3resolute.20261211.033432`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-dynamic-typesupport/copyright`)
 
@@ -12213,11 +12396,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-dynamic-typesupport/c
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-generator-c=5.2.1-1resolute.20260831.170131`
+### `dpkg` source package: `ros-lyrical-rosidl-generator-c=5.2.3-1resolute.20261211.033652`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-generator-c=5.2.1-1resolute.20260831.170131`
+- `ros-lyrical-rosidl-generator-c=5.2.3-1resolute.20261211.033652`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-c/copyright`)
 
@@ -12227,11 +12410,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-c/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-generator-cpp=5.2.1-1resolute.20260831.171349`
+### `dpkg` source package: `ros-lyrical-rosidl-generator-cpp=5.2.3-1resolute.20261211.033959`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-generator-cpp=5.2.1-1resolute.20260831.171349`
+- `ros-lyrical-rosidl-generator-cpp=5.2.3-1resolute.20261211.033959`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-cpp/copyright`)
 
@@ -12241,11 +12424,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-cpp/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-generator-py=0.27.2-3resolute.20260901.091938`
+### `dpkg` source package: `ros-lyrical-rosidl-generator-py=0.27.3-1resolute.20261211.034647`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-generator-py=0.27.2-3resolute.20260901.091938`
+- `ros-lyrical-rosidl-generator-py=0.27.3-1resolute.20261211.034647`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-py/copyright`)
 
@@ -12255,11 +12438,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-py/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-generator-rs=0.5.0-2resolute.20260831.171630`
+### `dpkg` source package: `ros-lyrical-rosidl-generator-rs=0.5.0-2resolute.20261211.034956`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-generator-rs=0.5.0-2resolute.20260831.171630`
+- `ros-lyrical-rosidl-generator-rs=0.5.0-2resolute.20261211.034956`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-rs/copyright`)
 
@@ -12269,11 +12452,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-rs/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-generator-type-description=5.2.1-1resolute.20260728.210206`
+### `dpkg` source package: `ros-lyrical-rosidl-generator-type-description=5.2.3-1resolute.20261211.032311`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-generator-type-description=5.2.1-1resolute.20260728.210206`
+- `ros-lyrical-rosidl-generator-type-description=5.2.3-1resolute.20261211.032311`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-type-description/copyright`)
 
@@ -12283,11 +12466,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-generator-type-descri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-parser=5.2.1-1resolute.20260728.210114`
+### `dpkg` source package: `ros-lyrical-rosidl-parser=5.2.3-1resolute.20261211.025452`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-parser=5.2.1-1resolute.20260728.210114`
+- `ros-lyrical-rosidl-parser=5.2.3-1resolute.20261211.025452`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-parser/copyright`)
 
@@ -12297,11 +12480,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-parser/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-pycommon=5.2.1-1resolute.20260728.210228`
+### `dpkg` source package: `ros-lyrical-rosidl-pycommon=5.2.3-1resolute.20261211.032312`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-pycommon=5.2.1-1resolute.20260728.210228`
+- `ros-lyrical-rosidl-pycommon=5.2.3-1resolute.20261211.032312`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-pycommon/copyright`)
 
@@ -12311,11 +12494,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-pycommon/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-runtime-c=5.2.1-1resolute.20260831.170154`
+### `dpkg` source package: `ros-lyrical-rosidl-runtime-c=5.2.3-1resolute.20261211.032013`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-runtime-c=5.2.1-1resolute.20260831.170154`
+- `ros-lyrical-rosidl-runtime-c=5.2.3-1resolute.20261211.032013`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-runtime-c/copyright`)
 
@@ -12325,11 +12508,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-runtime-c/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-runtime-cpp=5.2.1-1resolute.20260831.170544`
+### `dpkg` source package: `ros-lyrical-rosidl-runtime-cpp=5.2.3-1resolute.20261211.032349`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-runtime-cpp=5.2.1-1resolute.20260831.170544`
+- `ros-lyrical-rosidl-runtime-cpp=5.2.3-1resolute.20261211.032349`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-runtime-cpp/copyright`)
 
@@ -12339,11 +12522,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-runtime-cpp/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-runtime-py=0.15.2-3resolute.20260728.210536`
+### `dpkg` source package: `ros-lyrical-rosidl-runtime-py=0.15.3-1resolute.20261211.032350`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-runtime-py=0.15.2-3resolute.20260728.210536`
+- `ros-lyrical-rosidl-runtime-py=0.15.3-1resolute.20261211.032350`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-runtime-py/copyright`)
 
@@ -12353,11 +12536,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-runtime-py/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-typesupport-c=3.4.2-3resolute.20260831.171238`
+### `dpkg` source package: `ros-lyrical-rosidl-typesupport-c=3.4.2-3resolute.20261211.034327`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-typesupport-c=3.4.2-3resolute.20260831.171238`
+- `ros-lyrical-rosidl-typesupport-c=3.4.2-3resolute.20261211.034327`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-c/copyright`)
 
@@ -12367,11 +12550,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-c/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-typesupport-cpp=3.4.2-3resolute.20260831.173017`
+### `dpkg` source package: `ros-lyrical-rosidl-typesupport-cpp=3.4.2-3resolute.20261211.040114`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-typesupport-cpp=3.4.2-3resolute.20260831.173017`
+- `ros-lyrical-rosidl-typesupport-cpp=3.4.2-3resolute.20261211.040114`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-cpp/copyright`)
 
@@ -12381,11 +12564,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-cpp/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-typesupport-fastrtps-c=3.9.7-1resolute.20260915.025611`
+### `dpkg` source package: `ros-lyrical-rosidl-typesupport-fastrtps-c=3.9.8-1resolute.20261211.040530`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-typesupport-fastrtps-c=3.9.7-1resolute.20260915.025611`
+- `ros-lyrical-rosidl-typesupport-fastrtps-c=3.9.8-1resolute.20261211.040530`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-fastrtps-c/copyright`)
 
@@ -12395,11 +12578,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-fastrtps-
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-typesupport-fastrtps-cpp=3.9.7-1resolute.20260915.025317`
+### `dpkg` source package: `ros-lyrical-rosidl-typesupport-fastrtps-cpp=3.9.8-1resolute.20261211.040252`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-typesupport-fastrtps-cpp=3.9.7-1resolute.20260915.025317`
+- `ros-lyrical-rosidl-typesupport-fastrtps-cpp=3.9.8-1resolute.20261211.040252`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-fastrtps-cpp/copyright`)
 
@@ -12409,11 +12592,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-fastrtps-
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-typesupport-interface=5.2.1-1resolute.20260728.210128`
+### `dpkg` source package: `ros-lyrical-rosidl-typesupport-interface=5.2.3-1resolute.20261211.025302`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-typesupport-interface=5.2.1-1resolute.20260728.210128`
+- `ros-lyrical-rosidl-typesupport-interface=5.2.3-1resolute.20261211.025302`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-interface/copyright`)
 
@@ -12423,11 +12606,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-interface
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-typesupport-introspection-c=5.2.1-1resolute.20260831.170823`
+### `dpkg` source package: `ros-lyrical-rosidl-typesupport-introspection-c=5.2.3-1resolute.20261211.033947`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-typesupport-introspection-c=5.2.1-1resolute.20260831.170823`
+- `ros-lyrical-rosidl-typesupport-introspection-c=5.2.3-1resolute.20261211.033947`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-introspection-c/copyright`)
 
@@ -12437,11 +12620,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-introspec
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rosidl-typesupport-introspection-cpp=5.2.1-1resolute.20260831.172258`
+### `dpkg` source package: `ros-lyrical-rosidl-typesupport-introspection-cpp=5.2.3-1resolute.20261211.034318`
 
 Binary Packages:
 
-- `ros-lyrical-rosidl-typesupport-introspection-cpp=5.2.1-1resolute.20260831.172258`
+- `ros-lyrical-rosidl-typesupport-introspection-cpp=5.2.3-1resolute.20261211.034318`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-introspection-cpp/copyright`)
 
@@ -12451,11 +12634,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rosidl-typesupport-introspec
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-rpyutils=0.7.2-3resolute.20260728.174949`
+### `dpkg` source package: `ros-lyrical-rpyutils=0.7.3-1resolute.20261210.182356`
 
 Binary Packages:
 
-- `ros-lyrical-rpyutils=0.7.2-3resolute.20260728.174949`
+- `ros-lyrical-rpyutils=0.7.3-1resolute.20261210.182356`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rpyutils/copyright`)
 
@@ -12465,11 +12648,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-rpyutils/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-sensor-msgs-py=5.9.3-1resolute.20260915.052909`
+### `dpkg` source package: `ros-lyrical-sensor-msgs-py=5.9.4-1resolute.20261211.055615`
 
 Binary Packages:
 
-- `ros-lyrical-sensor-msgs-py=5.9.3-1resolute.20260915.052909`
+- `ros-lyrical-sensor-msgs-py=5.9.4-1resolute.20261211.055615`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-sensor-msgs-py/copyright`)
 
@@ -12479,11 +12662,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-sensor-msgs-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-sensor-msgs=5.9.3-1resolute.20260915.051912`
+### `dpkg` source package: `ros-lyrical-sensor-msgs=5.9.4-1resolute.20261211.052017`
 
 Binary Packages:
 
-- `ros-lyrical-sensor-msgs=5.9.3-1resolute.20260915.051912`
+- `ros-lyrical-sensor-msgs=5.9.4-1resolute.20261211.052017`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-sensor-msgs/copyright`)
 
@@ -12493,11 +12676,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-sensor-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-service-msgs=2.4.5-1resolute.20260915.032658`
+### `dpkg` source package: `ros-lyrical-service-msgs=2.4.5-1resolute.20261211.041319`
 
 Binary Packages:
 
-- `ros-lyrical-service-msgs=2.4.5-1resolute.20260915.032658`
+- `ros-lyrical-service-msgs=2.4.5-1resolute.20261211.041319`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-service-msgs/copyright`)
 
@@ -12507,11 +12690,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-service-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-shape-msgs=5.9.3-1resolute.20260915.050607`
+### `dpkg` source package: `ros-lyrical-shape-msgs=5.9.4-1resolute.20261211.052001`
 
 Binary Packages:
 
-- `ros-lyrical-shape-msgs=5.9.3-1resolute.20260915.050607`
+- `ros-lyrical-shape-msgs=5.9.4-1resolute.20261211.052001`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-shape-msgs/copyright`)
 
@@ -12521,11 +12704,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-shape-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-spdlog-vendor=1.8.0-3resolute.20260728.210243`
+### `dpkg` source package: `ros-lyrical-spdlog-vendor=1.8.0-3resolute.20261211.025608`
 
 Binary Packages:
 
-- `ros-lyrical-spdlog-vendor=1.8.0-3resolute.20260728.210243`
+- `ros-lyrical-spdlog-vendor=1.8.0-3resolute.20261211.025608`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-spdlog-vendor/copyright`)
 
@@ -12536,11 +12719,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-spdlog-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-sros2-cmake=0.16.6-1resolute.20260915.082359`
+### `dpkg` source package: `ros-lyrical-sros2-cmake=0.16.6-1resolute.20261215.231828`
 
 Binary Packages:
 
-- `ros-lyrical-sros2-cmake=0.16.6-1resolute.20260915.082359`
+- `ros-lyrical-sros2-cmake=0.16.6-1resolute.20261215.231828`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-sros2-cmake/copyright`)
 
@@ -12550,11 +12733,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-sros2-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-sros2=0.16.6-1resolute.20260915.080327`
+### `dpkg` source package: `ros-lyrical-sros2=0.16.6-1resolute.20261215.230920`
 
 Binary Packages:
 
-- `ros-lyrical-sros2=0.16.6-1resolute.20260915.080327`
+- `ros-lyrical-sros2=0.16.6-1resolute.20261215.230920`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-sros2/copyright`)
 
@@ -12564,11 +12747,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-sros2/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-statistics-msgs=2.4.5-1resolute.20260915.043006`
+### `dpkg` source package: `ros-lyrical-statistics-msgs=2.4.5-1resolute.20261211.045623`
 
 Binary Packages:
 
-- `ros-lyrical-statistics-msgs=2.4.5-1resolute.20260915.043006`
+- `ros-lyrical-statistics-msgs=2.4.5-1resolute.20261211.045623`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-statistics-msgs/copyright`)
 
@@ -12578,11 +12761,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-statistics-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-std-msgs=5.9.3-1resolute.20260915.043001`
+### `dpkg` source package: `ros-lyrical-std-msgs=5.9.4-1resolute.20261211.045625`
 
 Binary Packages:
 
-- `ros-lyrical-std-msgs=5.9.3-1resolute.20260915.043001`
+- `ros-lyrical-std-msgs=5.9.4-1resolute.20261211.045625`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-std-msgs/copyright`)
 
@@ -12592,11 +12775,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-std-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-std-srvs=5.9.3-1resolute.20260915.045802`
+### `dpkg` source package: `ros-lyrical-std-srvs=5.9.4-1resolute.20261211.045631`
 
 Binary Packages:
 
-- `ros-lyrical-std-srvs=5.9.3-1resolute.20260915.045802`
+- `ros-lyrical-std-srvs=5.9.4-1resolute.20261211.045631`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-std-srvs/copyright`)
 
@@ -12606,11 +12789,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-std-srvs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-stereo-image-proc=7.1.7-1resolute.20260915.152347`
+### `dpkg` source package: `ros-lyrical-stereo-image-proc=7.1.7-1resolute.20261216.004104`
 
 Binary Packages:
 
-- `ros-lyrical-stereo-image-proc=7.1.7-1resolute.20260915.152347`
+- `ros-lyrical-stereo-image-proc=7.1.7-1resolute.20261216.004104`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-stereo-image-proc/copyright`)
 
@@ -12620,11 +12803,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-stereo-image-proc/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-stereo-msgs=5.9.3-1resolute.20260915.052917`
+### `dpkg` source package: `ros-lyrical-stereo-msgs=5.9.4-1resolute.20261211.053112`
 
 Binary Packages:
 
-- `ros-lyrical-stereo-msgs=5.9.3-1resolute.20260915.052917`
+- `ros-lyrical-stereo-msgs=5.9.4-1resolute.20261211.053112`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-stereo-msgs/copyright`)
 
@@ -12634,11 +12817,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-stereo-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-bullet=0.45.10-1resolute.20260915.142835`
+### `dpkg` source package: `ros-lyrical-tf2-bullet=0.45.12-1resolute.20261216.001314`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-bullet=0.45.10-1resolute.20260915.142835`
+- `ros-lyrical-tf2-bullet=0.45.12-1resolute.20261216.001314`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-bullet/copyright`)
 
@@ -12648,11 +12831,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-bullet/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-eigen-kdl=0.45.10-1resolute.20260915.135157`
+### `dpkg` source package: `ros-lyrical-tf2-eigen-kdl=0.45.12-1resolute.20261215.223621`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-eigen-kdl=0.45.10-1resolute.20260915.135157`
+- `ros-lyrical-tf2-eigen-kdl=0.45.12-1resolute.20261215.223621`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-eigen-kdl/copyright`)
 
@@ -12662,11 +12845,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-eigen-kdl/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-eigen=0.45.10-1resolute.20260915.143039`
+### `dpkg` source package: `ros-lyrical-tf2-eigen=0.45.12-1resolute.20261216.001326`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-eigen=0.45.10-1resolute.20260915.143039`
+- `ros-lyrical-tf2-eigen=0.45.12-1resolute.20261216.001326`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-eigen/copyright`)
 
@@ -12676,11 +12859,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-eigen/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-geometry-msgs=0.45.10-1resolute.20260915.143024`
+### `dpkg` source package: `ros-lyrical-tf2-geometry-msgs=0.45.12-1resolute.20261216.001415`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-geometry-msgs=0.45.10-1resolute.20260915.143024`
+- `ros-lyrical-tf2-geometry-msgs=0.45.12-1resolute.20261216.001415`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-geometry-msgs/copyright`)
 
@@ -12690,11 +12873,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-geometry-msgs/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-kdl=0.45.10-1resolute.20260915.143027`
+### `dpkg` source package: `ros-lyrical-tf2-kdl=0.45.12-1resolute.20261216.001415`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-kdl=0.45.10-1resolute.20260915.143027`
+- `ros-lyrical-tf2-kdl=0.45.12-1resolute.20261216.001415`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-kdl/copyright`)
 
@@ -12704,11 +12887,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-kdl/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-msgs=0.45.10-1resolute.20260915.134604`
+### `dpkg` source package: `ros-lyrical-tf2-msgs=0.45.12-1resolute.20261211.052020`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-msgs=0.45.10-1resolute.20260915.134604`
+- `ros-lyrical-tf2-msgs=0.45.12-1resolute.20261211.052020`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-msgs/copyright`)
 
@@ -12718,11 +12901,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-py=0.45.10-1resolute.20260915.135155`
+### `dpkg` source package: `ros-lyrical-tf2-py=0.45.12-1resolute.20261215.231011`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-py=0.45.10-1resolute.20260915.135155`
+- `ros-lyrical-tf2-py=0.45.12-1resolute.20261215.231011`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-py/copyright`)
 
@@ -12732,11 +12915,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-ros-py=0.45.10-1resolute.20260915.135515`
+### `dpkg` source package: `ros-lyrical-tf2-ros-py=0.45.12-1resolute.20261215.231551`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-ros-py=0.45.10-1resolute.20260915.135515`
+- `ros-lyrical-tf2-ros-py=0.45.12-1resolute.20261215.231551`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-ros-py/copyright`)
 
@@ -12746,11 +12929,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-ros-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-ros=0.45.10-1resolute.20260915.140307`
+### `dpkg` source package: `ros-lyrical-tf2-ros=0.45.12-1resolute.20261215.233207`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-ros=0.45.10-1resolute.20260915.140307`
+- `ros-lyrical-tf2-ros=0.45.12-1resolute.20261215.233207`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-ros/copyright`)
 
@@ -12760,11 +12943,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-ros/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-sensor-msgs=0.45.10-1resolute.20260915.143046`
+### `dpkg` source package: `ros-lyrical-tf2-sensor-msgs=0.45.12-1resolute.20261216.005938`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-sensor-msgs=0.45.10-1resolute.20260915.143046`
+- `ros-lyrical-tf2-sensor-msgs=0.45.12-1resolute.20261216.005938`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-sensor-msgs/copyright`)
 
@@ -12774,11 +12957,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-sensor-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2-tools=0.45.10-1resolute.20260915.135840`
+### `dpkg` source package: `ros-lyrical-tf2-tools=0.45.12-1resolute.20261215.231817`
 
 Binary Packages:
 
-- `ros-lyrical-tf2-tools=0.45.10-1resolute.20260915.135840`
+- `ros-lyrical-tf2-tools=0.45.12-1resolute.20261215.231817`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-tools/copyright`)
 
@@ -12788,11 +12971,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2-tools/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tf2=0.45.10-1resolute.20260915.134323`
+### `dpkg` source package: `ros-lyrical-tf2=0.45.12-1resolute.20261215.222652`
 
 Binary Packages:
 
-- `ros-lyrical-tf2=0.45.10-1resolute.20260915.134323`
+- `ros-lyrical-tf2=0.45.12-1resolute.20261215.222652`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2/copyright`)
 
@@ -12802,11 +12985,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tf2/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-theora-image-transport=6.2.6-1resolute.20260915.074331`
+### `dpkg` source package: `ros-lyrical-theora-image-transport=6.2.6-1resolute.20261216.000811`
 
 Binary Packages:
 
-- `ros-lyrical-theora-image-transport=6.2.6-1resolute.20260915.074331`
+- `ros-lyrical-theora-image-transport=6.2.6-1resolute.20261216.000811`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-theora-image-transport/copyright`)
 
@@ -12816,11 +12999,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-theora-image-transport/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tracetools-image-pipeline=7.1.7-1resolute.20260915.055113`
+### `dpkg` source package: `ros-lyrical-tracetools-image-pipeline=7.1.7-1resolute.20261215.222623`
 
 Binary Packages:
 
-- `ros-lyrical-tracetools-image-pipeline=7.1.7-1resolute.20260915.055113`
+- `ros-lyrical-tracetools-image-pipeline=7.1.7-1resolute.20261215.222623`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tracetools-image-pipeline/copyright`)
 
@@ -12830,11 +13013,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tracetools-image-pipeline/co
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-tracetools=8.10.2-1resolute.20260728.204752`
+### `dpkg` source package: `ros-lyrical-tracetools=8.10.3-1resolute.20261211.025805`
 
 Binary Packages:
 
-- `ros-lyrical-tracetools=8.10.2-1resolute.20260728.204752`
+- `ros-lyrical-tracetools=8.10.3-1resolute.20261211.025805`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tracetools/copyright`)
 
@@ -12844,11 +13027,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-tracetools/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-trajectory-msgs=5.9.3-1resolute.20260915.051919`
+### `dpkg` source package: `ros-lyrical-trajectory-msgs=5.9.4-1resolute.20261211.052036`
 
 Binary Packages:
 
-- `ros-lyrical-trajectory-msgs=5.9.3-1resolute.20260915.051919`
+- `ros-lyrical-trajectory-msgs=5.9.4-1resolute.20261211.052036`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-trajectory-msgs/copyright`)
 
@@ -12858,11 +13041,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-trajectory-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-type-description-interfaces=2.4.5-1resolute.20260915.033102`
+### `dpkg` source package: `ros-lyrical-type-description-interfaces=2.4.5-1resolute.20261211.041642`
 
 Binary Packages:
 
-- `ros-lyrical-type-description-interfaces=2.4.5-1resolute.20260915.033102`
+- `ros-lyrical-type-description-interfaces=2.4.5-1resolute.20261211.041642`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-type-description-interfaces/copyright`)
 
@@ -12872,11 +13055,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-type-description-interfaces/
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-uncrustify-vendor=3.2.0-3resolute.20260728.210418`
+### `dpkg` source package: `ros-lyrical-uncrustify-vendor=3.2.0-3resolute.20261211.025819`
 
 Binary Packages:
 
-- `ros-lyrical-uncrustify-vendor=3.2.0-3resolute.20260728.210418`
+- `ros-lyrical-uncrustify-vendor=3.2.0-3resolute.20261211.025819`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-uncrustify-vendor/copyright`)
 
@@ -12887,11 +13070,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-uncrustify-vendor/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-unique-identifier-msgs=2.8.1-3resolute.20260915.030702`
+### `dpkg` source package: `ros-lyrical-unique-identifier-msgs=2.8.1-3resolute.20261211.040938`
 
 Binary Packages:
 
-- `ros-lyrical-unique-identifier-msgs=2.8.1-3resolute.20260915.030702`
+- `ros-lyrical-unique-identifier-msgs=2.8.1-3resolute.20261211.040938`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-unique-identifier-msgs/copyright`)
 
@@ -12901,11 +13084,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-unique-identifier-msgs/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-urdf-parser-plugin=2.13.2-3resolute.20260915.055127`
+### `dpkg` source package: `ros-lyrical-urdf-parser-plugin=2.13.2-3resolute.20261215.222633`
 
 Binary Packages:
 
-- `ros-lyrical-urdf-parser-plugin=2.13.2-3resolute.20260915.055127`
+- `ros-lyrical-urdf-parser-plugin=2.13.2-3resolute.20261215.222633`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-urdf-parser-plugin/copyright`)
 
@@ -12915,11 +13098,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-urdf-parser-plugin/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-urdf=2.13.2-3resolute.20260915.055458`
+### `dpkg` source package: `ros-lyrical-urdf=2.13.2-3resolute.20261215.222919`
 
 Binary Packages:
 
-- `ros-lyrical-urdf=2.13.2-3resolute.20260915.055458`
+- `ros-lyrical-urdf=2.13.2-3resolute.20261215.222919`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-urdf/copyright`)
 
@@ -12929,11 +13112,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-urdf/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-urdfdom-headers=3.0.0-3resolute.20260728.173048`
+### `dpkg` source package: `ros-lyrical-urdfdom-headers=3.0.0-3resolute.20261210.182524`
 
 Binary Packages:
 
-- `ros-lyrical-urdfdom-headers=3.0.0-3resolute.20260728.173048`
+- `ros-lyrical-urdfdom-headers=3.0.0-3resolute.20261210.182524`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-urdfdom-headers/copyright`)
 
@@ -12943,11 +13126,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-urdfdom-headers/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-urdfdom=6.0.0-3resolute.20260728.205537`
+### `dpkg` source package: `ros-lyrical-urdfdom=6.0.0-3resolute.20261211.031236`
 
 Binary Packages:
 
-- `ros-lyrical-urdfdom=6.0.0-3resolute.20260728.205537`
+- `ros-lyrical-urdfdom=6.0.0-3resolute.20261211.031236`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-urdfdom/copyright`)
 
@@ -12957,11 +13140,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-urdfdom/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-vision-opencv=4.1.0-3resolute.20260915.074847`
+### `dpkg` source package: `ros-lyrical-vision-opencv=4.1.0-3resolute.20261216.003943`
 
 Binary Packages:
 
-- `ros-lyrical-vision-opencv=4.1.0-3resolute.20260915.074847`
+- `ros-lyrical-vision-opencv=4.1.0-3resolute.20261216.003943`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-vision-opencv/copyright`)
 
@@ -12972,11 +13155,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-vision-opencv/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-visualization-msgs=5.9.3-1resolute.20260915.052651`
+### `dpkg` source package: `ros-lyrical-visualization-msgs=5.9.4-1resolute.20261211.053148`
 
 Binary Packages:
 
-- `ros-lyrical-visualization-msgs=5.9.3-1resolute.20260915.052651`
+- `ros-lyrical-visualization-msgs=5.9.4-1resolute.20261211.053148`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-visualization-msgs/copyright`)
 
@@ -12986,11 +13169,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-visualization-msgs/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-yaml-cpp-vendor=9.2.1-3resolute.20260728.210605`
+### `dpkg` source package: `ros-lyrical-yaml-cpp-vendor=9.2.1-3resolute.20261211.030045`
 
 Binary Packages:
 
-- `ros-lyrical-yaml-cpp-vendor=9.2.1-3resolute.20260728.210605`
+- `ros-lyrical-yaml-cpp-vendor=9.2.1-3resolute.20261211.030045`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-yaml-cpp-vendor/copyright`)
 
@@ -13001,11 +13184,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-yaml-cpp-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-zstd-cmake-module=0.33.4-1resolute.20260919.185809`
+### `dpkg` source package: `ros-lyrical-zstd-cmake-module=0.33.5-1resolute.20261211.030101`
 
 Binary Packages:
 
-- `ros-lyrical-zstd-cmake-module=0.33.4-1resolute.20260919.185809`
+- `ros-lyrical-zstd-cmake-module=0.33.5-1resolute.20261211.030101`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-zstd-cmake-module/copyright`)
 
@@ -13015,11 +13198,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-lyrical-zstd-cmake-module/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-lyrical-zstd-image-transport=6.2.6-1resolute.20260915.081707`
+### `dpkg` source package: `ros-lyrical-zstd-image-transport=6.2.6-1resolute.20261216.000829`
 
 Binary Packages:
 
-- `ros-lyrical-zstd-image-transport=6.2.6-1resolute.20260915.081707`
+- `ros-lyrical-zstd-image-transport=6.2.6-1resolute.20261216.000829`
 
 Licenses: (parsed from: `/usr/share/doc/ros-lyrical-zstd-image-transport/copyright`)
 
@@ -13264,12 +13447,12 @@ $ apt-get source -qq --print-uris sensible-utils=0.0.26build1
 'http://archive.ubuntu.com/ubuntu/pool/main/s/sensible-utils/sensible-utils_0.0.26build1.dsc' sensible-utils_0.0.26build1.dsc 1730 SHA256:1740891cfa69aa344c6ce951be7421bffe6743190880e1a48a0c4b40fc841144
 ```
 
-### `dpkg` source package: `setuptools=78.1.1-0.1build1`
+### `dpkg` source package: `setuptools=78.1.1-0.1ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `python3-pkg-resources=78.1.1-0.1build1`
-- `python3-setuptools=78.1.1-0.1build1`
+- `python3-pkg-resources=78.1.1-0.1ubuntu0.26.04.1`
+- `python3-setuptools=78.1.1-0.1ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/python3-pkg-resources/copyright`, `/usr/share/doc/python3-setuptools/copyright`)
 
@@ -13279,10 +13462,10 @@ Licenses: (parsed from: `/usr/share/doc/python3-pkg-resources/copyright`, `/usr/
 Source:
 
 ```console
-$ apt-get source -qq --print-uris setuptools=78.1.1-0.1build1
-'http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_78.1.1.orig.tar.gz' setuptools_78.1.1.orig.tar.gz 1368163 SHA256:fcc17fd9cd898242f6b4adfaca46137a9edef687f43e6f78469692a5e70d851d
-'http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_78.1.1-0.1build1.debian.tar.xz' setuptools_78.1.1-0.1build1.debian.tar.xz 15608 SHA256:e7122ec5ff1edffb08ae63af88ceb9e4181cfd48380342e5f6ab3f5f1f149548
-'http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_78.1.1-0.1build1.dsc' setuptools_78.1.1-0.1build1.dsc 2172 SHA256:a3d60566ce2c43c67e0e95f9bf0ffdd4bd3da911b2a51770d1e653d05e1e533f
+$ apt-get source -qq --print-uris setuptools=78.1.1-0.1ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_78.1.1.orig.tar.gz' setuptools_78.1.1.orig.tar.gz 1368163 SHA512:0a44bb3f9e5c9b247ada0854552042e7733d6908a8b2ce82d750a7bebbd94a15c9f453343dc131e34cfa641bec300611d57ea8e52ee8ad4971a026ad6cc8b938
+'http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_78.1.1-0.1ubuntu0.26.04.1.debian.tar.xz' setuptools_78.1.1-0.1ubuntu0.26.04.1.debian.tar.xz 18236 SHA512:4bfe56650608508c58a90ac4508419b5f4d52c04862b416a3ee313de8ae83fbda361bea018ad1219920be2fd468ced5165434371427c3e5b630858c71dcdfefe
+'http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_78.1.1-0.1ubuntu0.26.04.1.dsc' setuptools_78.1.1-0.1ubuntu0.26.04.1.dsc 2287 SHA512:2b851a05bc3616e941c2822cb951694e72ed9f80bf171c3b2d0a5d1ee2be036b74834173a4d6b1e8fb6481fbcffb68d810008414ed6eddc5fe722abaf6d4bd11
 ```
 
 ### `dpkg` source package: `sgml-base=1.31+nmu1build1`
@@ -13593,11 +13776,11 @@ $ apt-get source -qq --print-uris sudo-common=1.2ubuntu
 'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo-common/sudo-common_1.2ubuntu.dsc' sudo-common_1.2ubuntu.dsc 1566 SHA256:db86d809fb3e9824364d4fea473e896080a01539a8017b85f87a2705abac2cf3
 ```
 
-### `dpkg` source package: `sudo=1.9.17p2-1ubuntu3.2`
+### `dpkg` source package: `sudo=1.9.17p2-1ubuntu3.3`
 
 Binary Packages:
 
-- `sudo=1.9.17p2-1ubuntu3.2`
+- `sudo=1.9.17p2-1ubuntu3.3`
 
 Licenses: (parsed from: `/usr/share/doc/sudo/copyright`)
 
@@ -13762,21 +13945,26 @@ $ apt-get source -qq --print-uris tesseract=5.5.0-1build1
 'http://archive.ubuntu.com/ubuntu/pool/universe/t/tesseract/tesseract_5.5.0-1build1.dsc' tesseract_5.5.0-1build1.dsc 2482 SHA256:db2b39934b8271fdad9b8913d977e4b3c1e2a47cc34e088f86359540311d0da9
 ```
 
-### `dpkg` source package: `tiff=4.7.0-3ubuntu5.1`
+### `dpkg` source package: `tiff=4.7.0-3ubuntu5.2`
 
 Binary Packages:
 
-- `libtiff-dev:amd64=4.7.0-3ubuntu5.1`
-- `libtiff6:amd64=4.7.0-3ubuntu5.1`
-- `libtiffxx6:amd64=4.7.0-3ubuntu5.1`
+- `libtiff-dev:amd64=4.7.0-3ubuntu5.2`
+- `libtiff6:amd64=4.7.0-3ubuntu5.2`
+- `libtiffxx6:amd64=4.7.0-3ubuntu5.2`
 
 Licenses: (parsed from: `/usr/share/doc/libtiff-dev/copyright`, `/usr/share/doc/libtiff6/copyright`, `/usr/share/doc/libtiffxx6/copyright`)
 
 - `Hylafax`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris tiff=4.7.0-3ubuntu5.2
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tiff/tiff_4.7.0.orig.tar.bz2' tiff_4.7.0.orig.tar.bz2 2111254 SHA512:6d6f39727a4403ffaae390d54f1d7a6ff926085480422cbc4e2168e8e6490bf283e69361860d0ca0d7951543f48be550641b76d814c24a1b4e4bff1da9e27c6d
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tiff/tiff_4.7.0-3ubuntu5.2.debian.tar.xz' tiff_4.7.0-3ubuntu5.2.debian.tar.xz 38144 SHA512:31a227d0b3b32f3eb65e1c3f374a16f0ebd258c781ac631089cc97fd4c0e819fa57c4fc12a21cf8e227f693381ad5f939aacd3def1ca1d38b5034fdf16515ecd
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tiff/tiff_4.7.0-3ubuntu5.2.dsc' tiff_4.7.0-3ubuntu5.2.dsc 2202 SHA512:9fa1d99c4d0f930819f45678c3b1e41b0e712b8ec432766764bb4b4ff1ec2e7157a5c974fe308ee8ade3e185454aa7d0d5f99f6fb34e9142c8dc0dda6008b132
+```
 
 ### `dpkg` source package: `tinyxml2=11.0.0+dfsg-1build1`
 
@@ -14101,19 +14289,19 @@ $ apt-get source -qq --print-uris utfcpp=4.0.9-1
 'http://archive.ubuntu.com/ubuntu/pool/universe/u/utfcpp/utfcpp_4.0.9-1.debian.tar.xz' utfcpp_4.0.9-1.debian.tar.xz 5484 SHA256:b955d61591d3e8c3afc27e757becbf082475a6ad32b7129addca31d27d7696fa
 ```
 
-### `dpkg` source package: `util-linux=2.41.3-3ubuntu2.2`
+### `dpkg` source package: `util-linux=2.41.3-3ubuntu2.4`
 
 Binary Packages:
 
-- `bsdutils=1:2.41.3-3ubuntu2.2`
-- `libblkid1:amd64=2.41.3-3ubuntu2.2`
-- `libmount1:amd64=2.41.3-3ubuntu2.2`
-- `libsmartcols1:amd64=2.41.3-3ubuntu2.2`
-- `libuuid1:amd64=2.41.3-3ubuntu2.2`
-- `login=1:4.16.0-2+really2.41.3-3ubuntu2.2`
-- `mount=2.41.3-3ubuntu2.2`
-- `util-linux=2.41.3-3ubuntu2.2`
-- `uuid-dev:amd64=2.41.3-3ubuntu2.2`
+- `bsdutils=1:2.41.3-3ubuntu2.4`
+- `libblkid1:amd64=2.41.3-3ubuntu2.4`
+- `libmount1:amd64=2.41.3-3ubuntu2.4`
+- `libsmartcols1:amd64=2.41.3-3ubuntu2.4`
+- `libuuid1:amd64=2.41.3-3ubuntu2.4`
+- `login=1:4.16.0-2+really2.41.3-3ubuntu2.4`
+- `mount=2.41.3-3ubuntu2.4`
+- `util-linux=2.41.3-3ubuntu2.4`
+- `uuid-dev:amd64=2.41.3-3ubuntu2.4`
 
 Licenses: (parsed from: `/usr/share/doc/bsdutils/copyright`, `/usr/share/doc/libblkid1/copyright`, `/usr/share/doc/libmount1/copyright`, `/usr/share/doc/libsmartcols1/copyright`, `/usr/share/doc/libuuid1/copyright`, `/usr/share/doc/login/copyright`, `/usr/share/doc/mount/copyright`, `/usr/share/doc/util-linux/copyright`, `/usr/share/doc/uuid-dev/copyright`)
 
@@ -14136,9 +14324,14 @@ Licenses: (parsed from: `/usr/share/doc/bsdutils/copyright`, `/usr/share/doc/lib
 - `LGPL-3+`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris util-linux=2.41.3-3ubuntu2.4
+'http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.41.3.orig.tar.xz' util-linux_2.41.3.orig.tar.xz 9467224 SHA512:3d299f0e05a4c982a04dbcbaaeff1222152feedf51c56c5dbdeb75999c68269d652a994f5cdf4c1ee42bb7b28475dd0792192c299fd9bc3b45198c5b153dad00
+'http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.41.3-3ubuntu2.4.debian.tar.xz' util-linux_2.41.3-3ubuntu2.4.debian.tar.xz 127660 SHA512:3bba81dbddec07827811aff5236a69b8aa3ce57ce0cb1c3c4816b181c617ba1cfb23f97e67e9dce3ce7a8824705f4a6ac88edbaa1eb9f76ab1e235bc8d5da642
+'http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.41.3-3ubuntu2.4.dsc' util-linux_2.41.3-3ubuntu2.4.dsc 5488 SHA512:18b6658cf08249af947764de7fa95aa5d194a07477cfd77dff4b543b6ab6b5eefcafce259f8387cdf4051d6ee4bb3e606306b407dcac4f2dbaac387dcdd7c2ef
+```
 
 ### `dpkg` source package: `vtk9=9.5.2+dfsg4-3ubuntu1`
 
@@ -14663,6 +14856,27 @@ $ apt-get source -qq --print-uris yaml-cpp=0.8.0+dfsg-9
 'http://archive.ubuntu.com/ubuntu/pool/main/y/yaml-cpp/yaml-cpp_0.8.0%2bdfsg-9.dsc' yaml-cpp_0.8.0+dfsg-9.dsc 2081 SHA256:5c6317cd044f0ad57be89506f5615eee84b23d1cb256a7c1c7eb3f5a4e44d72b
 'http://archive.ubuntu.com/ubuntu/pool/main/y/yaml-cpp/yaml-cpp_0.8.0%2bdfsg.orig.tar.xz' yaml-cpp_0.8.0+dfsg.orig.tar.xz 106072 SHA256:32c85a5f36633a9005b20261b35fccb0d8ec69e9ef16c67de7d5d007944e3709
 'http://archive.ubuntu.com/ubuntu/pool/main/y/yaml-cpp/yaml-cpp_0.8.0%2bdfsg-9.debian.tar.xz' yaml-cpp_0.8.0+dfsg-9.debian.tar.xz 14864 SHA256:75f6510b1c10761ef4996cd8171e6c6ad5fe3d05228a225cff3cfa51abfb5604
+```
+
+### `dpkg` source package: `z3=4.13.3-1build1`
+
+Binary Packages:
+
+- `libz3-4:amd64=4.13.3-1build1`
+
+Licenses: (parsed from: `/usr/share/doc/libz3-4/copyright`)
+
+- `Expat`
+- `GPL-2`
+- `GPL-2+`
+
+Source:
+
+```console
+$ apt-get source -qq --print-uris z3=4.13.3-1build1
+'http://archive.ubuntu.com/ubuntu/pool/universe/z/z3/z3_4.13.3.orig.tar.gz' z3_4.13.3.orig.tar.gz 5583533 SHA256:f59c9cf600ea57fb64ffeffbffd0f2d2b896854f339e846f48f069d23bc14ba0
+'http://archive.ubuntu.com/ubuntu/pool/universe/z/z3/z3_4.13.3-1build1.debian.tar.xz' z3_4.13.3-1build1.debian.tar.xz 10764 SHA256:00fed5b4a858fb5d79574c57000ae496ff4aaa2c5fb34b56bb34f8b75e1ac79b
+'http://archive.ubuntu.com/ubuntu/pool/universe/z/z3/z3_4.13.3-1build1.dsc' z3_4.13.3-1build1.dsc 2728 SHA256:6d727189840df6469fbddf80a8a457f2f678032a4f0b5d1ad6508a8a8467c6b1
 ```
 
 ### `dpkg` source package: `zeromq3=4.3.5-1build3`

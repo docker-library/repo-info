@@ -13179,15 +13179,9 @@ Licenses: (parsed from: `/usr/share/doc/sudo/copyright`)
 - `other`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sudo=1.9.15p5-3ubuntu5.24.04.5
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.15p5.orig.tar.gz' sudo_1.9.15p5.orig.tar.gz 5306611 SHA512:ebac69719de2fe7bd587924701bdd24149bf376a68b17ec02f69b2b96d4bb6fa5eb8260a073ec5ea046d3ac69bb5b1c0b9d61709fe6a56f1f66e40817a70b15a
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.15p5.orig.tar.gz.asc' sudo_1.9.15p5.orig.tar.gz.asc 833 SHA512:2447b8b660d8902594a9e809cd96fef8c6074223ced086c1a81453fbe509c387f48f6c2817c802c7d7f3225fcea2539a0e420a4fb120384de5535abec8d60f34
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.15p5-3ubuntu5.24.04.5.debian.tar.xz' sudo_1.9.15p5-3ubuntu5.24.04.5.debian.tar.xz 79676 SHA512:7f7f8d2783bb4fb167ec34c7713c92e8a3ac2366b7521c7f66ab45fbc9de5db2ebb89ba969fed0314307526af3bb818ceae218f8f349e838ffe1b6baf0d6d0ed
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.15p5-3ubuntu5.24.04.5.dsc' sudo_1.9.15p5-3ubuntu5.24.04.5.dsc 2763 SHA512:6a27a77b56433d4b8b376afa9a588435dc520854e8628713e8ae076274b8b4ed1d12c98971adb87c5e64953d5578c8ad365806e2c0ec826cc05b3fc0d8913561
-```
 
 ### `dpkg` source package: `superlu=6.0.1+dfsg1-1build1`
 

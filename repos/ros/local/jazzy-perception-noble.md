@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:813780c34a2d2fa61047c2e186f5e5a5a22817c94c4c123b1ecb98c696487c65`
-- Created: `2026-12-16T04:48:05.391022528Z`
-- Virtual Size: ~ 3.47 Gb  
+- Image ID: `sha256:d620b9a10bdde23cff2ae261299d572084ff3cf935f629570c9135e08d2adcb2`
+- Created: `2026-12-26T23:34:36.620979335Z`
+- Virtual Size: ~ 3.49 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/ros_entrypoint.sh"]`
@@ -424,13 +424,13 @@ $ apt-get source -qq --print-uris autotools-dev=20220109.1
 'http://archive.ubuntu.com/ubuntu/pool/main/a/autotools-dev/autotools-dev_20220109.1.tar.xz' autotools-dev_20220109.1.tar.xz 87340 SHA512:5427cc6897685355018db547ec39fd6bcc0ecbd73ba25869fb841f3503c1753af9a323d963a2b3150ef40ff07486f39377acdec878b2c054c1fa51de9afe01bb
 ```
 
-### `dpkg` source package: `avahi=0.8-13ubuntu6.2`
+### `dpkg` source package: `avahi=0.8-13ubuntu6.3`
 
 Binary Packages:
 
-- `libavahi-client3:amd64=0.8-13ubuntu6.2`
-- `libavahi-common-data:amd64=0.8-13ubuntu6.2`
-- `libavahi-common3:amd64=0.8-13ubuntu6.2`
+- `libavahi-client3:amd64=0.8-13ubuntu6.3`
+- `libavahi-common-data:amd64=0.8-13ubuntu6.3`
+- `libavahi-common3:amd64=0.8-13ubuntu6.3`
 
 Licenses: (parsed from: `/usr/share/doc/libavahi-client3/copyright`, `/usr/share/doc/libavahi-common-data/copyright`, `/usr/share/doc/libavahi-common3/copyright`)
 
@@ -438,9 +438,14 @@ Licenses: (parsed from: `/usr/share/doc/libavahi-client3/copyright`, `/usr/share
 - `GPL-2`
 - `LGPL-2.1`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris avahi=0.8-13ubuntu6.3
+'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8.orig.tar.gz' avahi_0.8.orig.tar.gz 1591458 SHA512:c6ba76feb6e92f70289f94b3bf12e5f5c66c11628ce0aeb3cadfb72c13a5d1a9bd56d71bdf3072627a76cd103b9b056d9131aa49ffe11fa334c24ab3b596c7de
+'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-13ubuntu6.3.debian.tar.xz' avahi_0.8-13ubuntu6.3.debian.tar.xz 54736 SHA512:2ec16d3c08e9c80885f29270078638cbe896e873b056b292d287a919ea67d402e6d1ea0cca2f700da4a637fa147f491a4c0201801d64047e2a279e9c4612d4b9
+'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-13ubuntu6.3.dsc' avahi_0.8-13ubuntu6.3.dsc 4158 SHA512:ed26aa1028dce071bc61969d7276e7a65adf6918ed2734c61a1ea5cb9ca24ac32301b07c091ff4140f51f8c9132387f92fa016079d92e20ca35a451670e4cd99
+```
 
 ### `dpkg` source package: `base-files=13ubuntu10.5`
 
@@ -1189,14 +1194,14 @@ $ apt-get source -qq --print-uris cups=2.4.7-1.2ubuntu7.17
 'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.7-1.2ubuntu7.17.dsc' cups_2.4.7-1.2ubuntu7.17.dsc 3192 SHA512:747f287c31db744a221fc927022a48156302e586131592b28d4f47ea5289bec53aa1c4c56b8771dc23deb0719755e0e0ee3d38aac8beea91fca8206bca2b0efc
 ```
 
-### `dpkg` source package: `curl=8.5.0-2ubuntu10.16`
+### `dpkg` source package: `curl=8.5.0-2ubuntu10.17`
 
 Binary Packages:
 
-- `curl=8.5.0-2ubuntu10.16`
-- `libcurl3t64-gnutls:amd64=8.5.0-2ubuntu10.16`
-- `libcurl4-openssl-dev:amd64=8.5.0-2ubuntu10.16`
-- `libcurl4t64:amd64=8.5.0-2ubuntu10.16`
+- `curl=8.5.0-2ubuntu10.17`
+- `libcurl3t64-gnutls:amd64=8.5.0-2ubuntu10.17`
+- `libcurl4-openssl-dev:amd64=8.5.0-2ubuntu10.17`
+- `libcurl4t64:amd64=8.5.0-2ubuntu10.17`
 
 Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl3t64-gnutls/copyright`, `/usr/share/doc/libcurl4-openssl-dev/copyright`, `/usr/share/doc/libcurl4t64/copyright`)
 
@@ -1656,20 +1661,25 @@ $ apt-get source -qq --print-uris empy=3.3.4-2
 'http://archive.ubuntu.com/ubuntu/pool/universe/e/empy/empy_3.3.4-2.debian.tar.xz' empy_3.3.4-2.debian.tar.xz 10056 SHA512:f154ff0e426211b664a387f8a187aff2c5fd423f65a7e7849982a8aad4e61668e70db6ef7f581fbea0a90950b217e3e3acf265c2b4ca03fa05dd78dd135ef1f6
 ```
 
-### `dpkg` source package: `expat=2.6.1-2ubuntu0.9`
+### `dpkg` source package: `expat=2.6.1-2ubuntu0.10`
 
 Binary Packages:
 
-- `libexpat1:amd64=2.6.1-2ubuntu0.9`
-- `libexpat1-dev:amd64=2.6.1-2ubuntu0.9`
+- `libexpat1:amd64=2.6.1-2ubuntu0.10`
+- `libexpat1-dev:amd64=2.6.1-2ubuntu0.10`
 
 Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`, `/usr/share/doc/libexpat1-dev/copyright`)
 
 - `MIT`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris expat=2.6.1-2ubuntu0.10
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.6.1.orig.tar.gz' expat_2.6.1.orig.tar.gz 8414649 SHA512:cf6c64fc0ca55dd172ca8a6ca10d1fb2c915d0f941b0068f42cb90488022dea73e04119c49a1bd4ab9a5d425ddc132ae5f22260ff6d2e25204637a1169e7bd4f
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.6.1-2ubuntu0.10.debian.tar.xz' expat_2.6.1-2ubuntu0.10.debian.tar.xz 102328 SHA512:a681bee2e48321a25c827415a1acdba5738063a97dd4b29907d191619d5b72b13109c7d618f6350b91429c1da58f5f149cf5694f29e250d69c7558025b6f9931
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.6.1-2ubuntu0.10.dsc' expat_2.6.1-2ubuntu0.10.dsc 2086 SHA512:5ac10e1f7bce39477cb841a06b435f469b33260f809a2c4b0d922e9b539f1b7373ede4b2eae03125a4b854e1bf13d82f3ad28c34861405a1fa2ea16f187d0f45
+```
 
 ### `dpkg` source package: `ffmpeg=7:6.1.1-3ubuntu5`
 
@@ -2271,12 +2281,12 @@ $ apt-get source -qq --print-uris gdcm=3.0.22-2.1ubuntu1
 'http://archive.ubuntu.com/ubuntu/pool/universe/g/gdcm/gdcm_3.0.22-2.1ubuntu1.debian.tar.xz' gdcm_3.0.22-2.1ubuntu1.debian.tar.xz 279088 SHA512:ddc7862329f5bd4baf0b92d8b18fea3d9e3477ebc6780aad039c45a789a8189409a730b133e69ed6d6144b47cad639a35ed01cab707d540d8495b497d694647c
 ```
 
-### `dpkg` source package: `gdk-pixbuf=2.42.10+dfsg-3ubuntu3.3`
+### `dpkg` source package: `gdk-pixbuf=2.42.10+dfsg-3ubuntu3.4`
 
 Binary Packages:
 
-- `libgdk-pixbuf-2.0-0:amd64=2.42.10+dfsg-3ubuntu3.3`
-- `libgdk-pixbuf2.0-common=2.42.10+dfsg-3ubuntu3.3`
+- `libgdk-pixbuf-2.0-0:amd64=2.42.10+dfsg-3ubuntu3.4`
+- `libgdk-pixbuf2.0-common=2.42.10+dfsg-3ubuntu3.4`
 
 Licenses: (parsed from: `/usr/share/doc/libgdk-pixbuf-2.0-0/copyright`, `/usr/share/doc/libgdk-pixbuf2.0-common/copyright`)
 
@@ -2288,9 +2298,14 @@ Licenses: (parsed from: `/usr/share/doc/libgdk-pixbuf-2.0-0/copyright`, `/usr/sh
 - `LGPL-2.1`
 - `LGPL-2.1+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris gdk-pixbuf=2.42.10+dfsg-3ubuntu3.4
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gdk-pixbuf/gdk-pixbuf_2.42.10%2bdfsg.orig.tar.xz' gdk-pixbuf_2.42.10+dfsg.orig.tar.xz 6439240 SHA512:34f8d7d44d12308c57bd9622efdb7344bad5a89bad7043b40d4d1cab4112ff505ebb9df98d788068ddd2e44cee193e7bcb4f1d56f0432cc859075425652a06fc
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gdk-pixbuf/gdk-pixbuf_2.42.10%2bdfsg-3ubuntu3.4.debian.tar.xz' gdk-pixbuf_2.42.10+dfsg-3ubuntu3.4.debian.tar.xz 30160 SHA512:c64593cbdc170fe65c724d6a705a0c20fe6422f14946de5b3eca902a9e41621482731c322603f2b7cf1a0802c045f98cf9858dd14da8a40e6eaf6efc985f4513
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gdk-pixbuf/gdk-pixbuf_2.42.10%2bdfsg-3ubuntu3.4.dsc' gdk-pixbuf_2.42.10+dfsg-3ubuntu3.4.dsc 3187 SHA512:9314ad6dbfe4b95f88bfbab2a482f605e7fff25c6ce21c2b270ecdd7ccc61a2bab06cca800e6cbb875bd05d1f590f962c596a1f6ab1a2776f4d9c8ab014bc277
+```
 
 ### `dpkg` source package: `geos=3.12.1-3build1`
 
@@ -2467,14 +2482,14 @@ $ apt-get source -qq --print-uris glib2.0=2.80.0-6ubuntu3.10
 'http://archive.ubuntu.com/ubuntu/pool/main/g/glib2.0/glib2.0_2.80.0-6ubuntu3.10.dsc' glib2.0_2.80.0-6ubuntu3.10.dsc 4080 SHA512:95e6a37b24d48bc66070a8d8b29be544677ef43593ac8ca92dc8a77f1faa9d4fc6be957d7af1a8c15b381157290a441ccff7ccaabed217d0033985e2511c5922
 ```
 
-### `dpkg` source package: `glibc=2.39-0ubuntu8.13`
+### `dpkg` source package: `glibc=2.39-0ubuntu8.14`
 
 Binary Packages:
 
-- `libc-bin=2.39-0ubuntu8.13`
-- `libc-dev-bin=2.39-0ubuntu8.13`
-- `libc6:amd64=2.39-0ubuntu8.13`
-- `libc6-dev:amd64=2.39-0ubuntu8.13`
+- `libc-bin=2.39-0ubuntu8.14`
+- `libc-dev-bin=2.39-0ubuntu8.14`
+- `libc6:amd64=2.39-0ubuntu8.14`
+- `libc6-dev:amd64=2.39-0ubuntu8.14`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc-dev-bin/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/libc6-dev/copyright`)
 
@@ -2482,9 +2497,15 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `GPL-2`
 - `LGPL-2.1`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris glibc=2.39-0ubuntu8.14
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39.orig.tar.xz' glibc_2.39.orig.tar.xz 18520988 SHA512:818f58172a52815b4338ea9f2a69ecaa3335492b9f8f64cbf8afb24c0d737982341968ecd79631cae3d3074ab0ae4bc6056fc4ba3ffe790849dc374835cd57e2
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39.orig.tar.xz.asc' glibc_2.39.orig.tar.xz.asc 833 SHA512:5c054af523bbf5c2453363c023eadd1a75b6a5ff55c739011030115d3b117dbfc7d80cc74fbf157ea74a8d24aa14ff560c675374f875ec5c1ed3030e26a5ee07
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39-0ubuntu8.14.debian.tar.xz' glibc_2.39-0ubuntu8.14.debian.tar.xz 524016 SHA512:b1ad275115fc676dd2f78e05c9b075607fb9f752fa31cba5a6c75a9931dc2ca7ad00e55bf15c10c746d70b39888363fc88928a48c994ffd01c1e6126c495cf08
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39-0ubuntu8.14.dsc' glibc_2.39-0ubuntu8.14.dsc 9391 SHA512:08c9342ebe86660ea3fe4e78f483771722e68884d3a4c38f75a13ff7fc9fff32f750cc151c02fde6945b077eff61dbf1193198a45523fa5a30143b12e1697dfb
+```
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-2ubuntu6.1`
 
@@ -2683,11 +2704,11 @@ $ apt-get source -qq --print-uris grep=3.11-4build1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/grep/grep_3.11-4build1.debian.tar.xz' grep_3.11-4build1.debian.tar.xz 20584 SHA512:212c903c240071dda1d8e966991908730af26746558078262aa32b6b0683487cb510d9b9a2c40cafb31024e78e2c74d17eb5681e329aa142b0921b88cacef7eb
 ```
 
-### `dpkg` source package: `gst-plugins-base1.0=1.24.2-1ubuntu0.8`
+### `dpkg` source package: `gst-plugins-base1.0=1.24.2-1ubuntu0.9`
 
 Binary Packages:
 
-- `libgstreamer-plugins-base1.0-0:amd64=1.24.2-1ubuntu0.8`
+- `libgstreamer-plugins-base1.0-0:amd64=1.24.2-1ubuntu0.9`
 
 Licenses: (parsed from: `/usr/share/doc/libgstreamer-plugins-base1.0-0/copyright`)
 
@@ -2698,15 +2719,21 @@ Licenses: (parsed from: `/usr/share/doc/libgstreamer-plugins-base1.0-0/copyright
 - `LGPL-2+`
 - `MIT/X11 (BSD like) LGPL-2+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris gst-plugins-base1.0=1.24.2-1ubuntu0.9
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.24.2.orig.tar.xz' gst-plugins-base1.0_1.24.2.orig.tar.xz 2421032 SHA512:8b4ffbbf427859c4d8ba889034b00ea8314e4357645c788f6b52d65a512ce76fa1840f2a4fd562d92b213ad9dc9636db44de289bc56600ae19bce39e156b1579
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.24.2.orig.tar.xz.asc' gst-plugins-base1.0_1.24.2.orig.tar.xz.asc 833 SHA512:996a9c50facd6d6b4e9496874320fcb1aa374b0ec0a14b9945238b7e233f933856f3b91cc332da2f1e246c870f51373b3d1b9de455bd3d70e51b5a32be429f70
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.24.2-1ubuntu0.9.debian.tar.xz' gst-plugins-base1.0_1.24.2-1ubuntu0.9.debian.tar.xz 74628 SHA512:089a53442361a5e2dfa16831c329582c1aa02358100ea94859f4e9f706f32ab2c2e2f392a66a68ff4107dc2a5685be01259603e52b097db3ae279fef491596dc
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.24.2-1ubuntu0.9.dsc' gst-plugins-base1.0_1.24.2-1ubuntu0.9.dsc 4142 SHA512:23eefd7d3b5de7d96ac1274e8bbd95117e34b9e0967e803fe477b247bf7ca25d8456163433e711c0414125d2833b024ff813a14c97081e7bb877eab31480093c
+```
 
-### `dpkg` source package: `gstreamer1.0=1.24.2-1ubuntu0.2`
+### `dpkg` source package: `gstreamer1.0=1.24.2-1ubuntu0.3`
 
 Binary Packages:
 
-- `libgstreamer1.0-0:amd64=1.24.2-1ubuntu0.2`
+- `libgstreamer1.0-0:amd64=1.24.2-1ubuntu0.3`
 
 Licenses: (parsed from: `/usr/share/doc/libgstreamer1.0-0/copyright`)
 
@@ -2716,9 +2743,15 @@ Licenses: (parsed from: `/usr/share/doc/libgstreamer1.0-0/copyright`)
 - `LGPL-2+`
 - `LGPL-2.1+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris gstreamer1.0=1.24.2-1ubuntu0.3
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.24.2.orig.tar.xz' gstreamer1.0_1.24.2.orig.tar.xz 1850672 SHA512:8d7b3e129025d66b0c3938fcb51574c378f5104cf44d1c827795f25687efc98e85bc0dac76bd8e8c4adf6434457495816a8a91a04734269722dcf7c2ed67f88b
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.24.2.orig.tar.xz.asc' gstreamer1.0_1.24.2.orig.tar.xz.asc 833 SHA512:191caa06febb372a402adbfd3b1e52cc702a6c98cff1de2a47aa96edeed197a46a5fc1f14fbd43791c67bb9336dd89f45b38f7e31781464d564609bd3f5a87ff
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.24.2-1ubuntu0.3.debian.tar.xz' gstreamer1.0_1.24.2-1ubuntu0.3.debian.tar.xz 55636 SHA512:2ff90199fe29ca02dbcd4aa6c5862d641419e03c68ff54a2bf89ba98781ee9459dc51e848271e111547d4e7b39230646a334e374047db4108a3600d0ef965c11
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.24.2-1ubuntu0.3.dsc' gstreamer1.0_1.24.2-1ubuntu0.3.dsc 3190 SHA512:87e3e06d10ea538cf4081b6011768de9307d58898816614945da60557a702520aa1b81e70aac59cdbbd52e15c41f57f3ce3bbcc66da3e900a07f77ea08c5dfa2
+```
 
 ### `dpkg` source package: `gtk+3.0=3.24.41-4ubuntu1.3`
 
@@ -3290,22 +3323,27 @@ $ apt-get source -qq --print-uris kmod=31+20240202-2ubuntu7.2
 'http://archive.ubuntu.com/ubuntu/pool/main/k/kmod/kmod_31%2b20240202-2ubuntu7.2.dsc' kmod_31+20240202-2ubuntu7.2.dsc 2288 SHA512:b9330c384f8f6c0e43145f216d7603c37a6775b3808691e7e211f59c4648c2ccc610df5c10bf59e2e9dc3e65c3b73a965e0a6e0aa8e62b0e720d6f935ffb7610
 ```
 
-### `dpkg` source package: `krb5=1.20.1-6ubuntu2.12`
+### `dpkg` source package: `krb5=1.20.1-6ubuntu2.13`
 
 Binary Packages:
 
-- `libgssapi-krb5-2:amd64=1.20.1-6ubuntu2.12`
-- `libk5crypto3:amd64=1.20.1-6ubuntu2.12`
-- `libkrb5-3:amd64=1.20.1-6ubuntu2.12`
-- `libkrb5support0:amd64=1.20.1-6ubuntu2.12`
+- `libgssapi-krb5-2:amd64=1.20.1-6ubuntu2.13`
+- `libk5crypto3:amd64=1.20.1-6ubuntu2.13`
+- `libkrb5-3:amd64=1.20.1-6ubuntu2.13`
+- `libkrb5support0:amd64=1.20.1-6ubuntu2.13`
 
 Licenses: (parsed from: `/usr/share/doc/libgssapi-krb5-2/copyright`, `/usr/share/doc/libk5crypto3/copyright`, `/usr/share/doc/libkrb5-3/copyright`, `/usr/share/doc/libkrb5support0/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris krb5=1.20.1-6ubuntu2.13
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1.orig.tar.gz' krb5_1.20.1.orig.tar.gz 8661660 SHA512:6f57479f13f107cd84f30de5c758eb6b9fc59171329c13e5da6073b806755f8d163eb7bd84767ea861ad6458ea0c9eeb00ee044d3bcad01ef136e9888564b6a2
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1-6ubuntu2.13.debian.tar.xz' krb5_1.20.1-6ubuntu2.13.debian.tar.xz 154428 SHA512:8360329ad97a509481bc35ffd8077eeaf7286d2c1a86c303f8ad05034c01d9c1291f311c4d35c1292b08d1b15b93832a21262f833a65bc49e69fd65f11369fbe
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1-6ubuntu2.13.dsc' krb5_1.20.1-6ubuntu2.13.dsc 3887 SHA512:ade6b00bcde76fde2d797129e29ab3f8fc402166c96b277df51969d55d3c23e5d18db8b13499e70271dc02d64ba331c8b674dd5965f38c66660a35167da7358e
+```
 
 ### `dpkg` source package: `lame=3.100-6build1`
 
@@ -3770,11 +3808,11 @@ $ apt-get source -qq --print-uris libepoxy=1.5.10-1build1
 'http://archive.ubuntu.com/ubuntu/pool/main/libe/libepoxy/libepoxy_1.5.10-1build1.debian.tar.xz' libepoxy_1.5.10-1build1.debian.tar.xz 17596 SHA512:2e5035f86fb009318551c864338c79a31eedd76f330f63da065fb99ac24e82de8bf428e311f36fab0965f4e2e9a66d9a16947b39a3c0bdc065754c22889835ac
 ```
 
-### `dpkg` source package: `liberror-perl=0.17029-2`
+### `dpkg` source package: `liberror-perl=0.17029-2ubuntu0.1`
 
 Binary Packages:
 
-- `liberror-perl=0.17029-2`
+- `liberror-perl=0.17029-2ubuntu0.1`
 
 Licenses: (parsed from: `/usr/share/doc/liberror-perl/copyright`)
 
@@ -3786,10 +3824,10 @@ Licenses: (parsed from: `/usr/share/doc/liberror-perl/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris liberror-perl=0.17029-2
-'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17029-2.dsc' liberror-perl_0.17029-2.dsc 2085 SHA512:9b469f24ebdd65c5aacfa41b7099cb1fec5214d98e6e0d793d55a56bc0f0edae8f2ad3c0e09f44558249ff5456f05704c213d7e84661e0e4d774e644d3fd405a
+$ apt-get source -qq --print-uris liberror-perl=0.17029-2ubuntu0.1
 'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17029.orig.tar.gz' liberror-perl_0.17029.orig.tar.gz 33304 SHA512:266ba1feff897c1d162e69a83e595cb40da9a6e1d8b10cc5531626eff392c6da94be03ba722c74827fc2ea0d9d1c1e62e824d9021e098b700db65dd0b3acbd0a
-'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17029-2.debian.tar.xz' liberror-perl_0.17029-2.debian.tar.xz 4608 SHA512:beb596444319797a60470e98c14e8e736fd5be9c307ba5482fe96bf77c1382603b1f2a58d68406ecbf2bc5469cab4654645f5469cf059336fef24605b235cb61
+'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17029-2ubuntu0.1.debian.tar.xz' liberror-perl_0.17029-2ubuntu0.1.debian.tar.xz 5748 SHA512:9d9300333a82522560387554607bda18b2850c4ec8ea561ac0106480ec10f842f7cfa55e91d2d894b79873bbc6b82b6242779ef4b39c0223c12ef549e0398d5a
+'http://archive.ubuntu.com/ubuntu/pool/main/libe/liberror-perl/liberror-perl_0.17029-2ubuntu0.1.dsc' liberror-perl_0.17029-2ubuntu0.1.dsc 2229 SHA512:c1e473bc08dec8eeeec61b434d66bbac88eb28ec8e00a40c1afddf134fcad43c23e8558e7246190f538da8a7a12cc3f341b783e3304dde17efc22d2b56d82c8f
 ```
 
 ### `dpkg` source package: `libevdev=1.13.1+dfsg-1build1`
@@ -3970,11 +4008,11 @@ $ apt-get source -qq --print-uris libgcrypt20=1.10.3-2ubuntu0.2
 'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgcrypt20/libgcrypt20_1.10.3-2ubuntu0.2.dsc' libgcrypt20_1.10.3-2ubuntu0.2.dsc 2914 SHA512:5cda08cc099cb35d39dc4417692d9933a5f374ced0748a8feb4b8587b1a6e4fe65a0e031c228b1e1a27f970fd90b439e7254335595a0675864687dc8510448e4
 ```
 
-### `dpkg` source package: `libgd2=2.3.3-9ubuntu5`
+### `dpkg` source package: `libgd2=2.3.3-9ubuntu5.1`
 
 Binary Packages:
 
-- `libgd3:amd64=2.3.3-9ubuntu5`
+- `libgd3:amd64=2.3.3-9ubuntu5.1`
 
 Licenses: (parsed from: `/usr/share/doc/libgd3/copyright`)
 
@@ -3993,10 +4031,10 @@ Licenses: (parsed from: `/usr/share/doc/libgd3/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libgd2=2.3.3-9ubuntu5
-'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3-9ubuntu5.dsc' libgd2_2.3.3-9ubuntu5.dsc 2334 SHA512:cf29bfc14a0cec8d4a5294f177e72c6ec839318328477e47d2c5204b1ace4f47a11c63080643816ec58a7e2675af7798db16753bbfd8aadd14b314ee32c4b0c8
+$ apt-get source -qq --print-uris libgd2=2.3.3-9ubuntu5.1
 'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3.orig.tar.gz' libgd2_2.3.3.orig.tar.gz 3593182 SHA512:170699c03386a231d2de20868f34405aafda4c03ee69f5590e32d8400e371b73f6f01bda0fd03f1c0c62ac5fee9562b5e6d097a361c809a895dc508a438ded36
-'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3-9ubuntu5.debian.tar.xz' libgd2_2.3.3-9ubuntu5.debian.tar.xz 32756 SHA512:3312c42a317e05ef8e12d523145ca15ac4f1c651e9663ce58ea8abf85a788f66894a636ba4c01e5cb5c8a97efefa053150b830852c7373c357b9b15b6bc0267e
+'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3-9ubuntu5.1.debian.tar.xz' libgd2_2.3.3-9ubuntu5.1.debian.tar.xz 33296 SHA512:95ff71252027dc075eff3616282d24f07e64e05f49cbae6bb133b5859c2eb50f60e042e05b0b62615b55230379aa20f60ed22a32f761e2ac19d8afa51a9d4ee6
+'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgd2/libgd2_2.3.3-9ubuntu5.1.dsc' libgd2_2.3.3-9ubuntu5.1.dsc 2342 SHA512:fec40c40f40ab61fe3001b6985c45a6052095e90b257466fe11236af659e9fefbea55e2d2132b4e1f3c89a8bf9615eca552a13cf41c3d1c27d87ba510f1211cc
 ```
 
 ### `dpkg` source package: `libgeotiff=1.7.1-5build1`
@@ -4218,13 +4256,13 @@ $ apt-get source -qq --print-uris libhdf4=4.2.16-4build1
 'http://archive.ubuntu.com/ubuntu/pool/universe/libh/libhdf4/libhdf4_4.2.16-4build1.debian.tar.xz' libhdf4_4.2.16-4build1.debian.tar.xz 44228 SHA512:6178b5c837b18ed4fc02d71b0a59dfb3c40172d2aedd4b60f586cb474b795a120e4172775ba48a94294eb1be8230e8a394ff2757797ad7c1503d66882012a1ab
 ```
 
-### `dpkg` source package: `libheif=1.17.6-1ubuntu4.11`
+### `dpkg` source package: `libheif=1.17.6-1ubuntu4.12`
 
 Binary Packages:
 
-- `libheif-dev:amd64=1.17.6-1ubuntu4.11`
-- `libheif-plugin-aomdec:amd64=1.17.6-1ubuntu4.11`
-- `libheif1:amd64=1.17.6-1ubuntu4.11`
+- `libheif-dev:amd64=1.17.6-1ubuntu4.12`
+- `libheif-plugin-aomdec:amd64=1.17.6-1ubuntu4.12`
+- `libheif1:amd64=1.17.6-1ubuntu4.12`
 
 Licenses: (parsed from: `/usr/share/doc/libheif-dev/copyright`, `/usr/share/doc/libheif-plugin-aomdec/copyright`, `/usr/share/doc/libheif1/copyright`)
 
@@ -4237,9 +4275,14 @@ Licenses: (parsed from: `/usr/share/doc/libheif-dev/copyright`, `/usr/share/doc/
 - `LGPL-3+`
 - `MIT`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris libheif=1.17.6-1ubuntu4.12
+'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.17.6.orig.tar.gz' libheif_1.17.6.orig.tar.gz 1433302 SHA512:47d93df4f584979cea26af74cd8543b13398356b5fd46b1b378f7738cee471e80b7e117f6ce307674a549182f5ce22a577c6e79a6e72fe166421efc4be04687a
+'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.17.6-1ubuntu4.12.debian.tar.xz' libheif_1.17.6-1ubuntu4.12.debian.tar.xz 45888 SHA512:10e32f56372f6a5b18c933aa9d4461404c11e8f24574fe9f5de8f03b3bb844c281cfe80a7040c6cac654c9a0a53d452da34c0fda294e8faf1415093d6c8be64d
+'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.17.6-1ubuntu4.12.dsc' libheif_1.17.6-1ubuntu4.12.dsc 3528 SHA512:0709dcc89b259311cbeb7772289f872f63b2de681e7b7a4a35a6e28d2f23d6e1e1dccbdbab13f5aed3dc34943fc6d521f29b24db8e115a869e5d7103acf496ad
+```
 
 ### `dpkg` source package: `libice=2:1.0.10-1build3`
 
@@ -5948,11 +5991,11 @@ $ apt-get source -qq --print-uris libzstd=1.5.5+dfsg2-2ubuntu0.1
 'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.5%2bdfsg2-2ubuntu0.1.dsc' libzstd_1.5.5+dfsg2-2ubuntu0.1.dsc 2490 SHA512:5b3c8b731c91baf8e875f1ebcb46f68c043f0ed2d76812a49b9a072f3affaf34353772a83e57a5c8e1e219c05118a6e046a4af3700f7ef6e98250669ed276889
 ```
 
-### `dpkg` source package: `linux=6.8.0-155.155`
+### `dpkg` source package: `linux=6.8.0-163.163`
 
 Binary Packages:
 
-- `linux-libc-dev:amd64=6.8.0-155.155`
+- `linux-libc-dev:amd64=6.8.0-163.163`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
@@ -5961,10 +6004,10 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris linux=6.8.0-155.155
-'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0.orig.tar.gz' linux_6.8.0.orig.tar.gz 230060117 SHA512:296f93b24e1f7d116377ba8ccd0d8a977e82248ef469586e52db496190092572e90bc05704760424d215261fcbf62e7240819dffd0976b0f6407361e1eac380c
-'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.diff.gz' linux_6.8.0-155.155.diff.gz 12587903 SHA512:609280096976c13a4879de104bbfee393b52440907b7c315a48254ea03207c36d94f008e0e45ab4973afcf4b37c2097e7b189a059b1410fa71f4076c4c8e1b93
-'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.dsc' linux_6.8.0-155.155.dsc 9351 SHA512:fa7688cdb5feb6f243286b0026ca1385e9e7275977bb9f5d573539357a9561433429bbe7b36b6f54b360e329fd58d228f8058155a4d9d3ed6a82f7aab26f9758
+$ apt-get source -qq --print-uris linux=6.8.0-163.163
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0.orig.tar.gz' linux_6.8.0.orig.tar.gz 230060117 SHA512:296f93b24e1f7d116377ba8ccd0d8a977e82248ef469586e52db496190092572e90bc05704760424d215261fcbf62e7240819dffd0976b0f6407361e1eac380c
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-163.163.diff.gz' linux_6.8.0-163.163.diff.gz 14325810 SHA512:8f2f32f011ab040169d9857b094ce302a8a925dea8bb8bfd53fa7f93c3b0dbb105bccbd8cdcc9236678f1de6d11f430a9b476f633a2554d783a41553961dea6f
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-163.163.dsc' linux_6.8.0-163.163.dsc 9351 SHA512:531e6adc7658fc3e365fb37a72fca66aea0e1a3b32c8a7742748d5e39b43dfcde5f97e11cf5afc8f291426e40f45b40a43d33e8ca5fe4a3fa2a046431e6ab984
 ```
 
 ### `dpkg` source package: `llvm-toolchain-15=1:15.0.7-14build3`
@@ -7560,14 +7603,14 @@ $ apt-get source -qq --print-uris pcsc-lite=2.0.3-1build1
 'http://archive.ubuntu.com/ubuntu/pool/main/p/pcsc-lite/pcsc-lite_2.0.3-1build1.debian.tar.xz' pcsc-lite_2.0.3-1build1.debian.tar.xz 19716 SHA512:8ead55e502b97b5375822bf1ba568c26f0cbb506bc9604d1c7406b96e4ece2271e4b699ff1b0c28b996ca217bd804de790be5c60a0b2d9372bc263dc3a2f801d
 ```
 
-### `dpkg` source package: `perl=5.38.2-3.2ubuntu0.7`
+### `dpkg` source package: `perl=5.38.2-3.2ubuntu0.9`
 
 Binary Packages:
 
-- `libperl5.38t64:amd64=5.38.2-3.2ubuntu0.7`
-- `perl=5.38.2-3.2ubuntu0.7`
-- `perl-base=5.38.2-3.2ubuntu0.7`
-- `perl-modules-5.38=5.38.2-3.2ubuntu0.7`
+- `libperl5.38t64:amd64=5.38.2-3.2ubuntu0.9`
+- `perl=5.38.2-3.2ubuntu0.9`
+- `perl-base=5.38.2-3.2ubuntu0.9`
+- `perl-modules-5.38=5.38.2-3.2ubuntu0.9`
 
 Licenses: (parsed from: `/usr/share/doc/libperl5.38t64/copyright`, `/usr/share/doc/perl/copyright`, `/usr/share/doc/perl-base/copyright`, `/usr/share/doc/perl-modules-5.38/copyright`)
 
@@ -7597,9 +7640,15 @@ Licenses: (parsed from: `/usr/share/doc/libperl5.38t64/copyright`, `/usr/share/d
 - `Unicode`
 - `ZLIB`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris perl=5.38.2-3.2ubuntu0.9
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2.orig-regen-configure.tar.xz' perl_5.38.2.orig-regen-configure.tar.xz 418808 SHA512:c4ea40ce9eda247c2ced678a75bdbd8bc292baee5ec3490cb00b1947277e1e0e9e5160d108676380efff13d4f1304f0c8d4eaa2c7e66e543ecd57e513075cb8c
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2.orig.tar.xz' perl_5.38.2.orig.tar.xz 13679524 SHA512:0ca51e447c7a18639627c281a1c7ae6662c773745ea3c86bede46336d5514ecc97ded2c61166e1ac15635581489dc596368907aa3a775b34db225b76d7402d10
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2-3.2ubuntu0.9.debian.tar.xz' perl_5.38.2-3.2ubuntu0.9.debian.tar.xz 196840 SHA512:0d3edae0eb1a96e156e9594aaf6787278a038c971fe6ede2bb45b6e65659e44b1087467643bd0d71d7d412691fd49e1359abec0115c4d870a6aac563402012dd
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2-3.2ubuntu0.9.dsc' perl_5.38.2-3.2ubuntu0.9.dsc 3036 SHA512:c0ba0c428c892f8e6e623657367e9b3734d9b54aa9e734660e37ef978f9dbbce9e07df6770a70fbeaa874e67718b0ae8aa9b1993be99d22a017b94955daae3a6
+```
 
 ### `dpkg` source package: `pinentry=1.2.1-3ubuntu5`
 
@@ -8818,17 +8867,17 @@ If source is available (seen below), check the contents of `debian/copyright` wi
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `python3.12=3.12.3-1ubuntu0.18`
+### `dpkg` source package: `python3.12=3.12.3-1ubuntu0.19`
 
 Binary Packages:
 
-- `libpython3.12-dev:amd64=3.12.3-1ubuntu0.18`
-- `libpython3.12-minimal:amd64=3.12.3-1ubuntu0.18`
-- `libpython3.12-stdlib:amd64=3.12.3-1ubuntu0.18`
-- `libpython3.12t64:amd64=3.12.3-1ubuntu0.18`
-- `python3.12=3.12.3-1ubuntu0.18`
-- `python3.12-dev=3.12.3-1ubuntu0.18`
-- `python3.12-minimal=3.12.3-1ubuntu0.18`
+- `libpython3.12-dev:amd64=3.12.3-1ubuntu0.19`
+- `libpython3.12-minimal:amd64=3.12.3-1ubuntu0.19`
+- `libpython3.12-stdlib:amd64=3.12.3-1ubuntu0.19`
+- `libpython3.12t64:amd64=3.12.3-1ubuntu0.19`
+- `python3.12=3.12.3-1ubuntu0.19`
+- `python3.12-dev=3.12.3-1ubuntu0.19`
+- `python3.12-minimal=3.12.3-1ubuntu0.19`
 
 Licenses: (parsed from: `/usr/share/doc/libpython3.12-dev/copyright`, `/usr/share/doc/libpython3.12-minimal/copyright`, `/usr/share/doc/libpython3.12-stdlib/copyright`, `/usr/share/doc/libpython3.12t64/copyright`, `/usr/share/doc/python3.12/copyright`, `/usr/share/doc/python3.12-dev/copyright`, `/usr/share/doc/python3.12-minimal/copyright`)
 
@@ -8850,9 +8899,14 @@ Licenses: (parsed from: `/usr/share/doc/libpython3.12-dev/copyright`, `/usr/shar
 - `use in source`
 - `without`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris python3.12=3.12.3-1ubuntu0.19
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python3.12/python3.12_3.12.3.orig.tar.xz' python3.12_3.12.3.orig.tar.xz 20625068 SHA512:4a2213b108e7f1f1525baa8348e68b2a2336d925e60d0a59f0225fc470768a2c8031edafc0b8243f94dbae18afda335ee5adf2785328c2218fd64cbb439f13a4
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python3.12/python3.12_3.12.3-1ubuntu0.19.debian.tar.xz' python3.12_3.12.3-1ubuntu0.19.debian.tar.xz 354852 SHA512:01eb502925f3093f16814520e06fdc73c95039704062370937f12647bb5a9b510b701c5e2fb3c5228e78a9653c7c56387ff7fbf5f457a4e011aa8abd0fd559f4
+'http://archive.ubuntu.com/ubuntu/pool/main/p/python3.12/python3.12_3.12.3-1ubuntu0.19.dsc' python3.12_3.12.3-1ubuntu0.19.dsc 3879 SHA512:d44f62400caf9c3b66138de0be0cf9bd666f3dbb1a3be53d57c543955e9d3ef5c0ced40b45d7a64b1a9dbf2bc517eb51406a5d0e75c81f778bd793d2516e3f23
+```
 
 ### `dpkg` source package: `pyyaml=6.0.1-2build2`
 
@@ -9352,11 +9406,11 @@ $ apt-get source -qq --print-uris roct-thunk-interface=5.7.0-1build1
 'http://archive.ubuntu.com/ubuntu/pool/universe/r/roct-thunk-interface/roct-thunk-interface_5.7.0-1build1.debian.tar.xz' roct-thunk-interface_5.7.0-1build1.debian.tar.xz 5864 SHA512:e1223ac1ea2d92a76afe4cfeb17464a5ff1441312f5810b4c9fa9a453483d7506f90aadce5e43f0da5da6f4c2eed6b52b3547e9e8941da91f537a6a62bc258ed
 ```
 
-### `dpkg` source package: `ros-apt-source=1.2.0~noble`
+### `dpkg` source package: `ros-apt-source=1.3.0~noble`
 
 Binary Packages:
 
-- `ros2-apt-source=1.2.0~noble`
+- `ros2-apt-source=1.3.0~noble`
 
 Licenses: (parsed from: `/usr/share/doc/ros2-apt-source/copyright`)
 
@@ -9366,11 +9420,11 @@ Licenses: (parsed from: `/usr/share/doc/ros2-apt-source/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-action-msgs=2.0.4-1noble.20261105.051812`
+### `dpkg` source package: `ros-jazzy-action-msgs=2.0.4-1noble.20261212.051950`
 
 Binary Packages:
 
-- `ros-jazzy-action-msgs=2.0.4-1noble.20261105.051812`
+- `ros-jazzy-action-msgs=2.0.4-1noble.20261212.051950`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-action-msgs/copyright`)
 
@@ -9380,11 +9434,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-action-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-actionlib-msgs=5.3.8-1noble.20261105.054427`
+### `dpkg` source package: `ros-jazzy-actionlib-msgs=5.3.8-1noble.20261212.063525`
 
 Binary Packages:
 
-- `ros-jazzy-actionlib-msgs=5.3.8-1noble.20261105.054427`
+- `ros-jazzy-actionlib-msgs=5.3.8-1noble.20261212.063525`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-actionlib-msgs/copyright`)
 
@@ -9394,11 +9448,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-actionlib-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-auto=2.5.7-1noble.20261031.120940`
+### `dpkg` source package: `ros-jazzy-ament-cmake-auto=2.5.8-1noble.20261211.140336`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-auto=2.5.7-1noble.20261031.120940`
+- `ros-jazzy-ament-cmake-auto=2.5.8-1noble.20261211.140336`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-auto/copyright`)
 
@@ -9408,11 +9462,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-auto/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-copyright=0.17.5-1noble.20261025.230424`
+### `dpkg` source package: `ros-jazzy-ament-cmake-copyright=0.17.5-1noble.20261211.133736`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-copyright=0.17.5-1noble.20261025.230424`
+- `ros-jazzy-ament-cmake-copyright=0.17.5-1noble.20261211.133736`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-copyright/copyright`)
 
@@ -9422,11 +9476,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-copyright/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-core=2.5.7-1noble.20261024.193249`
+### `dpkg` source package: `ros-jazzy-ament-cmake-core=2.5.8-1noble.20261210.033209`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-core=2.5.7-1noble.20261024.193249`
+- `ros-jazzy-ament-cmake-core=2.5.8-1noble.20261210.033209`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-core/copyright`)
 
@@ -9436,11 +9490,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-core/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-cppcheck=0.17.5-1noble.20261025.230313`
+### `dpkg` source package: `ros-jazzy-ament-cmake-cppcheck=0.17.5-1noble.20261211.132425`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-cppcheck=0.17.5-1noble.20261025.230313`
+- `ros-jazzy-ament-cmake-cppcheck=0.17.5-1noble.20261211.132425`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-cppcheck/copyright`)
 
@@ -9450,11 +9504,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-cppcheck/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-cpplint=0.17.5-1noble.20261025.230429`
+### `dpkg` source package: `ros-jazzy-ament-cmake-cpplint=0.17.5-1noble.20261211.132107`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-cpplint=0.17.5-1noble.20261025.230429`
+- `ros-jazzy-ament-cmake-cpplint=0.17.5-1noble.20261211.132107`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-cpplint/copyright`)
 
@@ -9464,11 +9518,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-cpplint/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-export-definitions=2.5.7-1noble.20261025.200000`
+### `dpkg` source package: `ros-jazzy-ament-cmake-export-definitions=2.5.8-1noble.20261211.121532`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-export-definitions=2.5.7-1noble.20261025.200000`
+- `ros-jazzy-ament-cmake-export-definitions=2.5.8-1noble.20261211.121532`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-definitions/copyright`)
 
@@ -9478,11 +9532,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-definitions
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-export-dependencies=2.5.7-1noble.20261025.201752`
+### `dpkg` source package: `ros-jazzy-ament-cmake-export-dependencies=2.5.8-1noble.20261211.123424`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-export-dependencies=2.5.7-1noble.20261025.201752`
+- `ros-jazzy-ament-cmake-export-dependencies=2.5.8-1noble.20261211.123424`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-dependencies/copyright`)
 
@@ -9492,11 +9546,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-dependencie
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-export-include-directories=2.5.7-1noble.20261025.195958`
+### `dpkg` source package: `ros-jazzy-ament-cmake-export-include-directories=2.5.8-1noble.20261211.121625`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-export-include-directories=2.5.7-1noble.20261025.195958`
+- `ros-jazzy-ament-cmake-export-include-directories=2.5.8-1noble.20261211.121625`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-include-directories/copyright`)
 
@@ -9506,11 +9560,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-include-dir
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-export-interfaces=2.5.7-1noble.20261025.201729`
+### `dpkg` source package: `ros-jazzy-ament-cmake-export-interfaces=2.5.8-1noble.20261211.123438`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-export-interfaces=2.5.7-1noble.20261025.201729`
+- `ros-jazzy-ament-cmake-export-interfaces=2.5.8-1noble.20261211.123438`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-interfaces/copyright`)
 
@@ -9520,11 +9574,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-interfaces/
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-export-libraries=2.5.7-1noble.20261025.200044`
+### `dpkg` source package: `ros-jazzy-ament-cmake-export-libraries=2.5.8-1noble.20261211.121620`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-export-libraries=2.5.7-1noble.20261025.200044`
+- `ros-jazzy-ament-cmake-export-libraries=2.5.8-1noble.20261211.121620`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-libraries/copyright`)
 
@@ -9534,11 +9588,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-libraries/c
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-export-link-flags=2.5.7-1noble.20261025.200049`
+### `dpkg` source package: `ros-jazzy-ament-cmake-export-link-flags=2.5.8-1noble.20261211.121610`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-export-link-flags=2.5.7-1noble.20261025.200049`
+- `ros-jazzy-ament-cmake-export-link-flags=2.5.8-1noble.20261211.121610`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-link-flags/copyright`)
 
@@ -9548,11 +9602,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-link-flags/
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-export-targets=2.5.7-1noble.20261025.201824`
+### `dpkg` source package: `ros-jazzy-ament-cmake-export-targets=2.5.8-1noble.20261211.124443`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-export-targets=2.5.7-1noble.20261025.201824`
+- `ros-jazzy-ament-cmake-export-targets=2.5.8-1noble.20261211.124443`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-targets/copyright`)
 
@@ -9562,11 +9616,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-export-targets/cop
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-flake8=0.17.5-1noble.20261025.225921`
+### `dpkg` source package: `ros-jazzy-ament-cmake-flake8=0.17.5-1noble.20261211.133818`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-flake8=0.17.5-1noble.20261025.225921`
+- `ros-jazzy-ament-cmake-flake8=0.17.5-1noble.20261211.133818`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-flake8/copyright`)
 
@@ -9576,11 +9630,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-flake8/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-gen-version-h=2.5.7-1noble.20261025.200052`
+### `dpkg` source package: `ros-jazzy-ament-cmake-gen-version-h=2.5.8-1noble.20261211.121618`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-gen-version-h=2.5.7-1noble.20261025.200052`
+- `ros-jazzy-ament-cmake-gen-version-h=2.5.8-1noble.20261211.121618`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-gen-version-h/copyright`)
 
@@ -9590,11 +9644,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-gen-version-h/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-gmock=2.5.7-1noble.20261025.230715`
+### `dpkg` source package: `ros-jazzy-ament-cmake-gmock=2.5.8-1noble.20261211.133911`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-gmock=2.5.7-1noble.20261025.230715`
+- `ros-jazzy-ament-cmake-gmock=2.5.8-1noble.20261211.133911`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-gmock/copyright`)
 
@@ -9604,11 +9658,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-gmock/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-gtest=2.5.7-1noble.20261025.230436`
+### `dpkg` source package: `ros-jazzy-ament-cmake-gtest=2.5.8-1noble.20261211.132741`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-gtest=2.5.7-1noble.20261025.230436`
+- `ros-jazzy-ament-cmake-gtest=2.5.8-1noble.20261211.132741`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-gtest/copyright`)
 
@@ -9618,11 +9672,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-gtest/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-include-directories=2.5.7-1noble.20261025.200108`
+### `dpkg` source package: `ros-jazzy-ament-cmake-include-directories=2.5.8-1noble.20261211.121640`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-include-directories=2.5.7-1noble.20261025.200108`
+- `ros-jazzy-ament-cmake-include-directories=2.5.8-1noble.20261211.121640`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-include-directories/copyright`)
 
@@ -9632,11 +9686,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-include-directorie
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-libraries=2.5.7-1noble.20261025.200118`
+### `dpkg` source package: `ros-jazzy-ament-cmake-libraries=2.5.8-1noble.20261211.121223`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-libraries=2.5.7-1noble.20261025.200118`
+- `ros-jazzy-ament-cmake-libraries=2.5.8-1noble.20261211.121223`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-libraries/copyright`)
 
@@ -9646,11 +9700,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-libraries/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-lint-cmake=0.17.5-1noble.20261025.225930`
+### `dpkg` source package: `ros-jazzy-ament-cmake-lint-cmake=0.17.5-1noble.20261211.132246`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-lint-cmake=0.17.5-1noble.20261025.225930`
+- `ros-jazzy-ament-cmake-lint-cmake=0.17.5-1noble.20261211.132246`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-lint-cmake/copyright`)
 
@@ -9660,11 +9714,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-lint-cmake/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-pep257=0.17.5-1noble.20261025.225946`
+### `dpkg` source package: `ros-jazzy-ament-cmake-pep257=0.17.5-1noble.20261211.133931`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-pep257=0.17.5-1noble.20261025.225946`
+- `ros-jazzy-ament-cmake-pep257=0.17.5-1noble.20261211.133931`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-pep257/copyright`)
 
@@ -9674,11 +9728,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-pep257/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-pytest=2.5.7-1noble.20261025.230611`
+### `dpkg` source package: `ros-jazzy-ament-cmake-pytest=2.5.8-1noble.20261211.133634`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-pytest=2.5.7-1noble.20261025.230611`
+- `ros-jazzy-ament-cmake-pytest=2.5.8-1noble.20261211.133634`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-pytest/copyright`)
 
@@ -9688,11 +9742,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-pytest/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-python=2.5.7-1noble.20261025.200156`
+### `dpkg` source package: `ros-jazzy-ament-cmake-python=2.5.8-1noble.20261211.121635`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-python=2.5.7-1noble.20261025.200156`
+- `ros-jazzy-ament-cmake-python=2.5.8-1noble.20261211.121635`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-python/copyright`)
 
@@ -9702,11 +9756,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-python/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-ros=0.12.2-1noble.20261031.121514`
+### `dpkg` source package: `ros-jazzy-ament-cmake-ros=0.12.2-1noble.20261211.134156`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-ros=0.12.2-1noble.20261031.121514`
+- `ros-jazzy-ament-cmake-ros=0.12.2-1noble.20261211.134156`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-ros/copyright`)
 
@@ -9716,11 +9770,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-ros/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-target-dependencies=2.5.7-1noble.20261025.201826`
+### `dpkg` source package: `ros-jazzy-ament-cmake-target-dependencies=2.5.8-1noble.20261211.124256`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-target-dependencies=2.5.7-1noble.20261025.201826`
+- `ros-jazzy-ament-cmake-target-dependencies=2.5.8-1noble.20261211.124256`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-target-dependencies/copyright`)
 
@@ -9730,11 +9784,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-target-dependencie
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-test=2.5.7-1noble.20261025.201953`
+### `dpkg` source package: `ros-jazzy-ament-cmake-test=2.5.8-1noble.20261211.124626`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-test=2.5.7-1noble.20261025.201953`
+- `ros-jazzy-ament-cmake-test=2.5.8-1noble.20261211.124626`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-test/copyright`)
 
@@ -9744,11 +9798,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-test/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-uncrustify=0.17.5-1noble.20261031.121002`
+### `dpkg` source package: `ros-jazzy-ament-cmake-uncrustify=0.17.5-1noble.20261212.044019`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-uncrustify=0.17.5-1noble.20261031.121002`
+- `ros-jazzy-ament-cmake-uncrustify=0.17.5-1noble.20261212.044019`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-uncrustify/copyright`)
 
@@ -9758,11 +9812,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-uncrustify/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-version=2.5.7-1noble.20261025.200158`
+### `dpkg` source package: `ros-jazzy-ament-cmake-version=2.5.8-1noble.20261211.121644`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-version=2.5.7-1noble.20261025.200158`
+- `ros-jazzy-ament-cmake-version=2.5.8-1noble.20261211.121644`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-version/copyright`)
 
@@ -9772,11 +9826,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-version/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake-xmllint=0.17.5-1noble.20261025.225643`
+### `dpkg` source package: `ros-jazzy-ament-cmake-xmllint=0.17.5-1noble.20261211.133651`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake-xmllint=0.17.5-1noble.20261025.225643`
+- `ros-jazzy-ament-cmake-xmllint=0.17.5-1noble.20261211.133651`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-xmllint/copyright`)
 
@@ -9786,11 +9840,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake-xmllint/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cmake=2.5.7-1noble.20261025.225914`
+### `dpkg` source package: `ros-jazzy-ament-cmake=2.5.8-1noble.20261211.131326`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cmake=2.5.7-1noble.20261025.225914`
+- `ros-jazzy-ament-cmake=2.5.8-1noble.20261211.131326`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake/copyright`)
 
@@ -9800,11 +9854,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-copyright=0.17.5-1noble.20260410.105859`
+### `dpkg` source package: `ros-jazzy-ament-copyright=0.17.5-1noble.20261211.132552`
 
 Binary Packages:
 
-- `ros-jazzy-ament-copyright=0.17.5-1noble.20260410.105859`
+- `ros-jazzy-ament-copyright=0.17.5-1noble.20261211.132552`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-copyright/copyright`)
 
@@ -9814,11 +9868,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-copyright/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cppcheck=0.17.5-1noble.20260410.080408`
+### `dpkg` source package: `ros-jazzy-ament-cppcheck=0.17.5-1noble.20261211.121903`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cppcheck=0.17.5-1noble.20260410.080408`
+- `ros-jazzy-ament-cppcheck=0.17.5-1noble.20261211.121903`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cppcheck/copyright`)
 
@@ -9828,11 +9882,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cppcheck/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-cpplint=0.17.5-1noble.20260410.080348`
+### `dpkg` source package: `ros-jazzy-ament-cpplint=0.17.5-1noble.20261211.121906`
 
 Binary Packages:
 
-- `ros-jazzy-ament-cpplint=0.17.5-1noble.20260410.080348`
+- `ros-jazzy-ament-cpplint=0.17.5-1noble.20261211.121906`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cpplint/copyright`)
 
@@ -9843,11 +9897,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-cpplint/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-flake8=0.17.5-1noble.20260410.113507`
+### `dpkg` source package: `ros-jazzy-ament-flake8=0.17.5-1noble.20261211.132555`
 
 Binary Packages:
 
-- `ros-jazzy-ament-flake8=0.17.5-1noble.20260410.113507`
+- `ros-jazzy-ament-flake8=0.17.5-1noble.20261211.132555`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-flake8/copyright`)
 
@@ -9857,11 +9911,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-flake8/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-index-cpp=1.8.4-1noble.20261025.230122`
+### `dpkg` source package: `ros-jazzy-ament-index-cpp=1.8.4-1noble.20261211.140749`
 
 Binary Packages:
 
-- `ros-jazzy-ament-index-cpp=1.8.4-1noble.20261025.230122`
+- `ros-jazzy-ament-index-cpp=1.8.4-1noble.20261211.140749`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-index-cpp/copyright`)
 
@@ -9871,11 +9925,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-index-cpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-index-python=1.8.4-1noble.20260519.010916`
+### `dpkg` source package: `ros-jazzy-ament-index-python=1.8.4-1noble.20261211.121917`
 
 Binary Packages:
 
-- `ros-jazzy-ament-index-python=1.8.4-1noble.20260519.010916`
+- `ros-jazzy-ament-index-python=1.8.4-1noble.20261211.121917`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-index-python/copyright`)
 
@@ -9885,11 +9939,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-index-python/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-lint-auto=0.17.5-1noble.20261025.225944`
+### `dpkg` source package: `ros-jazzy-ament-lint-auto=0.17.5-1noble.20261211.133656`
 
 Binary Packages:
 
-- `ros-jazzy-ament-lint-auto=0.17.5-1noble.20261025.225944`
+- `ros-jazzy-ament-lint-auto=0.17.5-1noble.20261211.133656`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-lint-auto/copyright`)
 
@@ -9899,11 +9953,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-lint-auto/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-lint-cmake=0.17.5-1noble.20260410.080405`
+### `dpkg` source package: `ros-jazzy-ament-lint-cmake=0.17.5-1noble.20261211.121921`
 
 Binary Packages:
 
-- `ros-jazzy-ament-lint-cmake=0.17.5-1noble.20260410.080405`
+- `ros-jazzy-ament-lint-cmake=0.17.5-1noble.20261211.121921`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-lint-cmake/copyright`)
 
@@ -9913,11 +9967,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-lint-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-lint-common=0.17.5-1noble.20261031.121345`
+### `dpkg` source package: `ros-jazzy-ament-lint-common=0.17.5-1noble.20261212.045525`
 
 Binary Packages:
 
-- `ros-jazzy-ament-lint-common=0.17.5-1noble.20261031.121345`
+- `ros-jazzy-ament-lint-common=0.17.5-1noble.20261212.045525`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-lint-common/copyright`)
 
@@ -9927,11 +9981,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-lint-common/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-lint=0.17.5-1noble.20260410.080358`
+### `dpkg` source package: `ros-jazzy-ament-lint=0.17.5-1noble.20261211.121922`
 
 Binary Packages:
 
-- `ros-jazzy-ament-lint=0.17.5-1noble.20260410.080358`
+- `ros-jazzy-ament-lint=0.17.5-1noble.20261211.121922`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-lint/copyright`)
 
@@ -9955,11 +10009,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-package/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-pep257=0.17.5-1noble.20260410.113520`
+### `dpkg` source package: `ros-jazzy-ament-pep257=0.17.5-1noble.20261211.132557`
 
 Binary Packages:
 
-- `ros-jazzy-ament-pep257=0.17.5-1noble.20260410.113520`
+- `ros-jazzy-ament-pep257=0.17.5-1noble.20261211.132557`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-pep257/copyright`)
 
@@ -9970,11 +10024,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-pep257/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-uncrustify=0.17.5-1noble.20260410.080359`
+### `dpkg` source package: `ros-jazzy-ament-uncrustify=0.17.5-1noble.20261212.042024`
 
 Binary Packages:
 
-- `ros-jazzy-ament-uncrustify=0.17.5-1noble.20260410.080359`
+- `ros-jazzy-ament-uncrustify=0.17.5-1noble.20261212.042024`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-uncrustify/copyright`)
 
@@ -9984,11 +10038,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-uncrustify/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ament-xmllint=0.17.5-1noble.20260410.113521`
+### `dpkg` source package: `ros-jazzy-ament-xmllint=0.17.5-1noble.20261211.124720`
 
 Binary Packages:
 
-- `ros-jazzy-ament-xmllint=0.17.5-1noble.20260410.113521`
+- `ros-jazzy-ament-xmllint=0.17.5-1noble.20261211.124720`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-xmllint/copyright`)
 
@@ -9998,11 +10052,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ament-xmllint/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-angles=1.16.1-1noble.20261025.230138`
+### `dpkg` source package: `ros-jazzy-angles=1.16.1-1noble.20261211.140754`
 
 Binary Packages:
 
-- `ros-jazzy-angles=1.16.1-1noble.20261025.230138`
+- `ros-jazzy-angles=1.16.1-1noble.20261211.140754`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-angles/copyright`)
 
@@ -10012,11 +10066,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-angles/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-builtin-interfaces=2.0.4-1noble.20261104.171803`
+### `dpkg` source package: `ros-jazzy-builtin-interfaces=2.0.4-1noble.20261212.050650`
 
 Binary Packages:
 
-- `ros-jazzy-builtin-interfaces=2.0.4-1noble.20261104.171803`
+- `ros-jazzy-builtin-interfaces=2.0.4-1noble.20261212.050650`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-builtin-interfaces/copyright`)
 
@@ -10026,11 +10080,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-builtin-interfaces/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-camera-calibration-parsers=5.1.8-1noble.20261105.092005`
+### `dpkg` source package: `ros-jazzy-camera-calibration-parsers=5.1.8-1noble.20261212.154853`
 
 Binary Packages:
 
-- `ros-jazzy-camera-calibration-parsers=5.1.8-1noble.20261105.092005`
+- `ros-jazzy-camera-calibration-parsers=5.1.8-1noble.20261212.154853`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-camera-calibration-parsers/copyright`)
 
@@ -10040,11 +10094,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-camera-calibration-parsers/cop
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-camera-calibration=5.0.13-1noble.20261105.093006`
+### `dpkg` source package: `ros-jazzy-camera-calibration=5.0.13-1noble.20261212.175333`
 
 Binary Packages:
 
-- `ros-jazzy-camera-calibration=5.0.13-1noble.20261105.093006`
+- `ros-jazzy-camera-calibration=5.0.13-1noble.20261212.175333`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-camera-calibration/copyright`)
 
@@ -10054,11 +10108,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-camera-calibration/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-camera-info-manager=5.1.8-1noble.20261105.092315`
+### `dpkg` source package: `ros-jazzy-camera-info-manager=5.1.8-1noble.20261212.163411`
 
 Binary Packages:
 
-- `ros-jazzy-camera-info-manager=5.1.8-1noble.20261105.092315`
+- `ros-jazzy-camera-info-manager=5.1.8-1noble.20261212.163411`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-camera-info-manager/copyright`)
 
@@ -10068,11 +10122,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-camera-info-manager/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-class-loader=2.7.1-1noble.20261031.122417`
+### `dpkg` source package: `ros-jazzy-class-loader=2.7.1-1noble.20261212.044917`
 
 Binary Packages:
 
-- `ros-jazzy-class-loader=2.7.1-1noble.20261031.122417`
+- `ros-jazzy-class-loader=2.7.1-1noble.20261212.044917`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-class-loader/copyright`)
 
@@ -10082,11 +10136,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-class-loader/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-common-interfaces=5.3.8-1noble.20261105.063420`
+### `dpkg` source package: `ros-jazzy-common-interfaces=5.3.8-1noble.20261212.121619`
 
 Binary Packages:
 
-- `ros-jazzy-common-interfaces=5.3.8-1noble.20261105.063420`
+- `ros-jazzy-common-interfaces=5.3.8-1noble.20261212.121619`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-common-interfaces/copyright`)
 
@@ -10096,11 +10150,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-common-interfaces/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-composition-interfaces=2.0.4-1noble.20261105.054016`
+### `dpkg` source package: `ros-jazzy-composition-interfaces=2.0.4-1noble.20261212.065214`
 
 Binary Packages:
 
-- `ros-jazzy-composition-interfaces=2.0.4-1noble.20261105.054016`
+- `ros-jazzy-composition-interfaces=2.0.4-1noble.20261212.065214`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-composition-interfaces/copyright`)
 
@@ -10110,11 +10164,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-composition-interfaces/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-compressed-depth-image-transport=4.0.7-1noble.20261105.115010`
+### `dpkg` source package: `ros-jazzy-compressed-depth-image-transport=4.0.7-1noble.20261212.180150`
 
 Binary Packages:
 
-- `ros-jazzy-compressed-depth-image-transport=4.0.7-1noble.20261105.115010`
+- `ros-jazzy-compressed-depth-image-transport=4.0.7-1noble.20261212.180150`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-compressed-depth-image-transport/copyright`)
 
@@ -10125,11 +10179,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-compressed-depth-image-transpo
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-compressed-image-transport=4.0.7-1noble.20261105.115017`
+### `dpkg` source package: `ros-jazzy-compressed-image-transport=4.0.7-1noble.20261212.180159`
 
 Binary Packages:
 
-- `ros-jazzy-compressed-image-transport=4.0.7-1noble.20261105.115017`
+- `ros-jazzy-compressed-image-transport=4.0.7-1noble.20261212.180159`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-compressed-image-transport/copyright`)
 
@@ -10139,11 +10193,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-compressed-image-transport/cop
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-console-bridge-vendor=1.7.2-1noble.20260603.150411`
+### `dpkg` source package: `ros-jazzy-console-bridge-vendor=1.7.2-1noble.20261211.140954`
 
 Binary Packages:
 
-- `ros-jazzy-console-bridge-vendor=1.7.2-1noble.20260603.150411`
+- `ros-jazzy-console-bridge-vendor=1.7.2-1noble.20261211.140954`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-console-bridge-vendor/copyright`)
 
@@ -10154,11 +10208,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-console-bridge-vendor/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-cv-bridge=4.1.0-1noble.20261105.092050`
+### `dpkg` source package: `ros-jazzy-cv-bridge=4.1.0-1noble.20261212.154911`
 
 Binary Packages:
 
-- `ros-jazzy-cv-bridge=4.1.0-1noble.20261105.092050`
+- `ros-jazzy-cv-bridge=4.1.0-1noble.20261212.154911`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-cv-bridge/copyright`)
 
@@ -10169,11 +10223,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-cv-bridge/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-depth-image-proc=5.0.13-1noble.20261105.112212`
+### `dpkg` source package: `ros-jazzy-depth-image-proc=5.0.13-1noble.20261212.230811`
 
 Binary Packages:
 
-- `ros-jazzy-depth-image-proc=5.0.13-1noble.20261105.112212`
+- `ros-jazzy-depth-image-proc=5.0.13-1noble.20261212.230811`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-depth-image-proc/copyright`)
 
@@ -10183,11 +10237,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-depth-image-proc/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-diagnostic-msgs=5.3.8-1noble.20261105.060146`
+### `dpkg` source package: `ros-jazzy-diagnostic-msgs=5.3.8-1noble.20261212.070648`
 
 Binary Packages:
 
-- `ros-jazzy-diagnostic-msgs=5.3.8-1noble.20261105.060146`
+- `ros-jazzy-diagnostic-msgs=5.3.8-1noble.20261212.070648`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-diagnostic-msgs/copyright`)
 
@@ -10197,11 +10251,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-diagnostic-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-diagnostic-updater=4.2.7-1noble.20261105.090716`
+### `dpkg` source package: `ros-jazzy-diagnostic-updater=4.2.7-1noble.20261212.153642`
 
 Binary Packages:
 
-- `ros-jazzy-diagnostic-updater=4.2.7-1noble.20261105.090716`
+- `ros-jazzy-diagnostic-updater=4.2.7-1noble.20261212.153642`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-diagnostic-updater/copyright`)
 
@@ -10211,11 +10265,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-diagnostic-updater/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-domain-coordinator=0.12.2-1noble.20260911.044440`
+### `dpkg` source package: `ros-jazzy-domain-coordinator=0.12.2-1noble.20261211.122050`
 
 Binary Packages:
 
-- `ros-jazzy-domain-coordinator=0.12.2-1noble.20260911.044440`
+- `ros-jazzy-domain-coordinator=0.12.2-1noble.20261211.122050`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-domain-coordinator/copyright`)
 
@@ -10225,11 +10279,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-domain-coordinator/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-eigen3-cmake-module=0.3.1-1noble.20260603.150413`
+### `dpkg` source package: `ros-jazzy-eigen3-cmake-module=0.3.1-1noble.20261211.141121`
 
 Binary Packages:
 
-- `ros-jazzy-eigen3-cmake-module=0.3.1-1noble.20260603.150413`
+- `ros-jazzy-eigen3-cmake-module=0.3.1-1noble.20261211.141121`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-eigen3-cmake-module/copyright`)
 
@@ -10239,11 +10293,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-eigen3-cmake-module/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-fastcdr=2.2.8-1noble.20260901.205404`
+### `dpkg` source package: `ros-jazzy-fastcdr=2.2.9-1noble.20261210.161300`
 
 Binary Packages:
 
-- `ros-jazzy-fastcdr=2.2.8-1noble.20260901.205404`
+- `ros-jazzy-fastcdr=2.2.9-1noble.20261210.161300`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-fastcdr/copyright`)
 
@@ -10253,11 +10307,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-fastcdr/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-fastrtps-cmake-module=3.6.4-1noble.20260603.150331`
+### `dpkg` source package: `ros-jazzy-fastrtps-cmake-module=3.6.4-1noble.20261211.141517`
 
 Binary Packages:
 
-- `ros-jazzy-fastrtps-cmake-module=3.6.4-1noble.20260603.150331`
+- `ros-jazzy-fastrtps-cmake-module=3.6.4-1noble.20261211.141517`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-fastrtps-cmake-module/copyright`)
 
@@ -10267,25 +10321,25 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-fastrtps-cmake-module/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-fastrtps=2.14.7-1noble.20260911.035053`
+### `dpkg` source package: `ros-jazzy-fastrtps=2.14.8-1noble.20261211.145336`
 
 Binary Packages:
 
-- `ros-jazzy-fastrtps=2.14.7-1noble.20260911.035053`
+- `ros-jazzy-fastrtps=2.14.8-1noble.20261211.145336`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-fastrtps/copyright`)
 
-- `Apache 2.0`
+- `Apache-2.0`
 
 **WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-filters=2.2.2-1noble.20261105.102704`
+### `dpkg` source package: `ros-jazzy-filters=2.2.2-1noble.20261212.164005`
 
 Binary Packages:
 
-- `ros-jazzy-filters=2.2.2-1noble.20261105.102704`
+- `ros-jazzy-filters=2.2.2-1noble.20261212.164005`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-filters/copyright`)
 
@@ -10295,11 +10349,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-filters/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-foonathan-memory-vendor=1.3.1-3noble.20260225.055155`
+### `dpkg` source package: `ros-jazzy-foonathan-memory-vendor=1.3.1-3noble.20261211.122106`
 
 Binary Packages:
 
-- `ros-jazzy-foonathan-memory-vendor=1.3.1-3noble.20260225.055155`
+- `ros-jazzy-foonathan-memory-vendor=1.3.1-3noble.20261211.122106`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-foonathan-memory-vendor/copyright`)
 
@@ -10310,11 +10364,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-foonathan-memory-vendor/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-geometry-msgs=5.3.8-1noble.20261105.055127`
+### `dpkg` source package: `ros-jazzy-geometry-msgs=5.3.8-1noble.20261212.065758`
 
 Binary Packages:
 
-- `ros-jazzy-geometry-msgs=5.3.8-1noble.20261105.055127`
+- `ros-jazzy-geometry-msgs=5.3.8-1noble.20261212.065758`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-geometry-msgs/copyright`)
 
@@ -10324,11 +10378,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-geometry-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-geometry2=0.36.23-1noble.20261105.112046`
+### `dpkg` source package: `ros-jazzy-geometry2=0.36.23-1noble.20261212.231722`
 
 Binary Packages:
 
-- `ros-jazzy-geometry2=0.36.23-1noble.20261105.112046`
+- `ros-jazzy-geometry2=0.36.23-1noble.20261212.231722`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-geometry2/copyright`)
 
@@ -10338,11 +10392,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-geometry2/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-gmock-vendor=1.14.9000-2noble.20260225.143751`
+### `dpkg` source package: `ros-jazzy-gmock-vendor=1.14.9000-2noble.20261211.132826`
 
 Binary Packages:
 
-- `ros-jazzy-gmock-vendor=1.14.9000-2noble.20260225.143751`
+- `ros-jazzy-gmock-vendor=1.14.9000-2noble.20261211.132826`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-gmock-vendor/copyright`)
 
@@ -10352,11 +10406,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-gmock-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-gtest-vendor=1.14.9000-2noble.20260225.055309`
+### `dpkg` source package: `ros-jazzy-gtest-vendor=1.14.9000-2noble.20261211.122134`
 
 Binary Packages:
 
-- `ros-jazzy-gtest-vendor=1.14.9000-2noble.20260225.055309`
+- `ros-jazzy-gtest-vendor=1.14.9000-2noble.20261211.122134`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-gtest-vendor/copyright`)
 
@@ -10366,11 +10420,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-gtest-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-image-common=5.1.8-1noble.20261105.115007`
+### `dpkg` source package: `ros-jazzy-image-common=5.1.8-1noble.20261212.175140`
 
 Binary Packages:
 
-- `ros-jazzy-image-common=5.1.8-1noble.20261105.115007`
+- `ros-jazzy-image-common=5.1.8-1noble.20261212.175140`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-common/copyright`)
 
@@ -10380,11 +10434,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-common/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-image-geometry=4.1.0-1noble.20261105.070217`
+### `dpkg` source package: `ros-jazzy-image-geometry=4.1.0-1noble.20261212.140444`
 
 Binary Packages:
 
-- `ros-jazzy-image-geometry=4.1.0-1noble.20261105.070217`
+- `ros-jazzy-image-geometry=4.1.0-1noble.20261212.140444`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-geometry/copyright`)
 
@@ -10395,11 +10449,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-geometry/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-image-pipeline=5.0.13-1noble.20261105.120543`
+### `dpkg` source package: `ros-jazzy-image-pipeline=5.0.13-1noble.20261212.232252`
 
 Binary Packages:
 
-- `ros-jazzy-image-pipeline=5.0.13-1noble.20261105.120543`
+- `ros-jazzy-image-pipeline=5.0.13-1noble.20261212.232252`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-pipeline/copyright`)
 
@@ -10409,11 +10463,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-pipeline/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-image-proc=5.0.13-1noble.20261105.110452`
+### `dpkg` source package: `ros-jazzy-image-proc=5.0.13-1noble.20261212.171901`
 
 Binary Packages:
 
-- `ros-jazzy-image-proc=5.0.13-1noble.20261105.110452`
+- `ros-jazzy-image-proc=5.0.13-1noble.20261212.171901`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-proc/copyright`)
 
@@ -10423,11 +10477,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-proc/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-image-publisher=5.0.13-1noble.20261105.115734`
+### `dpkg` source package: `ros-jazzy-image-publisher=5.0.13-1noble.20261212.163921`
 
 Binary Packages:
 
-- `ros-jazzy-image-publisher=5.0.13-1noble.20261105.115734`
+- `ros-jazzy-image-publisher=5.0.13-1noble.20261212.163921`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-publisher/copyright`)
 
@@ -10437,11 +10491,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-publisher/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-image-rotate=5.0.13-1noble.20261105.105522`
+### `dpkg` source package: `ros-jazzy-image-rotate=5.0.13-1noble.20261212.170406`
 
 Binary Packages:
 
-- `ros-jazzy-image-rotate=5.0.13-1noble.20261105.105522`
+- `ros-jazzy-image-rotate=5.0.13-1noble.20261212.170406`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-rotate/copyright`)
 
@@ -10451,11 +10505,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-rotate/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-image-transport-plugins=4.0.7-1noble.20261105.120750`
+### `dpkg` source package: `ros-jazzy-image-transport-plugins=4.0.7-1noble.20261212.232339`
 
 Binary Packages:
 
-- `ros-jazzy-image-transport-plugins=4.0.7-1noble.20261105.120750`
+- `ros-jazzy-image-transport-plugins=4.0.7-1noble.20261212.232339`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-transport-plugins/copyright`)
 
@@ -10465,11 +10519,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-transport-plugins/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-image-transport=5.1.8-1noble.20261105.094051`
+### `dpkg` source package: `ros-jazzy-image-transport=5.1.8-1noble.20261212.155755`
 
 Binary Packages:
 
-- `ros-jazzy-image-transport=5.1.8-1noble.20261105.094051`
+- `ros-jazzy-image-transport=5.1.8-1noble.20261212.155755`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-transport/copyright`)
 
@@ -10479,11 +10533,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-transport/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-image-view=5.0.13-1noble.20261105.094648`
+### `dpkg` source package: `ros-jazzy-image-view=5.0.13-1noble.20261212.230343`
 
 Binary Packages:
 
-- `ros-jazzy-image-view=5.0.13-1noble.20261105.094648`
+- `ros-jazzy-image-view=5.0.13-1noble.20261212.230343`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-view/copyright`)
 
@@ -10493,11 +10547,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-image-view/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-kdl-parser=2.11.0-3noble.20261031.123449`
+### `dpkg` source package: `ros-jazzy-kdl-parser=2.11.0-3noble.20261212.050113`
 
 Binary Packages:
 
-- `ros-jazzy-kdl-parser=2.11.0-3noble.20261031.123449`
+- `ros-jazzy-kdl-parser=2.11.0-3noble.20261212.050113`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-kdl-parser/copyright`)
 
@@ -10507,11 +10561,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-kdl-parser/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-keyboard-handler=0.3.2-1noble.20260225.235108`
+### `dpkg` source package: `ros-jazzy-keyboard-handler=0.3.2-1noble.20261211.141712`
 
 Binary Packages:
 
-- `ros-jazzy-keyboard-handler=0.3.2-1noble.20260225.235108`
+- `ros-jazzy-keyboard-handler=0.3.2-1noble.20261211.141712`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-keyboard-handler/copyright`)
 
@@ -10521,11 +10575,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-keyboard-handler/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-laser-filters=2.0.10-5noble.20261105.111804`
+### `dpkg` source package: `ros-jazzy-laser-filters=2.0.10-5noble.20261212.170422`
 
 Binary Packages:
 
-- `ros-jazzy-laser-filters=2.0.10-5noble.20261105.111804`
+- `ros-jazzy-laser-filters=2.0.10-5noble.20261212.170422`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-laser-filters/copyright`)
 
@@ -10535,11 +10589,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-laser-filters/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-laser-geometry=2.7.2-1noble.20261105.092219`
+### `dpkg` source package: `ros-jazzy-laser-geometry=2.7.2-1noble.20261212.153710`
 
 Binary Packages:
 
-- `ros-jazzy-laser-geometry=2.7.2-1noble.20261105.092219`
+- `ros-jazzy-laser-geometry=2.7.2-1noble.20261212.153710`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-laser-geometry/copyright`)
 
@@ -10549,11 +10603,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-laser-geometry/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-launch-ros=0.26.13-1noble.20261105.085658`
+### `dpkg` source package: `ros-jazzy-launch-ros=0.26.13-1noble.20261212.152809`
 
 Binary Packages:
 
-- `ros-jazzy-launch-ros=0.26.13-1noble.20261105.085658`
+- `ros-jazzy-launch-ros=0.26.13-1noble.20261212.152809`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-ros/copyright`)
 
@@ -10563,11 +10617,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-ros/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-launch-testing-ament-cmake=3.4.13-1noble.20261031.121005`
+### `dpkg` source package: `ros-jazzy-launch-testing-ament-cmake=3.4.13-1noble.20261211.143038`
 
 Binary Packages:
 
-- `ros-jazzy-launch-testing-ament-cmake=3.4.13-1noble.20261031.121005`
+- `ros-jazzy-launch-testing-ament-cmake=3.4.13-1noble.20261211.143038`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-testing-ament-cmake/copyright`)
 
@@ -10578,11 +10632,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-testing-ament-cmake/cop
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-launch-testing-ros=0.26.13-1noble.20261105.101710`
+### `dpkg` source package: `ros-jazzy-launch-testing-ros=0.26.13-1noble.20261212.153215`
 
 Binary Packages:
 
-- `ros-jazzy-launch-testing-ros=0.26.13-1noble.20261105.101710`
+- `ros-jazzy-launch-testing-ros=0.26.13-1noble.20261212.153215`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-testing-ros/copyright`)
 
@@ -10592,11 +10646,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-testing-ros/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-launch-testing=3.4.13-1noble.20261025.202303`
+### `dpkg` source package: `ros-jazzy-launch-testing=3.4.13-1noble.20261211.140516`
 
 Binary Packages:
 
-- `ros-jazzy-launch-testing=3.4.13-1noble.20261025.202303`
+- `ros-jazzy-launch-testing=3.4.13-1noble.20261211.140516`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-testing/copyright`)
 
@@ -10606,11 +10660,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-testing/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-launch-xml=3.4.13-1noble.20261025.201942`
+### `dpkg` source package: `ros-jazzy-launch-xml=3.4.13-1noble.20261211.140312`
 
 Binary Packages:
 
-- `ros-jazzy-launch-xml=3.4.13-1noble.20261025.201942`
+- `ros-jazzy-launch-xml=3.4.13-1noble.20261211.140312`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-xml/copyright`)
 
@@ -10620,11 +10674,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-xml/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-launch-yaml=3.4.13-1noble.20261025.202007`
+### `dpkg` source package: `ros-jazzy-launch-yaml=3.4.13-1noble.20261211.140322`
 
 Binary Packages:
 
-- `ros-jazzy-launch-yaml=3.4.13-1noble.20261025.202007`
+- `ros-jazzy-launch-yaml=3.4.13-1noble.20261211.140322`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-yaml/copyright`)
 
@@ -10634,11 +10688,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch-yaml/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-launch=3.4.13-1noble.20261025.200209`
+### `dpkg` source package: `ros-jazzy-launch=3.4.13-1noble.20261211.132702`
 
 Binary Packages:
 
-- `ros-jazzy-launch=3.4.13-1noble.20261025.200209`
+- `ros-jazzy-launch=3.4.13-1noble.20261211.132702`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch/copyright`)
 
@@ -10648,11 +10702,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-launch/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-liblz4-vendor=0.26.11-1noble.20260603.150356`
+### `dpkg` source package: `ros-jazzy-liblz4-vendor=0.26.11-1noble.20261211.141937`
 
 Binary Packages:
 
-- `ros-jazzy-liblz4-vendor=0.26.11-1noble.20260603.150356`
+- `ros-jazzy-liblz4-vendor=0.26.11-1noble.20261211.141937`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-liblz4-vendor/copyright`)
 
@@ -10664,11 +10718,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-liblz4-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-libstatistics-collector=1.7.4-1noble.20261105.084333`
+### `dpkg` source package: `ros-jazzy-libstatistics-collector=1.7.4-1noble.20261212.151059`
 
 Binary Packages:
 
-- `ros-jazzy-libstatistics-collector=1.7.4-1noble.20261105.084333`
+- `ros-jazzy-libstatistics-collector=1.7.4-1noble.20261212.151059`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-libstatistics-collector/copyright`)
 
@@ -10678,11 +10732,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-libstatistics-collector/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-libyaml-vendor=1.6.4-2noble.20260603.150356`
+### `dpkg` source package: `ros-jazzy-libyaml-vendor=1.6.4-2noble.20261211.142107`
 
 Binary Packages:
 
-- `ros-jazzy-libyaml-vendor=1.6.4-2noble.20260603.150356`
+- `ros-jazzy-libyaml-vendor=1.6.4-2noble.20261211.142107`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-libyaml-vendor/copyright`)
 
@@ -10693,11 +10747,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-libyaml-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-lifecycle-msgs=2.0.4-1noble.20261105.053320`
+### `dpkg` source package: `ros-jazzy-lifecycle-msgs=2.0.4-1noble.20261212.065941`
 
 Binary Packages:
 
-- `ros-jazzy-lifecycle-msgs=2.0.4-1noble.20261105.053320`
+- `ros-jazzy-lifecycle-msgs=2.0.4-1noble.20261212.065941`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-lifecycle-msgs/copyright`)
 
@@ -10707,11 +10761,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-lifecycle-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-mcap-vendor=0.26.11-1noble.20260603.151024`
+### `dpkg` source package: `ros-jazzy-mcap-vendor=0.26.11-1noble.20261211.144249`
 
 Binary Packages:
 
-- `ros-jazzy-mcap-vendor=0.26.11-1noble.20260603.151024`
+- `ros-jazzy-mcap-vendor=0.26.11-1noble.20261211.144249`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-mcap-vendor/copyright`)
 
@@ -10721,11 +10775,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-mcap-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-message-filters=4.11.18-1noble.20261105.090818`
+### `dpkg` source package: `ros-jazzy-message-filters=4.11.18-1noble.20261212.153801`
 
 Binary Packages:
 
-- `ros-jazzy-message-filters=4.11.18-1noble.20261105.090818`
+- `ros-jazzy-message-filters=4.11.18-1noble.20261212.153801`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-message-filters/copyright`)
 
@@ -10735,11 +10789,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-message-filters/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-nav-msgs=5.3.8-1noble.20261105.060954`
+### `dpkg` source package: `ros-jazzy-nav-msgs=5.3.8-1noble.20261212.093604`
 
 Binary Packages:
 
-- `ros-jazzy-nav-msgs=5.3.8-1noble.20261105.060954`
+- `ros-jazzy-nav-msgs=5.3.8-1noble.20261212.093604`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-nav-msgs/copyright`)
 
@@ -10749,11 +10803,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-nav-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-orocos-kdl-vendor=0.5.2-1noble.20260603.150813`
+### `dpkg` source package: `ros-jazzy-orocos-kdl-vendor=0.5.2-1noble.20261211.141305`
 
 Binary Packages:
 
-- `ros-jazzy-orocos-kdl-vendor=0.5.2-1noble.20260603.150813`
+- `ros-jazzy-orocos-kdl-vendor=0.5.2-1noble.20261211.141305`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-orocos-kdl-vendor/copyright`)
 
@@ -10764,11 +10818,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-orocos-kdl-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-osrf-pycommon=2.1.7-1noble.20260225.055811`
+### `dpkg` source package: `ros-jazzy-osrf-pycommon=2.1.7-1noble.20261211.122411`
 
 Binary Packages:
 
-- `ros-jazzy-osrf-pycommon=2.1.7-1noble.20260225.055811`
+- `ros-jazzy-osrf-pycommon=2.1.7-1noble.20261211.122411`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-osrf-pycommon/copyright`)
 
@@ -10778,11 +10832,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-osrf-pycommon/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-pcl-conversions=2.6.5-1noble.20261105.091206`
+### `dpkg` source package: `ros-jazzy-pcl-conversions=2.6.6-1noble.20261212.154254`
 
 Binary Packages:
 
-- `ros-jazzy-pcl-conversions=2.6.5-1noble.20261105.091206`
+- `ros-jazzy-pcl-conversions=2.6.6-1noble.20261212.154254`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pcl-conversions/copyright`)
 
@@ -10792,11 +10846,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pcl-conversions/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-pcl-msgs=1.0.0-9noble.20261105.061709`
+### `dpkg` source package: `ros-jazzy-pcl-msgs=1.0.0-9noble.20261212.115428`
 
 Binary Packages:
 
-- `ros-jazzy-pcl-msgs=1.0.0-9noble.20261105.061709`
+- `ros-jazzy-pcl-msgs=1.0.0-9noble.20261212.115428`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pcl-msgs/copyright`)
 
@@ -10806,11 +10860,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pcl-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-pcl-ros=2.6.5-1noble.20261105.110956`
+### `dpkg` source package: `ros-jazzy-pcl-ros=2.6.6-1noble.20261212.230817`
 
 Binary Packages:
 
-- `ros-jazzy-pcl-ros=2.6.5-1noble.20261105.110956`
+- `ros-jazzy-pcl-ros=2.6.6-1noble.20261212.230817`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pcl-ros/copyright`)
 
@@ -10820,11 +10874,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pcl-ros/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-perception-pcl=2.6.5-1noble.20261105.113256`
+### `dpkg` source package: `ros-jazzy-perception-pcl=2.6.6-1noble.20261212.234220`
 
 Binary Packages:
 
-- `ros-jazzy-perception-pcl=2.6.5-1noble.20261105.113256`
+- `ros-jazzy-perception-pcl=2.6.6-1noble.20261212.234220`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-perception-pcl/copyright`)
 
@@ -10834,11 +10888,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-perception-pcl/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-perception=0.11.0-1noble.20261105.164742`
+### `dpkg` source package: `ros-jazzy-perception=0.11.0-1noble.20261213.004448`
 
 Binary Packages:
 
-- `ros-jazzy-perception=0.11.0-1noble.20261105.164742`
+- `ros-jazzy-perception=0.11.0-1noble.20261213.004448`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-perception/copyright`)
 
@@ -10848,11 +10902,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-perception/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-pluginlib=5.4.6-1noble.20261031.122708`
+### `dpkg` source package: `ros-jazzy-pluginlib=5.4.6-1noble.20261212.045151`
 
 Binary Packages:
 
-- `ros-jazzy-pluginlib=5.4.6-1noble.20261031.122708`
+- `ros-jazzy-pluginlib=5.4.6-1noble.20261212.045151`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pluginlib/copyright`)
 
@@ -10862,11 +10916,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pluginlib/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-pybind11-vendor=3.1.3-1noble.20260226.000033`
+### `dpkg` source package: `ros-jazzy-pybind11-vendor=3.1.3-1noble.20261211.142930`
 
 Binary Packages:
 
-- `ros-jazzy-pybind11-vendor=3.1.3-1noble.20260226.000033`
+- `ros-jazzy-pybind11-vendor=3.1.3-1noble.20261211.142930`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pybind11-vendor/copyright`)
 
@@ -10877,11 +10931,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-pybind11-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-python-cmake-module=0.11.1-2noble.20260226.000327`
+### `dpkg` source package: `ros-jazzy-python-cmake-module=0.11.1-2noble.20261211.142928`
 
 Binary Packages:
 
-- `ros-jazzy-python-cmake-module=0.11.1-2noble.20260226.000327`
+- `ros-jazzy-python-cmake-module=0.11.1-2noble.20261211.142928`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-python-cmake-module/copyright`)
 
@@ -10891,11 +10945,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-python-cmake-module/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-python-orocos-kdl-vendor=0.5.2-1noble.20260603.151028`
+### `dpkg` source package: `ros-jazzy-python-orocos-kdl-vendor=0.5.2-1noble.20261211.143223`
 
 Binary Packages:
 
-- `ros-jazzy-python-orocos-kdl-vendor=0.5.2-1noble.20260603.151028`
+- `ros-jazzy-python-orocos-kdl-vendor=0.5.2-1noble.20261211.143223`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-python-orocos-kdl-vendor/copyright`)
 
@@ -10906,11 +10960,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-python-orocos-kdl-vendor/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rcl-action=9.2.11-1noble.20261105.084244`
+### `dpkg` source package: `ros-jazzy-rcl-action=9.2.12-1noble.20261212.151002`
 
 Binary Packages:
 
-- `ros-jazzy-rcl-action=9.2.11-1noble.20261105.084244`
+- `ros-jazzy-rcl-action=9.2.12-1noble.20261212.151002`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-action/copyright`)
 
@@ -10920,11 +10974,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-action/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rcl-interfaces=2.0.4-1noble.20261105.053447`
+### `dpkg` source package: `ros-jazzy-rcl-interfaces=2.0.4-1noble.20261212.061913`
 
 Binary Packages:
 
-- `ros-jazzy-rcl-interfaces=2.0.4-1noble.20261105.053447`
+- `ros-jazzy-rcl-interfaces=2.0.4-1noble.20261212.061913`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-interfaces/copyright`)
 
@@ -10934,11 +10988,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-interfaces/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rcl-lifecycle=9.2.11-1noble.20261105.084252`
+### `dpkg` source package: `ros-jazzy-rcl-lifecycle=9.2.12-1noble.20261212.151013`
 
 Binary Packages:
 
-- `ros-jazzy-rcl-lifecycle=9.2.11-1noble.20261105.084252`
+- `ros-jazzy-rcl-lifecycle=9.2.12-1noble.20261212.151013`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-lifecycle/copyright`)
 
@@ -10948,11 +11002,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-lifecycle/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rcl-logging-interface=3.1.1-1noble.20261031.122133`
+### `dpkg` source package: `ros-jazzy-rcl-logging-interface=3.1.1-1noble.20261212.043130`
 
 Binary Packages:
 
-- `ros-jazzy-rcl-logging-interface=3.1.1-1noble.20261031.122133`
+- `ros-jazzy-rcl-logging-interface=3.1.1-1noble.20261212.043130`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-logging-interface/copyright`)
 
@@ -10962,11 +11016,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-logging-interface/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rcl-logging-spdlog=3.1.1-1noble.20261031.122410`
+### `dpkg` source package: `ros-jazzy-rcl-logging-spdlog=3.1.1-1noble.20261212.043423`
 
 Binary Packages:
 
-- `ros-jazzy-rcl-logging-spdlog=3.1.1-1noble.20261031.122410`
+- `ros-jazzy-rcl-logging-spdlog=3.1.1-1noble.20261212.043423`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-logging-spdlog/copyright`)
 
@@ -10976,11 +11030,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-logging-spdlog/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rcl-yaml-param-parser=9.2.11-1noble.20261104.170930`
+### `dpkg` source package: `ros-jazzy-rcl-yaml-param-parser=9.2.12-1noble.20261212.043936`
 
 Binary Packages:
 
-- `ros-jazzy-rcl-yaml-param-parser=9.2.11-1noble.20261104.170930`
+- `ros-jazzy-rcl-yaml-param-parser=9.2.12-1noble.20261212.043936`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-yaml-param-parser/copyright`)
 
@@ -10990,11 +11044,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl-yaml-param-parser/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rcl=9.2.11-1noble.20261105.083913`
+### `dpkg` source package: `ros-jazzy-rcl=9.2.12-1noble.20261212.141521`
 
 Binary Packages:
 
-- `ros-jazzy-rcl=9.2.11-1noble.20261105.083913`
+- `ros-jazzy-rcl=9.2.12-1noble.20261212.141521`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl/copyright`)
 
@@ -11004,11 +11058,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcl/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rclcpp-action=28.1.23-1noble.20261105.102757`
+### `dpkg` source package: `ros-jazzy-rclcpp-action=28.1.24-1noble.20261212.153636`
 
 Binary Packages:
 
-- `ros-jazzy-rclcpp-action=28.1.23-1noble.20261105.102757`
+- `ros-jazzy-rclcpp-action=28.1.24-1noble.20261212.153636`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclcpp-action/copyright`)
 
@@ -11018,11 +11072,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclcpp-action/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rclcpp-components=28.1.23-1noble.20261105.091748`
+### `dpkg` source package: `ros-jazzy-rclcpp-components=28.1.24-1noble.20261212.154607`
 
 Binary Packages:
 
-- `ros-jazzy-rclcpp-components=28.1.23-1noble.20261105.091748`
+- `ros-jazzy-rclcpp-components=28.1.24-1noble.20261212.154607`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclcpp-components/copyright`)
 
@@ -11032,11 +11086,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclcpp-components/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rclcpp-lifecycle=28.1.23-1noble.20261105.085939`
+### `dpkg` source package: `ros-jazzy-rclcpp-lifecycle=28.1.24-1noble.20261212.154922`
 
 Binary Packages:
 
-- `ros-jazzy-rclcpp-lifecycle=28.1.23-1noble.20261105.085939`
+- `ros-jazzy-rclcpp-lifecycle=28.1.24-1noble.20261212.154922`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclcpp-lifecycle/copyright`)
 
@@ -11046,11 +11100,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclcpp-lifecycle/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rclcpp=28.1.23-1noble.20261105.084818`
+### `dpkg` source package: `ros-jazzy-rclcpp=28.1.24-1noble.20261212.152154`
 
 Binary Packages:
 
-- `ros-jazzy-rclcpp=28.1.23-1noble.20261105.084818`
+- `ros-jazzy-rclcpp=28.1.24-1noble.20261212.152154`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclcpp/copyright`)
 
@@ -11060,11 +11114,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclcpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rclpy=7.1.13-1noble.20261105.084753`
+### `dpkg` source package: `ros-jazzy-rclpy=7.1.13-1noble.20261212.151636`
 
 Binary Packages:
 
-- `ros-jazzy-rclpy=7.1.13-1noble.20261105.084753`
+- `ros-jazzy-rclpy=7.1.13-1noble.20261212.151636`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclpy/copyright`)
 
@@ -11074,11 +11128,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rclpy/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rcpputils=2.11.4-1noble.20261031.122131`
+### `dpkg` source package: `ros-jazzy-rcpputils=2.11.4-1noble.20261212.043138`
 
 Binary Packages:
 
-- `ros-jazzy-rcpputils=2.11.4-1noble.20261031.122131`
+- `ros-jazzy-rcpputils=2.11.4-1noble.20261212.043138`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcpputils/copyright`)
 
@@ -11089,11 +11143,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcpputils/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rcutils=6.7.7-1noble.20261031.121858`
+### `dpkg` source package: `ros-jazzy-rcutils=6.7.7-1noble.20261212.035044`
 
 Binary Packages:
 
-- `ros-jazzy-rcutils=6.7.7-1noble.20261031.121858`
+- `ros-jazzy-rcutils=6.7.7-1noble.20261212.035044`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcutils/copyright`)
 
@@ -11103,11 +11157,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rcutils/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rmw-dds-common=3.1.1-1noble.20261105.053553`
+### `dpkg` source package: `ros-jazzy-rmw-dds-common=3.1.1-1noble.20261212.061709`
 
 Binary Packages:
 
-- `ros-jazzy-rmw-dds-common=3.1.1-1noble.20261105.053553`
+- `ros-jazzy-rmw-dds-common=3.1.1-1noble.20261212.061709`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-dds-common/copyright`)
 
@@ -11117,11 +11171,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-dds-common/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rmw-fastrtps-cpp=8.4.5-1noble.20261105.065411`
+### `dpkg` source package: `ros-jazzy-rmw-fastrtps-cpp=8.4.6-1noble.20261212.062637`
 
 Binary Packages:
 
-- `ros-jazzy-rmw-fastrtps-cpp=8.4.5-1noble.20261105.065411`
+- `ros-jazzy-rmw-fastrtps-cpp=8.4.6-1noble.20261212.062637`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-fastrtps-cpp/copyright`)
 
@@ -11131,11 +11185,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-fastrtps-cpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rmw-fastrtps-shared-cpp=8.4.5-1noble.20261105.063410`
+### `dpkg` source package: `ros-jazzy-rmw-fastrtps-shared-cpp=8.4.6-1noble.20261212.062124`
 
 Binary Packages:
 
-- `ros-jazzy-rmw-fastrtps-shared-cpp=8.4.5-1noble.20261105.063410`
+- `ros-jazzy-rmw-fastrtps-shared-cpp=8.4.6-1noble.20261212.062124`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-fastrtps-shared-cpp/copyright`)
 
@@ -11145,11 +11199,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-fastrtps-shared-cpp/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rmw-implementation-cmake=7.3.4-1noble.20261031.121243`
+### `dpkg` source package: `ros-jazzy-rmw-implementation-cmake=7.3.4-1noble.20261211.143139`
 
 Binary Packages:
 
-- `ros-jazzy-rmw-implementation-cmake=7.3.4-1noble.20261031.121243`
+- `ros-jazzy-rmw-implementation-cmake=7.3.4-1noble.20261211.143139`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-implementation-cmake/copyright`)
 
@@ -11159,11 +11213,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-implementation-cmake/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rmw-implementation=2.15.7-1noble.20261105.083506`
+### `dpkg` source package: `ros-jazzy-rmw-implementation=2.15.8-1noble.20261212.141104`
 
 Binary Packages:
 
-- `ros-jazzy-rmw-implementation=2.15.7-1noble.20261105.083506`
+- `ros-jazzy-rmw-implementation=2.15.8-1noble.20261212.141104`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-implementation/copyright`)
 
@@ -11173,11 +11227,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw-implementation/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rmw=7.3.4-1noble.20261104.092047`
+### `dpkg` source package: `ros-jazzy-rmw=7.3.4-1noble.20261212.043710`
 
 Binary Packages:
 
-- `ros-jazzy-rmw=7.3.4-1noble.20261104.092047`
+- `ros-jazzy-rmw=7.3.4-1noble.20261212.043710`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw/copyright`)
 
@@ -11187,11 +11241,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rmw/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-robot-state-publisher=3.3.4-1noble.20261105.103958`
+### `dpkg` source package: `ros-jazzy-robot-state-publisher=3.3.4-1noble.20261212.161105`
 
 Binary Packages:
 
-- `ros-jazzy-robot-state-publisher=3.3.4-1noble.20261105.103958`
+- `ros-jazzy-robot-state-publisher=3.3.4-1noble.20261212.161105`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-robot-state-publisher/copyright`)
 
@@ -11201,11 +11255,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-robot-state-publisher/copyrigh
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros-base=0.11.0-1noble.20261105.164630`
+### `dpkg` source package: `ros-jazzy-ros-base=0.11.0-1noble.20261213.004402`
 
 Binary Packages:
 
-- `ros-jazzy-ros-base=0.11.0-1noble.20261105.164630`
+- `ros-jazzy-ros-base=0.11.0-1noble.20261213.004402`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros-base/copyright`)
 
@@ -11215,11 +11269,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros-base/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros-core=0.11.0-1noble.20261105.150350`
+### `dpkg` source package: `ros-jazzy-ros-core=0.11.0-1noble.20261212.180152`
 
 Binary Packages:
 
-- `ros-jazzy-ros-core=0.11.0-1noble.20261105.150350`
+- `ros-jazzy-ros-core=0.11.0-1noble.20261212.180152`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros-core/copyright`)
 
@@ -11229,11 +11283,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros-core/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros-environment=4.2.1-1noble.20260225.043405`
+### `dpkg` source package: `ros-jazzy-ros-environment=4.2.1-1noble.20261211.121704`
 
 Binary Packages:
 
-- `ros-jazzy-ros-environment=4.2.1-1noble.20260225.043405`
+- `ros-jazzy-ros-environment=4.2.1-1noble.20261211.121704`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros-environment/copyright`)
 
@@ -11243,11 +11297,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros-environment/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros-workspace=1.0.3-7noble.20260224.191628`
+### `dpkg` source package: `ros-jazzy-ros-workspace=1.0.3-7noble.20261210.044549`
 
 Binary Packages:
 
-- `ros-jazzy-ros-workspace=1.0.3-7noble.20260224.191628`
+- `ros-jazzy-ros-workspace=1.0.3-7noble.20261210.044549`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros-workspace/copyright`)
 
@@ -11257,11 +11311,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros-workspace/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2action=0.32.14-1noble.20261105.102221`
+### `dpkg` source package: `ros-jazzy-ros2action=0.32.14-1noble.20261212.153000`
 
 Binary Packages:
 
-- `ros-jazzy-ros2action=0.32.14-1noble.20261105.102221`
+- `ros-jazzy-ros2action=0.32.14-1noble.20261212.153000`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2action/copyright`)
 
@@ -11271,11 +11325,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2action/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2bag=0.26.11-1noble.20261105.163929`
+### `dpkg` source package: `ros-jazzy-ros2bag=0.26.11-1noble.20261213.003734`
 
 Binary Packages:
 
-- `ros-jazzy-ros2bag=0.26.11-1noble.20261105.163929`
+- `ros-jazzy-ros2bag=0.26.11-1noble.20261213.003734`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2bag/copyright`)
 
@@ -11285,11 +11339,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2bag/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2cli-common-extensions=0.3.1-1noble.20261105.150105`
+### `dpkg` source package: `ros-jazzy-ros2cli-common-extensions=0.3.1-1noble.20261212.180103`
 
 Binary Packages:
 
-- `ros-jazzy-ros2cli-common-extensions=0.3.1-1noble.20261105.150105`
+- `ros-jazzy-ros2cli-common-extensions=0.3.1-1noble.20261212.180103`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2cli-common-extensions/copyright`)
 
@@ -11299,11 +11353,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2cli-common-extensions/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2cli=0.32.14-1noble.20261105.101733`
+### `dpkg` source package: `ros-jazzy-ros2cli=0.32.14-1noble.20261212.152900`
 
 Binary Packages:
 
-- `ros-jazzy-ros2cli=0.32.14-1noble.20261105.101733`
+- `ros-jazzy-ros2cli=0.32.14-1noble.20261212.152900`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2cli/copyright`)
 
@@ -11313,11 +11367,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2cli/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2component=0.32.14-1noble.20261105.125612`
+### `dpkg` source package: `ros-jazzy-ros2component=0.32.14-1noble.20261212.175156`
 
 Binary Packages:
 
-- `ros-jazzy-ros2component=0.32.14-1noble.20261105.125612`
+- `ros-jazzy-ros2component=0.32.14-1noble.20261212.175156`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2component/copyright`)
 
@@ -11327,11 +11381,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2component/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2doctor=0.32.14-1noble.20261105.101947`
+### `dpkg` source package: `ros-jazzy-ros2doctor=0.32.14-1noble.20261212.152959`
 
 Binary Packages:
 
-- `ros-jazzy-ros2doctor=0.32.14-1noble.20261105.101947`
+- `ros-jazzy-ros2doctor=0.32.14-1noble.20261212.152959`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2doctor/copyright`)
 
@@ -11341,11 +11395,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2doctor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2interface=0.32.14-1noble.20261105.102042`
+### `dpkg` source package: `ros-jazzy-ros2interface=0.32.14-1noble.20261212.153355`
 
 Binary Packages:
 
-- `ros-jazzy-ros2interface=0.32.14-1noble.20261105.102042`
+- `ros-jazzy-ros2interface=0.32.14-1noble.20261212.153355`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2interface/copyright`)
 
@@ -11355,11 +11409,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2interface/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2launch=0.26.13-1noble.20261105.125738`
+### `dpkg` source package: `ros-jazzy-ros2launch=0.26.13-1noble.20261212.153555`
 
 Binary Packages:
 
-- `ros-jazzy-ros2launch=0.26.13-1noble.20261105.125738`
+- `ros-jazzy-ros2launch=0.26.13-1noble.20261212.153555`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2launch/copyright`)
 
@@ -11369,11 +11423,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2launch/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2lifecycle=0.32.14-1noble.20261105.102617`
+### `dpkg` source package: `ros-jazzy-ros2lifecycle=0.32.14-1noble.20261212.153252`
 
 Binary Packages:
 
-- `ros-jazzy-ros2lifecycle=0.32.14-1noble.20261105.102617`
+- `ros-jazzy-ros2lifecycle=0.32.14-1noble.20261212.153252`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2lifecycle/copyright`)
 
@@ -11383,11 +11437,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2lifecycle/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2multicast=0.32.14-1noble.20261105.125423`
+### `dpkg` source package: `ros-jazzy-ros2multicast=0.32.14-1noble.20261212.153433`
 
 Binary Packages:
 
-- `ros-jazzy-ros2multicast=0.32.14-1noble.20261105.125423`
+- `ros-jazzy-ros2multicast=0.32.14-1noble.20261212.153433`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2multicast/copyright`)
 
@@ -11397,11 +11451,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2multicast/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2node=0.32.14-1noble.20261105.102417`
+### `dpkg` source package: `ros-jazzy-ros2node=0.32.14-1noble.20261212.153011`
 
 Binary Packages:
 
-- `ros-jazzy-ros2node=0.32.14-1noble.20261105.102417`
+- `ros-jazzy-ros2node=0.32.14-1noble.20261212.153011`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2node/copyright`)
 
@@ -11411,11 +11465,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2node/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2param=0.32.14-1noble.20261105.102627`
+### `dpkg` source package: `ros-jazzy-ros2param=0.32.14-1noble.20261212.153309`
 
 Binary Packages:
 
-- `ros-jazzy-ros2param=0.32.14-1noble.20261105.102627`
+- `ros-jazzy-ros2param=0.32.14-1noble.20261212.153309`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2param/copyright`)
 
@@ -11425,11 +11479,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2param/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2pkg=0.32.14-1noble.20261105.125438`
+### `dpkg` source package: `ros-jazzy-ros2pkg=0.32.14-1noble.20261212.153445`
 
 Binary Packages:
 
-- `ros-jazzy-ros2pkg=0.32.14-1noble.20261105.125438`
+- `ros-jazzy-ros2pkg=0.32.14-1noble.20261212.153445`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2pkg/copyright`)
 
@@ -11439,11 +11493,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2pkg/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2plugin=5.4.6-1noble.20261105.125802`
+### `dpkg` source package: `ros-jazzy-ros2plugin=5.4.6-1noble.20261212.153547`
 
 Binary Packages:
 
-- `ros-jazzy-ros2plugin=5.4.6-1noble.20261105.125802`
+- `ros-jazzy-ros2plugin=5.4.6-1noble.20261212.153547`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2plugin/copyright`)
 
@@ -11453,11 +11507,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2plugin/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2run=0.32.14-1noble.20261105.125759`
+### `dpkg` source package: `ros-jazzy-ros2run=0.32.14-1noble.20261212.153608`
 
 Binary Packages:
 
-- `ros-jazzy-ros2run=0.32.14-1noble.20261105.125759`
+- `ros-jazzy-ros2run=0.32.14-1noble.20261212.153608`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2run/copyright`)
 
@@ -11467,11 +11521,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2run/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2service=0.32.14-1noble.20261105.102404`
+### `dpkg` source package: `ros-jazzy-ros2service=0.32.14-1noble.20261212.153056`
 
 Binary Packages:
 
-- `ros-jazzy-ros2service=0.32.14-1noble.20261105.102404`
+- `ros-jazzy-ros2service=0.32.14-1noble.20261212.153056`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2service/copyright`)
 
@@ -11481,11 +11535,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2service/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-ros2topic=0.32.14-1noble.20261105.102241`
+### `dpkg` source package: `ros-jazzy-ros2topic=0.32.14-1noble.20261212.153012`
 
 Binary Packages:
 
-- `ros-jazzy-ros2topic=0.32.14-1noble.20261105.102241`
+- `ros-jazzy-ros2topic=0.32.14-1noble.20261212.153012`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2topic/copyright`)
 
@@ -11496,11 +11550,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-ros2topic/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-compression-zstd=0.26.11-1noble.20261105.162045`
+### `dpkg` source package: `ros-jazzy-rosbag2-compression-zstd=0.26.11-1noble.20261213.003627`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-compression-zstd=0.26.11-1noble.20261105.162045`
+- `ros-jazzy-rosbag2-compression-zstd=0.26.11-1noble.20261213.003627`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-compression-zstd/copyright`)
 
@@ -11510,11 +11564,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-compression-zstd/copyr
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-compression=0.26.11-1noble.20261105.125924`
+### `dpkg` source package: `ros-jazzy-rosbag2-compression=0.26.11-1noble.20261212.234622`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-compression=0.26.11-1noble.20261105.125924`
+- `ros-jazzy-rosbag2-compression=0.26.11-1noble.20261212.234622`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-compression/copyright`)
 
@@ -11524,11 +11578,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-compression/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-cpp=0.26.11-1noble.20261105.103444`
+### `dpkg` source package: `ros-jazzy-rosbag2-cpp=0.26.11-1noble.20261212.164913`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-cpp=0.26.11-1noble.20261105.103444`
+- `ros-jazzy-rosbag2-cpp=0.26.11-1noble.20261212.164913`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-cpp/copyright`)
 
@@ -11538,11 +11592,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-cpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-interfaces=0.26.11-1noble.20261105.053651`
+### `dpkg` source package: `ros-jazzy-rosbag2-interfaces=0.26.11-1noble.20261212.062629`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-interfaces=0.26.11-1noble.20261105.053651`
+- `ros-jazzy-rosbag2-interfaces=0.26.11-1noble.20261212.062629`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-interfaces/copyright`)
 
@@ -11552,11 +11606,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-interfaces/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-py=0.26.11-1noble.20261105.145218`
+### `dpkg` source package: `ros-jazzy-rosbag2-py=0.26.11-1noble.20261212.235802`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-py=0.26.11-1noble.20261105.145218`
+- `ros-jazzy-rosbag2-py=0.26.11-1noble.20261212.235802`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-py/copyright`)
 
@@ -11566,11 +11620,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-storage-default-plugins=0.26.11-1noble.20261105.162013`
+### `dpkg` source package: `ros-jazzy-rosbag2-storage-default-plugins=0.26.11-1noble.20261213.003622`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-storage-default-plugins=0.26.11-1noble.20261105.162013`
+- `ros-jazzy-rosbag2-storage-default-plugins=0.26.11-1noble.20261213.003622`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-storage-default-plugins/copyright`)
 
@@ -11580,11 +11634,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-storage-default-plugin
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-storage-mcap=0.26.11-1noble.20261105.125916`
+### `dpkg` source package: `ros-jazzy-rosbag2-storage-mcap=0.26.11-1noble.20261212.234647`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-storage-mcap=0.26.11-1noble.20261105.125916`
+- `ros-jazzy-rosbag2-storage-mcap=0.26.11-1noble.20261212.234647`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-storage-mcap/copyright`)
 
@@ -11594,11 +11648,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-storage-mcap/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-storage-sqlite3=0.26.11-1noble.20261105.125937`
+### `dpkg` source package: `ros-jazzy-rosbag2-storage-sqlite3=0.26.11-1noble.20261212.234633`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-storage-sqlite3=0.26.11-1noble.20261105.125937`
+- `ros-jazzy-rosbag2-storage-sqlite3=0.26.11-1noble.20261212.234633`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-storage-sqlite3/copyright`)
 
@@ -11608,11 +11662,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-storage-sqlite3/copyri
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-storage=0.26.11-1noble.20261105.103038`
+### `dpkg` source package: `ros-jazzy-rosbag2-storage=0.26.11-1noble.20261212.164435`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-storage=0.26.11-1noble.20261105.103038`
+- `ros-jazzy-rosbag2-storage=0.26.11-1noble.20261212.164435`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-storage/copyright`)
 
@@ -11622,11 +11676,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-storage/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2-transport=0.26.11-1noble.20261105.140846`
+### `dpkg` source package: `ros-jazzy-rosbag2-transport=0.26.11-1noble.20261212.235021`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2-transport=0.26.11-1noble.20261105.140846`
+- `ros-jazzy-rosbag2-transport=0.26.11-1noble.20261212.235021`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-transport/copyright`)
 
@@ -11636,11 +11690,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2-transport/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosbag2=0.26.11-1noble.20261105.164454`
+### `dpkg` source package: `ros-jazzy-rosbag2=0.26.11-1noble.20261213.004115`
 
 Binary Packages:
 
-- `ros-jazzy-rosbag2=0.26.11-1noble.20261105.164454`
+- `ros-jazzy-rosbag2=0.26.11-1noble.20261213.004115`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2/copyright`)
 
@@ -11650,11 +11704,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosbag2/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosgraph-msgs=2.0.4-1noble.20261105.054006`
+### `dpkg` source package: `ros-jazzy-rosgraph-msgs=2.0.4-1noble.20261212.124211`
 
 Binary Packages:
 
-- `ros-jazzy-rosgraph-msgs=2.0.4-1noble.20261105.054006`
+- `ros-jazzy-rosgraph-msgs=2.0.4-1noble.20261212.124211`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosgraph-msgs/copyright`)
 
@@ -11664,11 +11718,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosgraph-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-adapter=4.6.10-1noble.20261103.144927`
+### `dpkg` source package: `ros-jazzy-rosidl-adapter=4.6.11-1noble.20261211.143330`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-adapter=4.6.10-1noble.20261103.144927`
+- `ros-jazzy-rosidl-adapter=4.6.11-1noble.20261211.143330`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-adapter/copyright`)
 
@@ -11678,11 +11732,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-adapter/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-cli=4.6.10-1noble.20261103.144109`
+### `dpkg` source package: `ros-jazzy-rosidl-cli=4.6.11-1noble.20261211.122624`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-cli=4.6.10-1noble.20261103.144109`
+- `ros-jazzy-rosidl-cli=4.6.11-1noble.20261211.122624`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-cli/copyright`)
 
@@ -11692,11 +11746,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-cli/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-cmake=4.6.10-1noble.20261103.204039`
+### `dpkg` source package: `ros-jazzy-rosidl-cmake=4.6.11-1noble.20261212.043922`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-cmake=4.6.10-1noble.20261103.204039`
+- `ros-jazzy-rosidl-cmake=4.6.11-1noble.20261212.043922`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-cmake/copyright`)
 
@@ -11706,11 +11760,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-core-generators=0.2.1-1noble.20261104.171153`
+### `dpkg` source package: `ros-jazzy-rosidl-core-generators=0.2.1-1noble.20261212.045946`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-core-generators=0.2.1-1noble.20261104.171153`
+- `ros-jazzy-rosidl-core-generators=0.2.1-1noble.20261212.045946`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-core-generators/copyright`)
 
@@ -11720,11 +11774,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-core-generators/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-core-runtime=0.2.1-1noble.20261104.171211`
+### `dpkg` source package: `ros-jazzy-rosidl-core-runtime=0.2.1-1noble.20261212.045940`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-core-runtime=0.2.1-1noble.20261104.171211`
+- `ros-jazzy-rosidl-core-runtime=0.2.1-1noble.20261212.045940`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-core-runtime/copyright`)
 
@@ -11734,11 +11788,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-core-runtime/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-default-generators=1.6.1-1noble.20261105.052201`
+### `dpkg` source package: `ros-jazzy-rosidl-default-generators=1.6.1-1noble.20261212.061330`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-default-generators=1.6.1-1noble.20261105.052201`
+- `ros-jazzy-rosidl-default-generators=1.6.1-1noble.20261212.061330`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-default-generators/copyright`)
 
@@ -11748,11 +11802,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-default-generators/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-default-runtime=1.6.1-1noble.20261105.052217`
+### `dpkg` source package: `ros-jazzy-rosidl-default-runtime=1.6.1-1noble.20261212.052439`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-default-runtime=1.6.1-1noble.20261105.052217`
+- `ros-jazzy-rosidl-default-runtime=1.6.1-1noble.20261212.052439`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-default-runtime/copyright`)
 
@@ -11762,11 +11816,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-default-runtime/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-dynamic-typesupport-fastrtps=0.1.0-3noble.20261104.091828`
+### `dpkg` source package: `ros-jazzy-rosidl-dynamic-typesupport-fastrtps=0.1.0-3noble.20261212.043746`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-dynamic-typesupport-fastrtps=0.1.0-3noble.20261104.091828`
+- `ros-jazzy-rosidl-dynamic-typesupport-fastrtps=0.1.0-3noble.20261212.043746`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-dynamic-typesupport-fastrtps/copyright`)
 
@@ -11776,11 +11830,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-dynamic-typesupport-fas
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-dynamic-typesupport=0.1.2-3noble.20261104.091531`
+### `dpkg` source package: `ros-jazzy-rosidl-dynamic-typesupport=0.1.2-3noble.20261212.043440`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-dynamic-typesupport=0.1.2-3noble.20261104.091531`
+- `ros-jazzy-rosidl-dynamic-typesupport=0.1.2-3noble.20261212.043440`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-dynamic-typesupport/copyright`)
 
@@ -11790,11 +11844,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-dynamic-typesupport/cop
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-generator-c=4.6.10-1noble.20261104.081142`
+### `dpkg` source package: `ros-jazzy-rosidl-generator-c=4.6.11-1noble.20261212.044223`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-generator-c=4.6.10-1noble.20261104.081142`
+- `ros-jazzy-rosidl-generator-c=4.6.11-1noble.20261212.044223`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-c/copyright`)
 
@@ -11804,11 +11858,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-c/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-generator-cpp=4.6.10-1noble.20261104.091921`
+### `dpkg` source package: `ros-jazzy-rosidl-generator-cpp=4.6.11-1noble.20261212.045209`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-generator-cpp=4.6.10-1noble.20261104.091921`
+- `ros-jazzy-rosidl-generator-cpp=4.6.11-1noble.20261212.045209`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-cpp/copyright`)
 
@@ -11818,11 +11872,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-cpp/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-generator-py=0.22.2-1noble.20261104.170349`
+### `dpkg` source package: `ros-jazzy-rosidl-generator-py=0.22.2-1noble.20261212.045040`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-generator-py=0.22.2-1noble.20261104.170349`
+- `ros-jazzy-rosidl-generator-py=0.22.2-1noble.20261212.045040`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-py/copyright`)
 
@@ -11832,11 +11886,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-py/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-generator-rs=0.5.0-1noble.20261104.092037`
+### `dpkg` source package: `ros-jazzy-rosidl-generator-rs=0.5.0-1noble.20261212.045022`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-generator-rs=0.5.0-1noble.20261104.092037`
+- `ros-jazzy-rosidl-generator-rs=0.5.0-1noble.20261212.045022`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-rs/copyright`)
 
@@ -11846,11 +11900,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-rs/copyright`
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-generator-type-description=4.6.10-1noble.20261103.162049`
+### `dpkg` source package: `ros-jazzy-rosidl-generator-type-description=4.6.11-1noble.20261211.143623`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-generator-type-description=4.6.10-1noble.20261103.162049`
+- `ros-jazzy-rosidl-generator-type-description=4.6.11-1noble.20261211.143623`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-type-description/copyright`)
 
@@ -11860,11 +11914,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-generator-type-descript
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-parser=4.6.10-1noble.20261103.145923`
+### `dpkg` source package: `ros-jazzy-rosidl-parser=4.6.11-1noble.20261211.143434`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-parser=4.6.10-1noble.20261103.145923`
+- `ros-jazzy-rosidl-parser=4.6.11-1noble.20261211.143434`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-parser/copyright`)
 
@@ -11874,11 +11928,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-parser/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-pycommon=4.6.10-1noble.20261103.161734`
+### `dpkg` source package: `ros-jazzy-rosidl-pycommon=4.6.11-1noble.20261212.040550`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-pycommon=4.6.10-1noble.20261103.161734`
+- `ros-jazzy-rosidl-pycommon=4.6.11-1noble.20261212.040550`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-pycommon/copyright`)
 
@@ -11888,11 +11942,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-pycommon/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-runtime-c=4.6.10-1noble.20261104.081319`
+### `dpkg` source package: `ros-jazzy-rosidl-runtime-c=4.6.11-1noble.20261212.043145`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-runtime-c=4.6.10-1noble.20261104.081319`
+- `ros-jazzy-rosidl-runtime-c=4.6.11-1noble.20261212.043145`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-runtime-c/copyright`)
 
@@ -11902,11 +11956,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-runtime-c/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-runtime-cpp=4.6.10-1noble.20261104.091418`
+### `dpkg` source package: `ros-jazzy-rosidl-runtime-cpp=4.6.11-1noble.20261212.044923`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-runtime-cpp=4.6.10-1noble.20261104.091418`
+- `ros-jazzy-rosidl-runtime-cpp=4.6.11-1noble.20261212.044923`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-runtime-cpp/copyright`)
 
@@ -11916,11 +11970,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-runtime-cpp/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-runtime-py=0.13.3-1noble.20261103.162053`
+### `dpkg` source package: `ros-jazzy-rosidl-runtime-py=0.13.3-1noble.20261212.042004`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-runtime-py=0.13.3-1noble.20261103.162053`
+- `ros-jazzy-rosidl-runtime-py=0.13.3-1noble.20261212.042004`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-runtime-py/copyright`)
 
@@ -11930,11 +11984,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-runtime-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-typesupport-c=3.2.3-1noble.20261104.091547`
+### `dpkg` source package: `ros-jazzy-rosidl-typesupport-c=3.2.3-1noble.20261212.044747`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-typesupport-c=3.2.3-1noble.20261104.091547`
+- `ros-jazzy-rosidl-typesupport-c=3.2.3-1noble.20261212.044747`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-c/copyright`)
 
@@ -11944,11 +11998,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-c/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-typesupport-cpp=3.2.3-1noble.20261104.170227`
+### `dpkg` source package: `ros-jazzy-rosidl-typesupport-cpp=3.2.3-1noble.20261212.045635`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-typesupport-cpp=3.2.3-1noble.20261104.170227`
+- `ros-jazzy-rosidl-typesupport-cpp=3.2.3-1noble.20261212.045635`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-cpp/copyright`)
 
@@ -11958,11 +12012,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-cpp/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-typesupport-fastrtps-c=3.6.4-1noble.20261104.170915`
+### `dpkg` source package: `ros-jazzy-rosidl-typesupport-fastrtps-c=3.6.4-1noble.20261212.045646`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-typesupport-fastrtps-c=3.6.4-1noble.20261104.170915`
+- `ros-jazzy-rosidl-typesupport-fastrtps-c=3.6.4-1noble.20261212.045646`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-fastrtps-c/copyright`)
 
@@ -11972,11 +12026,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-fastrtps-c/
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-typesupport-fastrtps-cpp=3.6.4-1noble.20261104.170319`
+### `dpkg` source package: `ros-jazzy-rosidl-typesupport-fastrtps-cpp=3.6.4-1noble.20261212.045351`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-typesupport-fastrtps-cpp=3.6.4-1noble.20261104.170319`
+- `ros-jazzy-rosidl-typesupport-fastrtps-cpp=3.6.4-1noble.20261212.045351`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-fastrtps-cpp/copyright`)
 
@@ -11986,11 +12040,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-fastrtps-cp
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-typesupport-interface=4.6.10-1noble.20261104.080519`
+### `dpkg` source package: `ros-jazzy-rosidl-typesupport-interface=4.6.11-1noble.20261211.143333`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-typesupport-interface=4.6.10-1noble.20261104.080519`
+- `ros-jazzy-rosidl-typesupport-interface=4.6.11-1noble.20261211.143333`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-interface/copyright`)
 
@@ -12000,11 +12054,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-interface/c
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-typesupport-introspection-c=4.6.10-1noble.20261104.091111`
+### `dpkg` source package: `ros-jazzy-rosidl-typesupport-introspection-c=4.6.11-1noble.20261212.044518`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-typesupport-introspection-c=4.6.10-1noble.20261104.091111`
+- `ros-jazzy-rosidl-typesupport-introspection-c=4.6.11-1noble.20261212.044518`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-introspection-c/copyright`)
 
@@ -12014,11 +12068,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-introspecti
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rosidl-typesupport-introspection-cpp=4.6.10-1noble.20261104.092402`
+### `dpkg` source package: `ros-jazzy-rosidl-typesupport-introspection-cpp=4.6.11-1noble.20261212.045406`
 
 Binary Packages:
 
-- `ros-jazzy-rosidl-typesupport-introspection-cpp=4.6.10-1noble.20261104.092402`
+- `ros-jazzy-rosidl-typesupport-introspection-cpp=4.6.11-1noble.20261212.045406`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-introspection-cpp/copyright`)
 
@@ -12028,11 +12082,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rosidl-typesupport-introspecti
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-rpyutils=0.4.2-1noble.20260225.142204`
+### `dpkg` source package: `ros-jazzy-rpyutils=0.4.2-1noble.20261211.121430`
 
 Binary Packages:
 
-- `ros-jazzy-rpyutils=0.4.2-1noble.20260225.142204`
+- `ros-jazzy-rpyutils=0.4.2-1noble.20261211.121430`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rpyutils/copyright`)
 
@@ -12042,11 +12096,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-rpyutils/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-sensor-msgs-py=5.3.8-1noble.20261105.063444`
+### `dpkg` source package: `ros-jazzy-sensor-msgs-py=5.3.8-1noble.20261212.133140`
 
 Binary Packages:
 
-- `ros-jazzy-sensor-msgs-py=5.3.8-1noble.20261105.063444`
+- `ros-jazzy-sensor-msgs-py=5.3.8-1noble.20261212.133140`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sensor-msgs-py/copyright`)
 
@@ -12056,11 +12110,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sensor-msgs-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-sensor-msgs=5.3.8-1noble.20261105.060814`
+### `dpkg` source package: `ros-jazzy-sensor-msgs=5.3.8-1noble.20261212.093941`
 
 Binary Packages:
 
-- `ros-jazzy-sensor-msgs=5.3.8-1noble.20261105.060814`
+- `ros-jazzy-sensor-msgs=5.3.8-1noble.20261212.093941`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sensor-msgs/copyright`)
 
@@ -12070,11 +12124,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sensor-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-service-msgs=2.0.4-1noble.20261104.172346`
+### `dpkg` source package: `ros-jazzy-service-msgs=2.0.4-1noble.20261212.051632`
 
 Binary Packages:
 
-- `ros-jazzy-service-msgs=2.0.4-1noble.20261104.172346`
+- `ros-jazzy-service-msgs=2.0.4-1noble.20261212.051632`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-service-msgs/copyright`)
 
@@ -12084,11 +12138,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-service-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-shape-msgs=5.3.8-1noble.20261105.060831`
+### `dpkg` source package: `ros-jazzy-shape-msgs=5.3.8-1noble.20261212.115416`
 
 Binary Packages:
 
-- `ros-jazzy-shape-msgs=5.3.8-1noble.20261105.060831`
+- `ros-jazzy-shape-msgs=5.3.8-1noble.20261212.115416`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-shape-msgs/copyright`)
 
@@ -12098,11 +12152,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-shape-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-spdlog-vendor=1.6.2-1noble.20260603.150612`
+### `dpkg` source package: `ros-jazzy-spdlog-vendor=1.6.2-1noble.20261211.143631`
 
 Binary Packages:
 
-- `ros-jazzy-spdlog-vendor=1.6.2-1noble.20260603.150612`
+- `ros-jazzy-spdlog-vendor=1.6.2-1noble.20261211.143631`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-spdlog-vendor/copyright`)
 
@@ -12113,11 +12167,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-spdlog-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-sqlite3-vendor=0.26.11-1noble.20260603.150654`
+### `dpkg` source package: `ros-jazzy-sqlite3-vendor=0.26.11-1noble.20261211.143720`
 
 Binary Packages:
 
-- `ros-jazzy-sqlite3-vendor=0.26.11-1noble.20260603.150654`
+- `ros-jazzy-sqlite3-vendor=0.26.11-1noble.20261211.143720`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sqlite3-vendor/copyright`)
 
@@ -12127,11 +12181,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sqlite3-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-sros2-cmake=0.13.6-1noble.20261105.125454`
+### `dpkg` source package: `ros-jazzy-sros2-cmake=0.13.6-1noble.20261212.153453`
 
 Binary Packages:
 
-- `ros-jazzy-sros2-cmake=0.13.6-1noble.20261105.125454`
+- `ros-jazzy-sros2-cmake=0.13.6-1noble.20261212.153453`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sros2-cmake/copyright`)
 
@@ -12141,11 +12195,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sros2-cmake/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-sros2=0.13.6-1noble.20261105.102428`
+### `dpkg` source package: `ros-jazzy-sros2=0.13.6-1noble.20261212.153031`
 
 Binary Packages:
 
-- `ros-jazzy-sros2=0.13.6-1noble.20261105.102428`
+- `ros-jazzy-sros2=0.13.6-1noble.20261212.153031`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sros2/copyright`)
 
@@ -12155,11 +12209,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-sros2/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-statistics-msgs=2.0.4-1noble.20261105.053737`
+### `dpkg` source package: `ros-jazzy-statistics-msgs=2.0.4-1noble.20261212.062809`
 
 Binary Packages:
 
-- `ros-jazzy-statistics-msgs=2.0.4-1noble.20261105.053737`
+- `ros-jazzy-statistics-msgs=2.0.4-1noble.20261212.062809`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-statistics-msgs/copyright`)
 
@@ -12169,11 +12223,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-statistics-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-std-msgs=5.3.8-1noble.20261105.053803`
+### `dpkg` source package: `ros-jazzy-std-msgs=5.3.8-1noble.20261212.062806`
 
 Binary Packages:
 
-- `ros-jazzy-std-msgs=5.3.8-1noble.20261105.053803`
+- `ros-jazzy-std-msgs=5.3.8-1noble.20261212.062806`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-std-msgs/copyright`)
 
@@ -12183,11 +12237,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-std-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-std-srvs=5.3.8-1noble.20261105.053807`
+### `dpkg` source package: `ros-jazzy-std-srvs=5.3.8-1noble.20261212.121213`
 
 Binary Packages:
 
-- `ros-jazzy-std-srvs=5.3.8-1noble.20261105.053807`
+- `ros-jazzy-std-srvs=5.3.8-1noble.20261212.121213`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-std-srvs/copyright`)
 
@@ -12197,11 +12251,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-std-srvs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-stereo-image-proc=5.0.13-1noble.20261105.112125`
+### `dpkg` source package: `ros-jazzy-stereo-image-proc=5.0.13-1noble.20261212.172758`
 
 Binary Packages:
 
-- `ros-jazzy-stereo-image-proc=5.0.13-1noble.20261105.112125`
+- `ros-jazzy-stereo-image-proc=5.0.13-1noble.20261212.172758`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-stereo-image-proc/copyright`)
 
@@ -12211,11 +12265,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-stereo-image-proc/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-stereo-msgs=5.3.8-1noble.20261105.061719`
+### `dpkg` source package: `ros-jazzy-stereo-msgs=5.3.8-1noble.20261212.115407`
 
 Binary Packages:
 
-- `ros-jazzy-stereo-msgs=5.3.8-1noble.20261105.061719`
+- `ros-jazzy-stereo-msgs=5.3.8-1noble.20261212.115407`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-stereo-msgs/copyright`)
 
@@ -12225,11 +12279,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-stereo-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-bullet=0.36.23-1noble.20261105.105004`
+### `dpkg` source package: `ros-jazzy-tf2-bullet=0.36.23-1noble.20261212.230401`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-bullet=0.36.23-1noble.20261105.105004`
+- `ros-jazzy-tf2-bullet=0.36.23-1noble.20261212.230401`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-bullet/copyright`)
 
@@ -12239,11 +12293,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-bullet/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-eigen-kdl=0.36.23-1noble.20261105.083803`
+### `dpkg` source package: `ros-jazzy-tf2-eigen-kdl=0.36.23-1noble.20261212.140225`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-eigen-kdl=0.36.23-1noble.20261105.083803`
+- `ros-jazzy-tf2-eigen-kdl=0.36.23-1noble.20261212.140225`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-eigen-kdl/copyright`)
 
@@ -12253,11 +12307,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-eigen-kdl/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-eigen=0.36.23-1noble.20261105.104956`
+### `dpkg` source package: `ros-jazzy-tf2-eigen=0.36.23-1noble.20261212.230408`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-eigen=0.36.23-1noble.20261105.104956`
+- `ros-jazzy-tf2-eigen=0.36.23-1noble.20261212.230408`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-eigen/copyright`)
 
@@ -12267,11 +12321,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-eigen/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-geometry-msgs=0.36.23-1noble.20261105.105021`
+### `dpkg` source package: `ros-jazzy-tf2-geometry-msgs=0.36.23-1noble.20261212.164739`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-geometry-msgs=0.36.23-1noble.20261105.105021`
+- `ros-jazzy-tf2-geometry-msgs=0.36.23-1noble.20261212.164739`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-geometry-msgs/copyright`)
 
@@ -12281,11 +12335,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-geometry-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-kdl=0.36.23-1noble.20261105.105217`
+### `dpkg` source package: `ros-jazzy-tf2-kdl=0.36.23-1noble.20261212.164739`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-kdl=0.36.23-1noble.20261105.105217`
+- `ros-jazzy-tf2-kdl=0.36.23-1noble.20261212.164739`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-kdl/copyright`)
 
@@ -12295,11 +12349,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-kdl/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-msgs=0.36.23-1noble.20261105.060904`
+### `dpkg` source package: `ros-jazzy-tf2-msgs=0.36.23-1noble.20261212.093951`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-msgs=0.36.23-1noble.20261105.060904`
+- `ros-jazzy-tf2-msgs=0.36.23-1noble.20261212.093951`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-msgs/copyright`)
 
@@ -12309,11 +12363,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-py=0.36.23-1noble.20261105.091749`
+### `dpkg` source package: `ros-jazzy-tf2-py=0.36.23-1noble.20261212.152925`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-py=0.36.23-1noble.20261105.091749`
+- `ros-jazzy-tf2-py=0.36.23-1noble.20261212.152925`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-py/copyright`)
 
@@ -12323,11 +12377,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-ros-py=0.36.23-1noble.20261105.092016`
+### `dpkg` source package: `ros-jazzy-tf2-ros-py=0.36.23-1noble.20261212.153320`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-ros-py=0.36.23-1noble.20261105.092016`
+- `ros-jazzy-tf2-ros-py=0.36.23-1noble.20261212.153320`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-ros-py/copyright`)
 
@@ -12337,11 +12391,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-ros-py/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-ros=0.36.23-1noble.20261105.103321`
+### `dpkg` source package: `ros-jazzy-tf2-ros=0.36.23-1noble.20261212.155601`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-ros=0.36.23-1noble.20261105.103321`
+- `ros-jazzy-tf2-ros=0.36.23-1noble.20261212.155601`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-ros/copyright`)
 
@@ -12351,11 +12405,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-ros/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-sensor-msgs=0.36.23-1noble.20261105.104423`
+### `dpkg` source package: `ros-jazzy-tf2-sensor-msgs=0.36.23-1noble.20261212.164740`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-sensor-msgs=0.36.23-1noble.20261105.104423`
+- `ros-jazzy-tf2-sensor-msgs=0.36.23-1noble.20261212.164740`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-sensor-msgs/copyright`)
 
@@ -12365,11 +12419,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-sensor-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2-tools=0.36.23-1noble.20261105.092155`
+### `dpkg` source package: `ros-jazzy-tf2-tools=0.36.23-1noble.20261212.153431`
 
 Binary Packages:
 
-- `ros-jazzy-tf2-tools=0.36.23-1noble.20261105.092155`
+- `ros-jazzy-tf2-tools=0.36.23-1noble.20261212.153431`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-tools/copyright`)
 
@@ -12379,11 +12433,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2-tools/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tf2=0.36.23-1noble.20261105.065623`
+### `dpkg` source package: `ros-jazzy-tf2=0.36.23-1noble.20261212.135701`
 
 Binary Packages:
 
-- `ros-jazzy-tf2=0.36.23-1noble.20261105.065623`
+- `ros-jazzy-tf2=0.36.23-1noble.20261212.135701`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2/copyright`)
 
@@ -12393,11 +12447,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tf2/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-theora-image-transport=4.0.7-1noble.20261105.115751`
+### `dpkg` source package: `ros-jazzy-theora-image-transport=4.0.7-1noble.20261212.161420`
 
 Binary Packages:
 
-- `ros-jazzy-theora-image-transport=4.0.7-1noble.20261105.115751`
+- `ros-jazzy-theora-image-transport=4.0.7-1noble.20261212.161420`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-theora-image-transport/copyright`)
 
@@ -12407,11 +12461,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-theora-image-transport/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tinyxml2-vendor=0.9.2-1noble.20260225.230621`
+### `dpkg` source package: `ros-jazzy-tinyxml2-vendor=0.9.2-1noble.20261211.144204`
 
 Binary Packages:
 
-- `ros-jazzy-tinyxml2-vendor=0.9.2-1noble.20260225.230621`
+- `ros-jazzy-tinyxml2-vendor=0.9.2-1noble.20261211.144204`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tinyxml2-vendor/copyright`)
 
@@ -12421,11 +12475,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tinyxml2-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tracetools-image-pipeline=5.0.13-1noble.20261031.122020`
+### `dpkg` source package: `ros-jazzy-tracetools-image-pipeline=5.0.13-1noble.20261212.035420`
 
 Binary Packages:
 
-- `ros-jazzy-tracetools-image-pipeline=5.0.13-1noble.20261031.122020`
+- `ros-jazzy-tracetools-image-pipeline=5.0.13-1noble.20261212.035420`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tracetools-image-pipeline/copyright`)
 
@@ -12435,11 +12489,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tracetools-image-pipeline/copy
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-tracetools=8.2.6-1noble.20261031.121956`
+### `dpkg` source package: `ros-jazzy-tracetools=8.2.7-1noble.20261212.035301`
 
 Binary Packages:
 
-- `ros-jazzy-tracetools=8.2.6-1noble.20261031.121956`
+- `ros-jazzy-tracetools=8.2.7-1noble.20261212.035301`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tracetools/copyright`)
 
@@ -12449,11 +12503,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-tracetools/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-trajectory-msgs=5.3.8-1noble.20261105.060952`
+### `dpkg` source package: `ros-jazzy-trajectory-msgs=5.3.8-1noble.20261212.093952`
 
 Binary Packages:
 
-- `ros-jazzy-trajectory-msgs=5.3.8-1noble.20261105.060952`
+- `ros-jazzy-trajectory-msgs=5.3.8-1noble.20261212.093952`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-trajectory-msgs/copyright`)
 
@@ -12463,11 +12517,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-trajectory-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-type-description-interfaces=2.0.4-1noble.20261105.051836`
+### `dpkg` source package: `ros-jazzy-type-description-interfaces=2.0.4-1noble.20261212.052045`
 
 Binary Packages:
 
-- `ros-jazzy-type-description-interfaces=2.0.4-1noble.20261105.051836`
+- `ros-jazzy-type-description-interfaces=2.0.4-1noble.20261212.052045`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-type-description-interfaces/copyright`)
 
@@ -12477,11 +12531,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-type-description-interfaces/co
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-uncrustify-vendor=3.0.1-1noble.20260225.230730`
+### `dpkg` source package: `ros-jazzy-uncrustify-vendor=3.0.1-1noble.20261211.143802`
 
 Binary Packages:
 
-- `ros-jazzy-uncrustify-vendor=3.0.1-1noble.20260225.230730`
+- `ros-jazzy-uncrustify-vendor=3.0.1-1noble.20261211.143802`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-uncrustify-vendor/copyright`)
 
@@ -12492,11 +12546,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-uncrustify-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-unique-identifier-msgs=2.5.1-1noble.20261104.171806`
+### `dpkg` source package: `ros-jazzy-unique-identifier-msgs=2.5.1-1noble.20261212.050230`
 
 Binary Packages:
 
-- `ros-jazzy-unique-identifier-msgs=2.5.1-1noble.20261104.171806`
+- `ros-jazzy-unique-identifier-msgs=2.5.1-1noble.20261212.050230`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-unique-identifier-msgs/copyright`)
 
@@ -12506,11 +12560,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-unique-identifier-msgs/copyrig
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-urdf-parser-plugin=2.10.1-2noble.20261031.122018`
+### `dpkg` source package: `ros-jazzy-urdf-parser-plugin=2.10.1-2noble.20261212.035420`
 
 Binary Packages:
 
-- `ros-jazzy-urdf-parser-plugin=2.10.1-2noble.20261031.122018`
+- `ros-jazzy-urdf-parser-plugin=2.10.1-2noble.20261212.035420`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-urdf-parser-plugin/copyright`)
 
@@ -12520,11 +12574,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-urdf-parser-plugin/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-urdf=2.10.1-2noble.20261031.123217`
+### `dpkg` source package: `ros-jazzy-urdf=2.10.1-2noble.20261212.045811`
 
 Binary Packages:
 
-- `ros-jazzy-urdf=2.10.1-2noble.20261031.123217`
+- `ros-jazzy-urdf=2.10.1-2noble.20261212.045811`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-urdf/copyright`)
 
@@ -12534,11 +12588,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-urdf/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-urdfdom-headers=1.1.3-1noble.20260603.150728`
+### `dpkg` source package: `ros-jazzy-urdfdom-headers=1.1.3-1noble.20261211.122947`
 
 Binary Packages:
 
-- `ros-jazzy-urdfdom-headers=1.1.3-1noble.20260603.150728`
+- `ros-jazzy-urdfdom-headers=1.1.3-1noble.20261211.122947`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-urdfdom-headers/copyright`)
 
@@ -12548,11 +12602,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-urdfdom-headers/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-urdfdom=4.0.2-1noble.20260603.151654`
+### `dpkg` source package: `ros-jazzy-urdfdom=4.0.2-1noble.20261211.144425`
 
 Binary Packages:
 
-- `ros-jazzy-urdfdom=4.0.2-1noble.20260603.151654`
+- `ros-jazzy-urdfdom=4.0.2-1noble.20261211.144425`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-urdfdom/copyright`)
 
@@ -12562,11 +12616,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-urdfdom/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-vision-opencv=4.1.0-1noble.20261105.101505`
+### `dpkg` source package: `ros-jazzy-vision-opencv=4.1.0-1noble.20261212.180251`
 
 Binary Packages:
 
-- `ros-jazzy-vision-opencv=4.1.0-1noble.20261105.101505`
+- `ros-jazzy-vision-opencv=4.1.0-1noble.20261212.180251`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-vision-opencv/copyright`)
 
@@ -12577,11 +12631,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-vision-opencv/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-visualization-msgs=5.3.8-1noble.20261105.062110`
+### `dpkg` source package: `ros-jazzy-visualization-msgs=5.3.8-1noble.20261212.114208`
 
 Binary Packages:
 
-- `ros-jazzy-visualization-msgs=5.3.8-1noble.20261105.062110`
+- `ros-jazzy-visualization-msgs=5.3.8-1noble.20261212.114208`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-visualization-msgs/copyright`)
 
@@ -12591,11 +12645,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-visualization-msgs/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-yaml-cpp-vendor=9.0.1-1noble.20260225.230938`
+### `dpkg` source package: `ros-jazzy-yaml-cpp-vendor=9.0.1-1noble.20261211.143826`
 
 Binary Packages:
 
-- `ros-jazzy-yaml-cpp-vendor=9.0.1-1noble.20260225.230938`
+- `ros-jazzy-yaml-cpp-vendor=9.0.1-1noble.20261211.143826`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-yaml-cpp-vendor/copyright`)
 
@@ -12606,11 +12660,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-yaml-cpp-vendor/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-zstd-image-transport=4.0.7-1noble.20261105.115915`
+### `dpkg` source package: `ros-jazzy-zstd-image-transport=4.0.7-1noble.20261212.230607`
 
 Binary Packages:
 
-- `ros-jazzy-zstd-image-transport=4.0.7-1noble.20261105.115915`
+- `ros-jazzy-zstd-image-transport=4.0.7-1noble.20261212.230607`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-zstd-image-transport/copyright`)
 
@@ -12620,11 +12674,11 @@ Licenses: (parsed from: `/usr/share/doc/ros-jazzy-zstd-image-transport/copyright
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `ros-jazzy-zstd-vendor=0.26.11-1noble.20260603.150731`
+### `dpkg` source package: `ros-jazzy-zstd-vendor=0.26.11-1noble.20261211.144013`
 
 Binary Packages:
 
-- `ros-jazzy-zstd-vendor=0.26.11-1noble.20260603.150731`
+- `ros-jazzy-zstd-vendor=0.26.11-1noble.20261211.144013`
 
 Licenses: (parsed from: `/usr/share/doc/ros-jazzy-zstd-vendor/copyright`)
 
@@ -12755,21 +12809,26 @@ $ apt-get source -qq --print-uris sensible-utils=0.0.22
 'http://archive.ubuntu.com/ubuntu/pool/main/s/sensible-utils/sensible-utils_0.0.22.tar.xz' sensible-utils_0.0.22.tar.xz 74412 SHA512:c35ac6f9a27bf21bd496acb5ada2fd2e5eb101d661fe49a505a80dc507eea314b8b29388ae4852c14aff547fef8938f48a14898c49cf951d7ab13ccf48e77ed5
 ```
 
-### `dpkg` source package: `setuptools=68.1.2-2ubuntu1.2`
+### `dpkg` source package: `setuptools=68.1.2-2ubuntu1.3`
 
 Binary Packages:
 
-- `python3-pkg-resources=68.1.2-2ubuntu1.2`
-- `python3-setuptools=68.1.2-2ubuntu1.2`
+- `python3-pkg-resources=68.1.2-2ubuntu1.3`
+- `python3-setuptools=68.1.2-2ubuntu1.3`
 
 Licenses: (parsed from: `/usr/share/doc/python3-pkg-resources/copyright`, `/usr/share/doc/python3-setuptools/copyright`)
 
 - `Apache-2.0`
 - `BSD-3-clause`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris setuptools=68.1.2-2ubuntu1.3
+'http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_68.1.2.orig.tar.gz' setuptools_68.1.2.orig.tar.gz 2198001 SHA512:a5a84102ce72f38162b190b91286013cb8660b45f383df04fba65e38c658a5c5b93cdf05f789436618fa596b3ca6688a7c54d31d6d10b729124d3b135660c328
+'http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_68.1.2-2ubuntu1.3.debian.tar.xz' setuptools_68.1.2-2ubuntu1.3.debian.tar.xz 19968 SHA512:cd6fb8f6a718bbedf35ad1f1de686cd6ecd0bceb776c617542bc638d1a03b74a2baa1a0ea32b092675649ba77e8ec4c9b9a044fe4723f981715af152cc6991d7
+'http://archive.ubuntu.com/ubuntu/pool/main/s/setuptools/setuptools_68.1.2-2ubuntu1.3.dsc' setuptools_68.1.2-2ubuntu1.3.dsc 2255 SHA512:4975ad911b28c36a90df03c8d1b7b74839212886d03641315f7cca0bc054f1e26d45643d0e849c7cab14b0fe27b04c0a1ab808aaddf6a9f7b2a10d815ce019ed
+```
 
 ### `dpkg` source package: `sgml-base=1.31`
 
@@ -13089,15 +13148,9 @@ Licenses: (parsed from: `/usr/share/doc/sudo/copyright`)
 - `other`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sudo=1.9.15p5-3ubuntu5.24.04.5
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.15p5.orig.tar.gz' sudo_1.9.15p5.orig.tar.gz 5306611 SHA512:ebac69719de2fe7bd587924701bdd24149bf376a68b17ec02f69b2b96d4bb6fa5eb8260a073ec5ea046d3ac69bb5b1c0b9d61709fe6a56f1f66e40817a70b15a
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.15p5.orig.tar.gz.asc' sudo_1.9.15p5.orig.tar.gz.asc 833 SHA512:2447b8b660d8902594a9e809cd96fef8c6074223ced086c1a81453fbe509c387f48f6c2817c802c7d7f3225fcea2539a0e420a4fb120384de5535abec8d60f34
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.15p5-3ubuntu5.24.04.5.debian.tar.xz' sudo_1.9.15p5-3ubuntu5.24.04.5.debian.tar.xz 79676 SHA512:7f7f8d2783bb4fb167ec34c7713c92e8a3ac2366b7521c7f66ab45fbc9de5db2ebb89ba969fed0314307526af3bb818ceae218f8f349e838ffe1b6baf0d6d0ed
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.15p5-3ubuntu5.24.04.5.dsc' sudo_1.9.15p5-3ubuntu5.24.04.5.dsc 2763 SHA512:6a27a77b56433d4b8b376afa9a588435dc520854e8628713e8ae076274b8b4ed1d12c98971adb87c5e64953d5578c8ad365806e2c0ec826cc05b3fc0d8913561
-```
 
 ### `dpkg` source package: `superlu=6.0.1+dfsg1-1build1`
 
