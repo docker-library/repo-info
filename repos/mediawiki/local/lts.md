@@ -1,9 +1,9 @@
-# `mediawiki:1.47.1`
+# `mediawiki:1.47.2`
 
 ## Docker Metadata
 
-- Image ID: `sha256:f7c290a3905b2bf6677d1eea9d944f1fb94eb4b824e63fa2f6f39ae9f6666879`
-- Created: `2026-12-19T03:38:03.206334341Z`
+- Image ID: `sha256:9a9d33daeac41a8a76ca165f60c02c3694ea94758b6af3f34d6085c1968deea0`
+- Created: `2026-12-26T22:52:07.233402888Z`
 - Virtual Size: ~ 1.14 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -24,7 +24,7 @@
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.3.38.tar.xz.asc`
   - `PHP_SHA256=c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415`
   - `MEDIAWIKI_MAJOR_VERSION=1.47`
-  - `MEDIAWIKI_VERSION=1.47.1`
+  - `MEDIAWIKI_VERSION=1.47.2`
 
 ## `dpkg` (`.deb`-based packages)
 

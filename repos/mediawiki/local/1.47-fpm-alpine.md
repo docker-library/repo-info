@@ -1,10 +1,10 @@
-# `mediawiki:1.47.1-fpm-alpine`
+# `mediawiki:1.47.2-fpm-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:f12770350cbb38f89e588b8c1fe0565083f9950b3b653c04533c05c2e4391cb0`
-- Created: `2026-12-17T15:28:09.766604003Z`
-- Virtual Size: ~ 629.74 Mb  
+- Image ID: `sha256:1fdfa4fb75478c41f317b1fdd487e687a8eaaea73dac22c2540f9828b8775fea`
+- Created: `2026-12-26T22:52:16.049166104Z`
+- Virtual Size: ~ 630.08 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-php-entrypoint"]`
@@ -22,7 +22,7 @@
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.3.38.tar.xz.asc`
   - `PHP_SHA256=c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415`
   - `MEDIAWIKI_MAJOR_VERSION=1.47`
-  - `MEDIAWIKI_VERSION=1.47.1`
+  - `MEDIAWIKI_VERSION=1.47.2`
 
 ## `apk` (`.apk`-based packages)
 
