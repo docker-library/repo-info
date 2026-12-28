@@ -1,10 +1,10 @@
-# `espocrm:10.1.8-apache`
+# `espocrm:10.1.9-apache`
 
 ## Docker Metadata
 
-- Image ID: `sha256:936a74801fa2f3d7b80e3e186126736c7d68e57013364312084f79ee75c89366`
-- Created: `2026-12-22T00:43:07.847225497Z`
-- Virtual Size: ~ 708.18 Mb  
+- Image ID: `sha256:582341ce866e4b4605db023ac4a8cefa36bfc68c9206b15b0fcba715dbadac63`
+- Created: `2026-12-26T23:06:41.263559084Z`
+- Virtual Size: ~ 709.61 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -23,8 +23,8 @@
   - `PHP_URL=https://www.php.net/distributions/php-8.4.29.tar.xz`
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.4.29.tar.xz.asc`
   - `PHP_SHA256=f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47`
-  - `ESPOCRM_VERSION=10.1.8`
-  - `ESPOCRM_SHA256=008bf74fcaf692718b40b37b4e45034e5ff179f7f5474e4f244edf32a0bbfce1`
+  - `ESPOCRM_VERSION=10.1.9`
+  - `ESPOCRM_SHA256=5b2464fffc313f01e83ca8ec31023539a6f952f7414a0752660862516104f31b`
 - Labels:
   - `org.opencontainers.image.description=EspoCRM is a free and open-source CRM platform.`
   - `org.opencontainers.image.source=https://github.com/espocrm/espocrm`
