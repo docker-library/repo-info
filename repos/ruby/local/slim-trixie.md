@@ -1,19 +1,19 @@
-# `ruby:4.0.10-slim-trixie`
+# `ruby:4.1.0-slim-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:b89c8302491f3f884476290708525504986e041e33515c98e5ab8d3ccb4a070c`
-- Created: `2026-12-19T03:07:12.171463074Z`
-- Virtual Size: ~ 173.54 Mb  
+- Image ID: `sha256:e1184c17f4e05472345730d2a51f7215c7eae3d9836fa1ae538acb2e26aa9c5a`
+- Created: `2026-12-27T05:43:10.286260168Z`
+- Virtual Size: ~ 179.84 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["irb"]`
 - Environment:
   - `PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `RUBY_VERSION=4.0.10`
-  - `RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz`
-  - `RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8`
+  - `RUBY_VERSION=4.1.0`
+  - `RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.xz`
+  - `RUBY_DOWNLOAD_SHA256=8376efd7f7bc01d7ab3af91da06f84eac2116092a06f1d01123eef4c0aba0236`
   - `GEM_HOME=/usr/local/bundle`
   - `BUNDLE_SILENCE_ROOT_WARNING=1`
   - `BUNDLE_APP_CONFIG=/usr/local/bundle`

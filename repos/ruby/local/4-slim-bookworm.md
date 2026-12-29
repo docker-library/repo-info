@@ -1,19 +1,19 @@
-# `ruby:4.0.10-slim-bookworm`
+# `ruby:4.1.0-slim-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:089867919b1ffc02e44680b4ea435e5657f61bdf8d1a8003a02eda8e70efbc22`
-- Created: `2026-12-19T03:07:35.566747018Z`
-- Virtual Size: ~ 173.06 Mb  
+- Image ID: `sha256:2cb86ff774709b95aec7a4d90ada0172925a7c9ee8dfb0e9f976669b6e665326`
+- Created: `2026-12-27T05:43:50.452649793Z`
+- Virtual Size: ~ 179.43 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["irb"]`
 - Environment:
   - `PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `RUBY_VERSION=4.0.10`
-  - `RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz`
-  - `RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8`
+  - `RUBY_VERSION=4.1.0`
+  - `RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.xz`
+  - `RUBY_DOWNLOAD_SHA256=8376efd7f7bc01d7ab3af91da06f84eac2116092a06f1d01123eef4c0aba0236`
   - `GEM_HOME=/usr/local/bundle`
   - `BUNDLE_SILENCE_ROOT_WARNING=1`
   - `BUNDLE_APP_CONFIG=/usr/local/bundle`

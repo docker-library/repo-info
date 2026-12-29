@@ -1,19 +1,19 @@
-# `ruby:4.0.10-alpine3.25`
+# `ruby:4.1.0-alpine3.25`
 
 ## Docker Metadata
 
-- Image ID: `sha256:2dec10118243811ddcdff063880e99d2f8b4bdcd678c20a9cb893e720c70354b`
-- Created: `2026-12-16T02:57:42.03063328Z`
-- Virtual Size: ~ 89.53 Mb  
+- Image ID: `sha256:d1ca0694fc8f9fd18a0bc5c069dc616942fb1d2ac7c74d94a23b47a6150f83b5`
+- Created: `2026-12-27T05:44:50.773209164Z`
+- Virtual Size: ~ 102.9 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["irb"]`
 - Environment:
   - `PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `RUBY_VERSION=4.0.10`
-  - `RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz`
-  - `RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8`
+  - `RUBY_VERSION=4.1.0`
+  - `RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.xz`
+  - `RUBY_DOWNLOAD_SHA256=8376efd7f7bc01d7ab3af91da06f84eac2116092a06f1d01123eef4c0aba0236`
   - `GEM_HOME=/usr/local/bundle`
   - `BUNDLE_SILENCE_ROOT_WARNING=1`
   - `BUNDLE_APP_CONFIG=/usr/local/bundle`
