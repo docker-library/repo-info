@@ -1,19 +1,19 @@
-# `haproxy:3.4.10`
+# `haproxy:3.4.11`
 
 ## Docker Metadata
 
-- Image ID: `sha256:d6b5fde0c62b760ee7039de1e95af965e0a518aba2428fb0ebda179372666ccc`
-- Created: `2026-12-19T02:14:19.762101282Z`
-- Virtual Size: ~ 117.04 Mb  
+- Image ID: `sha256:b0ff5b785c61a04b4f82d48ce0283128a0271189ea8074ce54a88bbd70b841f0`
+- Created: `2026-12-28T22:03:45.932105718Z`
+- Virtual Size: ~ 117.07 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["haproxy","-f","/usr/local/etc/haproxy/haproxy.cfg"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `HAPROXY_VERSION=3.4.10`
-  - `HAPROXY_URL=https://www.haproxy.org/download/3.4/src/haproxy-3.4.10.tar.gz`
-  - `HAPROXY_SHA256=ee156db85b0fb409453ba8aa0bcca2330dfede50e855e64a562dae4d35f17d06`
+  - `HAPROXY_VERSION=3.4.11`
+  - `HAPROXY_URL=https://www.haproxy.org/download/3.4/src/haproxy-3.4.11.tar.gz`
+  - `HAPROXY_SHA256=1aa2b702e4a8a9ee59840cfc93ee267df0184b8d8405807c54795ef91972efb7`
 
 ## `dpkg` (`.deb`-based packages)
 
