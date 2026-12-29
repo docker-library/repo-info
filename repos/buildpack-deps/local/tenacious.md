@@ -2991,13 +2991,9 @@ Licenses: (parsed from: `/usr/share/doc/lto-disabled-list/copyright`)
 - `GPL-2`
 - `GPL-2+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris lto-disabled-list=84
-'http://archive.ubuntu.com/ubuntu/pool/main/l/lto-disabled-list/lto-disabled-list_84.tar.xz' lto-disabled-list_84.tar.xz 14796 SHA512:c6503bffe547cb0d8a58df361074e95b66020dd6325ee094501e07cca49bec7516fdeed851b50ae110f06ac3af93c0b24254771a183b37c2cd961acfa480466d
-'http://archive.ubuntu.com/ubuntu/pool/main/l/lto-disabled-list/lto-disabled-list_84.dsc' lto-disabled-list_84.dsc 1441 SHA512:6ef8aa5bffad47fed0572bda97b27539e621af96fb63a2a47ffe2043fa9a9ebefc756e79a55a6a84f811d11bf19d67f7097f4506af9c72ed8966e77cd6be3b50
-```
 
 ### `dpkg` source package: `lz4=1.10.0-10`
 
@@ -3184,14 +3180,9 @@ Licenses: (parsed from: `/usr/share/doc/libmysqlclient-dev/copyright`, `/usr/sha
 - `curl`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris mysql-9.7=9.7.4.1-3ubuntu1
-'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-9.7/mysql-9.7_9.7.4.1.orig.tar.gz' mysql-9.7_9.7.4.1.orig.tar.gz 429555138 SHA512:2801c6842e13cf9ecff04f9f213c259c122d429cb46701b62386133e888388736063af1c28cf67eac0e488532f35b4662e4d9ea13bb49112a884c19a53222c64
-'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-9.7/mysql-9.7_9.7.4.1-3ubuntu1.debian.tar.xz' mysql-9.7_9.7.4.1-3ubuntu1.debian.tar.xz 144700 SHA512:b31982a82f103b904fd1538861e7e61bf55c7a1ea3cbb911baffdaf61a0ce52639cdf9dc0f671985d88fd441612083ef1f3c64b03ac3509500fa83eb585fbadc
-'http://archive.ubuntu.com/ubuntu/pool/main/m/mysql-9.7/mysql-9.7_9.7.4.1-3ubuntu1.dsc' mysql-9.7_9.7.4.1-3ubuntu1.dsc 3487 SHA512:3719c568eccf0579694fd9c3c29619ac48ac329020f7fb202df8989928645de150d41e2c563de56526174bc4d1d7792d0d80f5c5a439b8d34ff7d3e905bde93b
-```
 
 ### `dpkg` source package: `mysql-defaults=1.1.1ubuntu2`
 

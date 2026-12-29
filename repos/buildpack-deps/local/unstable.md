@@ -26,21 +26,13 @@ Licenses: (parsed from: `/usr/share/doc/libacl1/copyright`)
 - `LGPL-2+`
 - `LGPL-2.1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris acl=2.4.0-1
-'http://deb.debian.org/debian/pool/main/a/acl/acl_2.4.0-1.dsc' acl_2.4.0-1.dsc 2624 SHA256:b987ebbeb3d498794bad29cd65301b77384978493d8765c94dba8bad8fa325b6
-'http://deb.debian.org/debian/pool/main/a/acl/acl_2.4.0.orig.tar.xz' acl_2.4.0.orig.tar.xz 384828 SHA256:e661131456d2708a01c614a0f400e11d7d1bfaeb6f3e74b75bb980b72f0161a3
-'http://deb.debian.org/debian/pool/main/a/acl/acl_2.4.0.orig.tar.xz.asc' acl_2.4.0.orig.tar.xz.asc 833 SHA256:5f4f0b9b78821764fe6b88e32aef6ec519628522c211c36706bcb78d6f3f036b
-'http://deb.debian.org/debian/pool/main/a/acl/acl_2.4.0-1.debian.tar.xz' acl_2.4.0-1.debian.tar.xz 47932 SHA256:65931c2fb3e821bda67f8d8d72d77e99ac61502748dcdf38b6805fe89339085e
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/acl/2.4.0-1/
 
-- https://sources.debian.net/src/acl/2.4.0-1/ (for browsing the source)
-- https://sources.debian.net/src/acl/2.4.0-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/acl/2.4.0-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `apr-util=1.6.6-1`
 
@@ -714,21 +706,13 @@ Licenses: (parsed from: `/usr/share/doc/libdav1d7/copyright`)
 - `ISC`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris dav1d=1.5.5-1
-'http://deb.debian.org/debian/pool/main/d/dav1d/dav1d_1.5.5-1.dsc' dav1d_1.5.5-1.dsc 2290 SHA256:8654b01eabef9faf7c14cb755a05d1e5cd477e73a542e400cc0b9979c970b74b
-'http://deb.debian.org/debian/pool/main/d/dav1d/dav1d_1.5.5.orig.tar.xz' dav1d_1.5.5.orig.tar.xz 1051484 SHA256:ca96b1d0ba3f01f55de7231d775892b64994ba061aaeeaaa4f662a390b3abf9e
-'http://deb.debian.org/debian/pool/main/d/dav1d/dav1d_1.5.5.orig.tar.xz.asc' dav1d_1.5.5.orig.tar.xz.asc 195 SHA256:0ffaf154b2e61808041a7fd02790e063a5fb0a5bd22c703fbaaaa0f79d7e633d
-'http://deb.debian.org/debian/pool/main/d/dav1d/dav1d_1.5.5-1.debian.tar.xz' dav1d_1.5.5-1.debian.tar.xz 8652 SHA256:5d5fc81fec0b59b0fa48f19904f5e944de2c758cb22e83086b65fa6a0abf3d89
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/dav1d/1.5.5-1/
 
-- https://sources.debian.net/src/dav1d/1.5.5-1/ (for browsing the source)
-- https://sources.debian.net/src/dav1d/1.5.5-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/dav1d/1.5.5-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `db-defaults=5.3.4`
 
@@ -1513,21 +1497,13 @@ Licenses: (parsed from: `/usr/share/doc/girepository-tools/copyright`, `/usr/sha
 - `cmph`
 - `old-glib-tests`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris glib2.0=2.90.2-1
-'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.2-1.dsc' glib2.0_2.90.2-1.dsc 4923 SHA256:0389f107fc80b0662d0c9f776376bbc53f63b14847c1a60aa718ce9b6c78b792
-'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.2.orig-unicode-data.tar.xz' glib2.0_2.90.2.orig-unicode-data.tar.xz 666552 SHA256:4b55352323696c72187f855981ed1f7d1594a53f257f7803a928749cab9f9f44
-'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.2.orig.tar.xz' glib2.0_2.90.2.orig.tar.xz 5880164 SHA256:edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd
-'http://deb.debian.org/debian/pool/main/g/glib2.0/glib2.0_2.90.2-1.debian.tar.xz' glib2.0_2.90.2-1.debian.tar.xz 146328 SHA256:fd125aedc5f35e73029084900eeabd8b410c3a6348a3e978e13c7b8f5b976521
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/glib2.0/2.90.2-1/
 
-- https://sources.debian.net/src/glib2.0/2.90.2-1/ (for browsing the source)
-- https://sources.debian.net/src/glib2.0/2.90.2-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/glib2.0/2.90.2-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `glibc=2.44-6`
 
@@ -1651,21 +1627,13 @@ Licenses: (parsed from: `/usr/share/doc/dirmngr/copyright`, `/usr/share/doc/gnup
 - `TinySCHEME`
 - `permissive`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris gnupg2=2.4.9-9
-'http://deb.debian.org/debian/pool/main/g/gnupg2/gnupg2_2.4.9-9.dsc' gnupg2_2.4.9-9.dsc 5475 SHA256:63933f5f23e0dbd02f7b56be85139e9b5fe0985b46d788f60582f44dbbd03f82
-'http://deb.debian.org/debian/pool/main/g/gnupg2/gnupg2_2.4.9.orig.tar.bz2' gnupg2_2.4.9.orig.tar.bz2 8086407 SHA256:dd17ab2e9a04fd79d39d853f599cbc852062ddb9ab52a4ddeb4176fd8b302964
-'http://deb.debian.org/debian/pool/main/g/gnupg2/gnupg2_2.4.9.orig.tar.bz2.asc' gnupg2_2.4.9.orig.tar.bz2.asc 265 SHA256:92e5f835c9d7d3b762e8bdc4ed05d705b19138b0097be3ed98eeedce356393e6
-'http://deb.debian.org/debian/pool/main/g/gnupg2/gnupg2_2.4.9-9.debian.tar.xz' gnupg2_2.4.9-9.debian.tar.xz 110464 SHA256:73d7d5143031e134ca6ad31b3e531371a1fb8183d9c2b139f14f20f714b42ffb
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/gnupg2/2.4.9-9/
 
-- https://sources.debian.net/src/gnupg2/2.4.9-9/ (for browsing the source)
-- https://sources.debian.net/src/gnupg2/2.4.9-9/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/gnupg2/2.4.9-9/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `gnutls28=3.8.14-2`
 
@@ -1976,20 +1944,13 @@ Licenses: (parsed from: `/usr/share/doc/libimath-3-2-30/copyright`, `/usr/share/
 
 - `BSD-3-Clause`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris imath=3.2.3-5.1
-'http://deb.debian.org/debian/pool/main/i/imath/imath_3.2.3-5.1.dsc' imath_3.2.3-5.1.dsc 2406 SHA256:54b570181aaec8134f20d052040baf3ad91eeb0f1f9e6e210347c136496bb66f
-'http://deb.debian.org/debian/pool/main/i/imath/imath_3.2.3.orig.tar.gz' imath_3.2.3.orig.tar.gz 695800 SHA256:e10c12b3f21f45bf08e09d4215d9c7691368d747beebd840de0b6fefed2df9f8
-'http://deb.debian.org/debian/pool/main/i/imath/imath_3.2.3-5.1.debian.tar.xz' imath_3.2.3-5.1.debian.tar.xz 8788 SHA256:3bc8a4473b7b8abfba385182fb7ae1ea55df11415e595a74a4d2e48a64804762
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/imath/3.2.3-5.1/
 
-- https://sources.debian.net/src/imath/3.2.3-5.1/ (for browsing the source)
-- https://sources.debian.net/src/imath/3.2.3-5.1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/imath/3.2.3-5.1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `init-system-helpers=1.69+nmu3`
 
@@ -4503,20 +4464,13 @@ Licenses: (parsed from: `/usr/share/doc/libldap-dev/copyright`, `/usr/share/doc/
 - `UMich`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris openldap=2.6.14+dfsg-2
-'http://deb.debian.org/debian/pool/main/o/openldap/openldap_2.6.14%2bdfsg-2.dsc' openldap_2.6.14+dfsg-2.dsc 3413 SHA256:3d110ed9ef9110c297e475f9b01f54c9703d375fd2767935717e72f2d241ac40
-'http://deb.debian.org/debian/pool/main/o/openldap/openldap_2.6.14%2bdfsg.orig.tar.xz' openldap_2.6.14+dfsg.orig.tar.xz 3803392 SHA256:f8e1b8ed7343667b124ecf872bf9f1f38cf36da65f652d77d95ce6995f39a131
-'http://deb.debian.org/debian/pool/main/o/openldap/openldap_2.6.14%2bdfsg-2.debian.tar.xz' openldap_2.6.14+dfsg-2.debian.tar.xz 175912 SHA256:b4c0a5f29516ffba66553f53b9b3fb62253a2b79c7f5dbcc44c5ec34303ae610
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/openldap/2.6.14+dfsg-2/
 
-- https://sources.debian.net/src/openldap/2.6.14+dfsg-2/ (for browsing the source)
-- https://sources.debian.net/src/openldap/2.6.14+dfsg-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/openldap/2.6.14+dfsg-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `openssh=1:10.6p2-1`
 
