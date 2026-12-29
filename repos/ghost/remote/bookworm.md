@@ -1,7 +1,7 @@
 ## `ghost:bookworm`
 
 ```console
-$ docker pull ghost@sha256:ed828750b117c82aa6d35fcb65e8581df2ac68a1820bc4cd10a0d81df1449295
+$ docker pull ghost@sha256:a120d3f6c0ee507c36246d6e911bc43f2e88f49a829f6cca714d1365ada55a4b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16,13 +16,13 @@ $ docker pull ghost@sha256:ed828750b117c82aa6d35fcb65e8581df2ac68a1820bc4cd10a0d
 ### `ghost:bookworm` - linux; amd64
 
 ```console
-$ docker pull ghost@sha256:1778c5748b438a3671d17ac88fe9ff1eb64a7218c8a06e8c6f62ba1ce595b224
+$ docker pull ghost@sha256:2dbef323bae4a88787eef667658f1b4bf3980ba5381ced193a611f6b62bca76c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.1 MB (219089465 bytes)**  
+-	Total Size: **218.9 MB (218885034 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aab4cafc3700533c68c8f4ce7b0573d80b5b42d3a60b34250c2ab82d7ae010d3`
+-	Image ID: `sha256:bc21fc8f440a2f2bfc256442b844b9a11bf979c0c762788b20908211bc42ee59`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node","current\/index.js"]`
 
@@ -45,39 +45,39 @@ COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
 ENTRYPOINT ["docker-entrypoint.sh"]
 # Sat, 19 Dec 2026 02:45:41 GMT
 CMD ["node"]
-# Thu, 24 Dec 2026 22:22:25 GMT
+# Mon, 28 Dec 2026 22:09:06 GMT
 ENV GOSU_VERSION=1.19
-# Thu, 24 Dec 2026 22:22:25 GMT
+# Mon, 28 Dec 2026 22:09:06 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 		dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Thu, 24 Dec 2026 22:22:25 GMT
+# Mon, 28 Dec 2026 22:09:06 GMT
 ENV NODE_ENV=production
-# Thu, 24 Dec 2026 22:22:25 GMT
+# Mon, 28 Dec 2026 22:09:06 GMT
 ENV GHOST_CLI_VERSION=1.35.1
-# Thu, 24 Dec 2026 22:22:25 GMT
+# Mon, 28 Dec 2026 22:09:06 GMT
 ENV GHOST_CLI_SHA=018b09f41429cdc37ba1abbe2f70081ed6053c99
-# Thu, 24 Dec 2026 22:22:25 GMT
+# Mon, 28 Dec 2026 22:09:06 GMT
 ENV GHOST_CLI_INSTALL=/usr/local/lib/ghost-cli
-# Thu, 24 Dec 2026 22:22:38 GMT
+# Mon, 28 Dec 2026 22:09:17 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates git; 		if [ "$(node -p 'process.arch')" = 'arm' ]; then 		npm install -g 'pnpm@11.29.1'; 	else 		corepack enable; 	fi; 		export pnpm_config_pm_on_fail=ignore; 		export XDG_CACHE_HOME=/tmp/xdg-cache XDG_DATA_HOME=/tmp/xdg-data; 		mkdir -p "$GHOST_CLI_INSTALL"; 	cd "$GHOST_CLI_INSTALL"; 	git init --quiet .; 	git remote add origin https://github.com/TryGhost/Ghost-CLI.git; 	git fetch --quiet --depth 1 origin "$GHOST_CLI_SHA"; 	git checkout --quiet FETCH_HEAD; 	[ "$(node -p 'require("./package.json").version')" = "$GHOST_CLI_VERSION" ]; 		pnpm install --prod --frozen-lockfile; 		ln -s "$GHOST_CLI_INSTALL/bin/ghost" /usr/local/bin/ghost; 		rm -rf .git test .github; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		rm -rf /tmp/xdg-cache /tmp/xdg-data; 	npm cache clean --force; 		ghost --version # buildkit
-# Thu, 24 Dec 2026 22:22:38 GMT
+# Mon, 28 Dec 2026 22:09:17 GMT
 ENV GHOST_INSTALL=/var/lib/ghost
-# Thu, 24 Dec 2026 22:22:38 GMT
+# Mon, 28 Dec 2026 22:09:17 GMT
 ENV GHOST_CONTENT=/var/lib/ghost/content
-# Thu, 24 Dec 2026 22:22:38 GMT
-ENV GHOST_VERSION=6.85.1
-# Thu, 24 Dec 2026 22:23:05 GMT
+# Mon, 28 Dec 2026 22:09:17 GMT
+ENV GHOST_VERSION=6.85.2
+# Mon, 28 Dec 2026 22:09:42 GMT
 RUN set -eux; 	mkdir -p "$GHOST_INSTALL"; 	chown node:node "$GHOST_INSTALL"; 		export pnpm_config_pm_on_fail=ignore; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends g++ make python3; 		gosu node ghost install "$GHOST_VERSION" --db mysql --dbhost mysql --no-prompt --no-stack --no-setup --dir "$GHOST_INSTALL"; 		cd "$GHOST_INSTALL"; 	gosu node ghost config --no-prompt --ip '::' --port 2368 --url 'http://localhost:2368'; 	gosu node ghost config paths.contentPath "$GHOST_CONTENT"; 	gosu node node -e 'const fs = require("fs"); const f = "config.production.json"; const c = JSON.parse(fs.readFileSync(f)); c.createInDevelopmentTables = false; fs.writeFileSync(f, JSON.stringify(c, null, 2) + "\n");'; 		gosu node ln -s config.production.json "$GHOST_INSTALL/config.development.json"; 	readlink -f "$GHOST_INSTALL/config.development.json"; 		mv "$GHOST_CONTENT" "$GHOST_INSTALL/content.orig"; 	mkdir -p "$GHOST_CONTENT"; 	chown node:node "$GHOST_CONTENT"; 	chmod 1777 "$GHOST_CONTENT"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		gosu node pnpm store prune; 	gosu node npm cache clean --force; 	npm cache clean --force; 	rm -rf /home/node/.cache/node/corepack /home/node/.cache/node-gyp /home/node/.cache/pnpm; 		cd current; 	gosu node node -e 'require("better-sqlite3"); if (!require("@tryghost/image-transform").canTransformFiles()) throw new Error("sharp not installed");' # buildkit
-# Thu, 24 Dec 2026 22:23:06 GMT
+# Mon, 28 Dec 2026 22:09:42 GMT
 WORKDIR /var/lib/ghost
-# Thu, 24 Dec 2026 22:23:06 GMT
+# Mon, 28 Dec 2026 22:09:42 GMT
 VOLUME [/var/lib/ghost/content]
-# Thu, 24 Dec 2026 22:23:06 GMT
+# Mon, 28 Dec 2026 22:09:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 24 Dec 2026 22:23:06 GMT
+# Mon, 28 Dec 2026 22:09:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 24 Dec 2026 22:23:06 GMT
+# Mon, 28 Dec 2026 22:09:43 GMT
 EXPOSE map[2368/tcp:{}]
-# Thu, 24 Dec 2026 22:23:06 GMT
+# Mon, 28 Dec 2026 22:09:43 GMT
 CMD ["node" "current/index.js"]
 ```
 
@@ -102,61 +102,61 @@ CMD ["node" "current/index.js"]
 		Last Modified: Sat, 19 Dec 2026 02:45:54 GMT  
 		Size: 448.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:45da904c6e89d8814e8070f65282d74ad78915c0da5235827d7d61d49dfe3c11`  
-		Last Modified: Thu, 24 Dec 2026 22:23:51 GMT  
-		Size: 1.2 MB (1247993 bytes)  
+	-	`sha256:37c865a210556d78b9a24063b3d588900bdd28503c061c7f514d97fdd9ec29d0`  
+		Last Modified: Mon, 28 Dec 2026 22:10:25 GMT  
+		Size: 1.2 MB (1248068 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e88542e207e2197a658b02258b45241a2fb229fbc7f3192fbaa004c58cbf064`  
-		Last Modified: Thu, 24 Dec 2026 22:23:52 GMT  
-		Size: 10.8 MB (10814290 bytes)  
+	-	`sha256:bb9b01d8a9b4c086347faa4ca183e596333aab95855142c80f10f1eb8f7dd68c`  
+		Last Modified: Mon, 28 Dec 2026 22:10:25 GMT  
+		Size: 10.8 MB (10814455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ed88dfcbb7eccbd56bdc0ea11ec124b9528cbc75c8f12ff942ee137655bfabe`  
-		Last Modified: Thu, 24 Dec 2026 22:23:54 GMT  
-		Size: 127.1 MB (127052977 bytes)  
+	-	`sha256:d26208007d4990c1406d8b59c6a49165f282a36e39fe2c925226d488499019d4`  
+		Last Modified: Mon, 28 Dec 2026 22:10:28 GMT  
+		Size: 126.8 MB (126848303 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:007fb8a226cd8ec55d9d541f3c98c5d20bab0722ec313a0045041c844c98bc3e`  
-		Last Modified: Thu, 24 Dec 2026 22:23:51 GMT  
-		Size: 541.0 B  
+	-	`sha256:69881a64c2b5b061d879b11383ccbc6ac91516bd9f31efd6738f744733d7477f`  
+		Last Modified: Mon, 28 Dec 2026 22:10:25 GMT  
+		Size: 544.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ghost:bookworm` - unknown; unknown
 
 ```console
-$ docker pull ghost@sha256:2cc4095beb163d483240fe90125929bf7283ea9a1f79e694b0e85a4c25f5a95a
+$ docker pull ghost@sha256:363262b88f056f4abff7174aa24bc97917346b2222052768abf564e1a4f4e378
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.5 MB (4505838 bytes)**  
+-	Total Size: **4.5 MB (4506098 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6e13e9123d00b300806b50aa0965a8300465f1e17bec3986ff0294377d37ebf3`
+-	Image ID: `sha256:b116be46418711aec94c145bb421636dde18da7317187cfc94a44bbabf76b805`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df6f47cc0d9816ed9f00d8ad2d01dd125e6e6903214e647f38c8d95cf8ffd674`  
-		Last Modified: Thu, 24 Dec 2026 22:23:51 GMT  
-		Size: 4.5 MB (4471151 bytes)  
+	-	`sha256:f491cc51650d9d8e376e13316e23e877f40679af6c7040b8f7bf9a455f014723`  
+		Last Modified: Mon, 28 Dec 2026 22:10:25 GMT  
+		Size: 4.5 MB (4471410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ab91990ad819204f21a80ddcd0c6c848563df705ed9ea2de49627869722a9751`  
-		Last Modified: Thu, 24 Dec 2026 22:23:51 GMT  
-		Size: 34.7 KB (34687 bytes)  
+	-	`sha256:0bb2dcfb1e1dd8ae383a0eb32545fdfb7803601a1a5842712b162c52e11811c7`  
+		Last Modified: Mon, 28 Dec 2026 22:10:25 GMT  
+		Size: 34.7 KB (34688 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ghost:bookworm` - linux; arm variant v7
 
 ```console
-$ docker pull ghost@sha256:b5b2bb84d627091b4f07dd896d0069028a7a6611eb6e4797968274bc7ba68d97
+$ docker pull ghost@sha256:33791ef4938bafcb0a2b8a92c4f24d59c623bf544b038be337109c531b473ebd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **218.4 MB (218401641 bytes)**  
+-	Total Size: **218.2 MB (218208756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffd9231f06cca1246d8764048f20fc7069588ef7456f82d33ce951fc5f9ed15c`
+-	Image ID: `sha256:ca8c1cd17e2364e48cbc788bfc652c1a64257e3582b90b4b2480700ccae870f9`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node","current\/index.js"]`
 
@@ -179,39 +179,39 @@ COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
 ENTRYPOINT ["docker-entrypoint.sh"]
 # Sat, 19 Dec 2026 03:22:50 GMT
 CMD ["node"]
-# Thu, 24 Dec 2026 22:22:21 GMT
+# Mon, 28 Dec 2026 22:01:22 GMT
 ENV GOSU_VERSION=1.19
-# Thu, 24 Dec 2026 22:22:21 GMT
+# Mon, 28 Dec 2026 22:01:22 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 		dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Thu, 24 Dec 2026 22:22:21 GMT
+# Mon, 28 Dec 2026 22:01:22 GMT
 ENV NODE_ENV=production
-# Thu, 24 Dec 2026 22:22:21 GMT
+# Mon, 28 Dec 2026 22:01:22 GMT
 ENV GHOST_CLI_VERSION=1.35.1
-# Thu, 24 Dec 2026 22:22:21 GMT
+# Mon, 28 Dec 2026 22:01:22 GMT
 ENV GHOST_CLI_SHA=018b09f41429cdc37ba1abbe2f70081ed6053c99
-# Thu, 24 Dec 2026 22:22:21 GMT
+# Mon, 28 Dec 2026 22:01:22 GMT
 ENV GHOST_CLI_INSTALL=/usr/local/lib/ghost-cli
-# Thu, 24 Dec 2026 22:22:40 GMT
+# Mon, 28 Dec 2026 22:01:43 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates git; 		if [ "$(node -p 'process.arch')" = 'arm' ]; then 		npm install -g 'pnpm@11.29.1'; 	else 		corepack enable; 	fi; 		export pnpm_config_pm_on_fail=ignore; 		export XDG_CACHE_HOME=/tmp/xdg-cache XDG_DATA_HOME=/tmp/xdg-data; 		mkdir -p "$GHOST_CLI_INSTALL"; 	cd "$GHOST_CLI_INSTALL"; 	git init --quiet .; 	git remote add origin https://github.com/TryGhost/Ghost-CLI.git; 	git fetch --quiet --depth 1 origin "$GHOST_CLI_SHA"; 	git checkout --quiet FETCH_HEAD; 	[ "$(node -p 'require("./package.json").version')" = "$GHOST_CLI_VERSION" ]; 		pnpm install --prod --frozen-lockfile; 		ln -s "$GHOST_CLI_INSTALL/bin/ghost" /usr/local/bin/ghost; 		rm -rf .git test .github; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		rm -rf /tmp/xdg-cache /tmp/xdg-data; 	npm cache clean --force; 		ghost --version # buildkit
-# Thu, 24 Dec 2026 22:22:40 GMT
+# Mon, 28 Dec 2026 22:01:43 GMT
 ENV GHOST_INSTALL=/var/lib/ghost
-# Thu, 24 Dec 2026 22:22:40 GMT
+# Mon, 28 Dec 2026 22:01:43 GMT
 ENV GHOST_CONTENT=/var/lib/ghost/content
-# Thu, 24 Dec 2026 22:22:40 GMT
-ENV GHOST_VERSION=6.85.1
-# Thu, 24 Dec 2026 22:23:20 GMT
+# Mon, 28 Dec 2026 22:01:43 GMT
+ENV GHOST_VERSION=6.85.2
+# Mon, 28 Dec 2026 22:02:22 GMT
 RUN set -eux; 	mkdir -p "$GHOST_INSTALL"; 	chown node:node "$GHOST_INSTALL"; 		export pnpm_config_pm_on_fail=ignore; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends g++ make python3; 		gosu node ghost install "$GHOST_VERSION" --db mysql --dbhost mysql --no-prompt --no-stack --no-setup --dir "$GHOST_INSTALL"; 		cd "$GHOST_INSTALL"; 	gosu node ghost config --no-prompt --ip '::' --port 2368 --url 'http://localhost:2368'; 	gosu node ghost config paths.contentPath "$GHOST_CONTENT"; 	gosu node node -e 'const fs = require("fs"); const f = "config.production.json"; const c = JSON.parse(fs.readFileSync(f)); c.createInDevelopmentTables = false; fs.writeFileSync(f, JSON.stringify(c, null, 2) + "\n");'; 		gosu node ln -s config.production.json "$GHOST_INSTALL/config.development.json"; 	readlink -f "$GHOST_INSTALL/config.development.json"; 		mv "$GHOST_CONTENT" "$GHOST_INSTALL/content.orig"; 	mkdir -p "$GHOST_CONTENT"; 	chown node:node "$GHOST_CONTENT"; 	chmod 1777 "$GHOST_CONTENT"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		gosu node pnpm store prune; 	gosu node npm cache clean --force; 	npm cache clean --force; 	rm -rf /home/node/.cache/node/corepack /home/node/.cache/node-gyp /home/node/.cache/pnpm; 		cd current; 	gosu node node -e 'require("better-sqlite3"); if (!require("@tryghost/image-transform").canTransformFiles()) throw new Error("sharp not installed");' # buildkit
-# Thu, 24 Dec 2026 22:23:20 GMT
+# Mon, 28 Dec 2026 22:02:23 GMT
 WORKDIR /var/lib/ghost
-# Thu, 24 Dec 2026 22:23:20 GMT
+# Mon, 28 Dec 2026 22:02:23 GMT
 VOLUME [/var/lib/ghost/content]
-# Thu, 24 Dec 2026 22:23:21 GMT
+# Mon, 28 Dec 2026 22:02:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 24 Dec 2026 22:23:21 GMT
+# Mon, 28 Dec 2026 22:02:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 24 Dec 2026 22:23:21 GMT
+# Mon, 28 Dec 2026 22:02:23 GMT
 EXPOSE map[2368/tcp:{}]
-# Thu, 24 Dec 2026 22:23:21 GMT
+# Mon, 28 Dec 2026 22:02:23 GMT
 CMD ["node" "current/index.js"]
 ```
 
@@ -236,61 +236,61 @@ CMD ["node" "current/index.js"]
 		Last Modified: Sat, 19 Dec 2026 03:23:03 GMT  
 		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e055379edfa706c5967186328e8c250604f2619aa16a2cffc92bd30fb283c529`  
-		Last Modified: Thu, 24 Dec 2026 22:24:10 GMT  
-		Size: 1.2 MB (1214917 bytes)  
+	-	`sha256:4d10d489fe20c72951d34e5ee0d86c0ca7337d703f3104c8f2f8791d76884593`  
+		Last Modified: Mon, 28 Dec 2026 22:03:13 GMT  
+		Size: 1.2 MB (1214959 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa405237fb0d7d18ba3a84ba270584b95d9df9054a7f5904d82807f7eccdac40`  
-		Last Modified: Thu, 24 Dec 2026 22:24:11 GMT  
-		Size: 17.8 MB (17790748 bytes)  
+	-	`sha256:9b967ddf0d7832dcff014e2d911026a921a7a796d197c233afab2f6f28a73e00`  
+		Last Modified: Mon, 28 Dec 2026 22:03:14 GMT  
+		Size: 17.8 MB (17791686 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:590986ddbf795bda4b062b110b7519c3d594c725bcf97afeb55a8f269ad9e9cb`  
-		Last Modified: Thu, 24 Dec 2026 22:24:14 GMT  
-		Size: 129.1 MB (129099586 bytes)  
+	-	`sha256:b7f193a28008452ae4aeaa6da997ff4efdf9d15fd9acde1116f6ef6758e0111b`  
+		Last Modified: Mon, 28 Dec 2026 22:03:16 GMT  
+		Size: 128.9 MB (128905719 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:491e32a7c406fd90eeb07799edb26733ce6e9caa1970c13ddd3e7fe919b88934`  
-		Last Modified: Thu, 24 Dec 2026 22:24:11 GMT  
-		Size: 542.0 B  
+	-	`sha256:3e8a32f08e21eed02083ea43c27300ebcb5b3486c7370419d7b4835dd4d44077`  
+		Last Modified: Mon, 28 Dec 2026 22:03:13 GMT  
+		Size: 544.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ghost:bookworm` - unknown; unknown
 
 ```console
-$ docker pull ghost@sha256:a606942a1d9ff01d43fba3a07fa21f8e3f84de3b624d4fed4e839929f54cc2fa
+$ docker pull ghost@sha256:385f1a970dd2dfcb3e1026ec2eea6856a3f0a59cf726c1829ff91ee2124d7842
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.5 MB (4545004 bytes)**  
+-	Total Size: **4.5 MB (4545263 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7dfc707c2eb4db277f66f5397f2c875f3027d6fd9cef9b80ea6461b8a69b19af`
+-	Image ID: `sha256:40a50156ad5d125d117dfdfce6f9c1a98002b284c960bed3c634232535c25c39`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f40168c7bd65bc28c4074f1a5b2477bef6fcba33c5b02be2bbaf6498fb3bc5f9`  
-		Last Modified: Thu, 24 Dec 2026 22:24:11 GMT  
-		Size: 4.5 MB (4510178 bytes)  
+	-	`sha256:8ea45926ddb67991f6534345cdc7eb7a0fc08336ef8039f0a72a8616cfeeb4c7`  
+		Last Modified: Mon, 28 Dec 2026 22:03:13 GMT  
+		Size: 4.5 MB (4510437 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b64c3418d941a5f18dbbd595bc9b345217091f0f0722912fe6332a10a27bf912`  
-		Last Modified: Thu, 24 Dec 2026 22:24:10 GMT  
+	-	`sha256:77691bbb307b8dfc485f5576ce59f23932f39a7c7d5ed220e714888ae0215a7b`  
+		Last Modified: Mon, 28 Dec 2026 22:03:13 GMT  
 		Size: 34.8 KB (34826 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ghost:bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull ghost@sha256:3956c4d0471d9777b92ff15afdb3fb90a160ed756a9a2f70059539940b1df17a
+$ docker pull ghost@sha256:fa61bbd1ed83f8109794fb3952723dea972776b6ef395b8b8ab21bb8cb83c847
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **219.2 MB (219241488 bytes)**  
+-	Total Size: **219.1 MB (219059550 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53f6ce675055d33cd191d23b6532305fbb50f887f9e1716ac727bfd957d2513a`
+-	Image ID: `sha256:9400c33336d697941ffdd84665ca40f00ed239ee76ea94134d0ed0cb438b458c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node","current\/index.js"]`
 
@@ -313,39 +313,39 @@ COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
 ENTRYPOINT ["docker-entrypoint.sh"]
 # Sat, 19 Dec 2026 02:49:44 GMT
 CMD ["node"]
-# Thu, 24 Dec 2026 22:22:12 GMT
+# Mon, 28 Dec 2026 22:02:35 GMT
 ENV GOSU_VERSION=1.19
-# Thu, 24 Dec 2026 22:22:12 GMT
+# Mon, 28 Dec 2026 22:02:35 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 		dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Thu, 24 Dec 2026 22:22:12 GMT
+# Mon, 28 Dec 2026 22:02:35 GMT
 ENV NODE_ENV=production
-# Thu, 24 Dec 2026 22:22:12 GMT
+# Mon, 28 Dec 2026 22:02:35 GMT
 ENV GHOST_CLI_VERSION=1.35.1
-# Thu, 24 Dec 2026 22:22:12 GMT
+# Mon, 28 Dec 2026 22:02:35 GMT
 ENV GHOST_CLI_SHA=018b09f41429cdc37ba1abbe2f70081ed6053c99
-# Thu, 24 Dec 2026 22:22:12 GMT
+# Mon, 28 Dec 2026 22:02:35 GMT
 ENV GHOST_CLI_INSTALL=/usr/local/lib/ghost-cli
-# Thu, 24 Dec 2026 22:22:26 GMT
+# Mon, 28 Dec 2026 22:02:49 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates git; 		if [ "$(node -p 'process.arch')" = 'arm' ]; then 		npm install -g 'pnpm@11.29.1'; 	else 		corepack enable; 	fi; 		export pnpm_config_pm_on_fail=ignore; 		export XDG_CACHE_HOME=/tmp/xdg-cache XDG_DATA_HOME=/tmp/xdg-data; 		mkdir -p "$GHOST_CLI_INSTALL"; 	cd "$GHOST_CLI_INSTALL"; 	git init --quiet .; 	git remote add origin https://github.com/TryGhost/Ghost-CLI.git; 	git fetch --quiet --depth 1 origin "$GHOST_CLI_SHA"; 	git checkout --quiet FETCH_HEAD; 	[ "$(node -p 'require("./package.json").version')" = "$GHOST_CLI_VERSION" ]; 		pnpm install --prod --frozen-lockfile; 		ln -s "$GHOST_CLI_INSTALL/bin/ghost" /usr/local/bin/ghost; 		rm -rf .git test .github; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		rm -rf /tmp/xdg-cache /tmp/xdg-data; 	npm cache clean --force; 		ghost --version # buildkit
-# Thu, 24 Dec 2026 22:22:26 GMT
+# Mon, 28 Dec 2026 22:02:49 GMT
 ENV GHOST_INSTALL=/var/lib/ghost
-# Thu, 24 Dec 2026 22:22:26 GMT
+# Mon, 28 Dec 2026 22:02:49 GMT
 ENV GHOST_CONTENT=/var/lib/ghost/content
-# Thu, 24 Dec 2026 22:22:26 GMT
-ENV GHOST_VERSION=6.85.1
-# Thu, 24 Dec 2026 22:22:58 GMT
+# Mon, 28 Dec 2026 22:02:49 GMT
+ENV GHOST_VERSION=6.85.2
+# Mon, 28 Dec 2026 22:03:18 GMT
 RUN set -eux; 	mkdir -p "$GHOST_INSTALL"; 	chown node:node "$GHOST_INSTALL"; 		export pnpm_config_pm_on_fail=ignore; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends g++ make python3; 		gosu node ghost install "$GHOST_VERSION" --db mysql --dbhost mysql --no-prompt --no-stack --no-setup --dir "$GHOST_INSTALL"; 		cd "$GHOST_INSTALL"; 	gosu node ghost config --no-prompt --ip '::' --port 2368 --url 'http://localhost:2368'; 	gosu node ghost config paths.contentPath "$GHOST_CONTENT"; 	gosu node node -e 'const fs = require("fs"); const f = "config.production.json"; const c = JSON.parse(fs.readFileSync(f)); c.createInDevelopmentTables = false; fs.writeFileSync(f, JSON.stringify(c, null, 2) + "\n");'; 		gosu node ln -s config.production.json "$GHOST_INSTALL/config.development.json"; 	readlink -f "$GHOST_INSTALL/config.development.json"; 		mv "$GHOST_CONTENT" "$GHOST_INSTALL/content.orig"; 	mkdir -p "$GHOST_CONTENT"; 	chown node:node "$GHOST_CONTENT"; 	chmod 1777 "$GHOST_CONTENT"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		gosu node pnpm store prune; 	gosu node npm cache clean --force; 	npm cache clean --force; 	rm -rf /home/node/.cache/node/corepack /home/node/.cache/node-gyp /home/node/.cache/pnpm; 		cd current; 	gosu node node -e 'require("better-sqlite3"); if (!require("@tryghost/image-transform").canTransformFiles()) throw new Error("sharp not installed");' # buildkit
-# Thu, 24 Dec 2026 22:22:59 GMT
+# Mon, 28 Dec 2026 22:03:19 GMT
 WORKDIR /var/lib/ghost
-# Thu, 24 Dec 2026 22:22:59 GMT
+# Mon, 28 Dec 2026 22:03:19 GMT
 VOLUME [/var/lib/ghost/content]
-# Thu, 24 Dec 2026 22:22:59 GMT
+# Mon, 28 Dec 2026 22:03:19 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 24 Dec 2026 22:22:59 GMT
+# Mon, 28 Dec 2026 22:03:19 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 24 Dec 2026 22:22:59 GMT
+# Mon, 28 Dec 2026 22:03:19 GMT
 EXPOSE map[2368/tcp:{}]
-# Thu, 24 Dec 2026 22:22:59 GMT
+# Mon, 28 Dec 2026 22:03:19 GMT
 CMD ["node" "current/index.js"]
 ```
 
@@ -370,47 +370,47 @@ CMD ["node" "current/index.js"]
 		Last Modified: Sat, 19 Dec 2026 02:49:58 GMT  
 		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2392c8a866a4527238b2620192379ec83bb45d977bb6716ecb2d9513dd34857`  
-		Last Modified: Thu, 24 Dec 2026 22:23:48 GMT  
-		Size: 1.2 MB (1202019 bytes)  
+	-	`sha256:71f3d0d2c798a565ef7a3a5124e2cca89bc5e6c7a4460a9c1fad6b49ab017cbc`  
+		Last Modified: Mon, 28 Dec 2026 22:04:08 GMT  
+		Size: 1.2 MB (1201984 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d75ddad81ce9e7ef639ba1aff78f926d2e3e314b3cb59eee8d87e4252a9acb4`  
-		Last Modified: Thu, 24 Dec 2026 22:23:49 GMT  
-		Size: 10.8 MB (10814564 bytes)  
+	-	`sha256:06275070a0bfaf0c01ea649c53a1fc4f4316d9d52ea97406bb190e1e8bdb50d3`  
+		Last Modified: Mon, 28 Dec 2026 22:04:09 GMT  
+		Size: 10.8 MB (10814498 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4da0375d8c4454b9804ccbbb514e5f4687f788688b5ace4ea3c47383844702e`  
-		Last Modified: Thu, 24 Dec 2026 22:23:51 GMT  
-		Size: 127.3 MB (127317140 bytes)  
+	-	`sha256:8c41b96c7bc7b3ea28bd17393fddf9dbac8a268424f16535f362b0344249cd2a`  
+		Last Modified: Mon, 28 Dec 2026 22:04:11 GMT  
+		Size: 127.1 MB (127135302 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:494d9bbd65898c2018c40f19815fc3af253724fa6f561a25dd25978e6aa2f0f2`  
-		Last Modified: Thu, 24 Dec 2026 22:23:48 GMT  
-		Size: 541.0 B  
+	-	`sha256:e791f7c321bf55e0477be26be1570835d129355572845da668ce39a164c1075f`  
+		Last Modified: Mon, 28 Dec 2026 22:04:08 GMT  
+		Size: 542.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ghost:bookworm` - unknown; unknown
 
 ```console
-$ docker pull ghost@sha256:e932d5f17ddf67b6f370382a8afea8ff4dab72664fa214363067df98f152dc13
+$ docker pull ghost@sha256:c0fe80bf60843be016542c1bed69896503e9787e01c443373ba40b8915eeadcd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.5 MB (4506348 bytes)**  
+-	Total Size: **4.5 MB (4506609 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d4929c27d9e81012e5c3ceb84f25e036fe482bd9945d20f9d7bd54aa42e65ce5`
+-	Image ID: `sha256:d8e7178254c7bd2756d489e48b04efe4d9e50bef69d74a4745f2450db9ee4211`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8caa56e39412e3cd293ca74552996ec6b110a79e133f051fa79d3ce59faa650b`  
-		Last Modified: Thu, 24 Dec 2026 22:23:48 GMT  
-		Size: 4.5 MB (4471480 bytes)  
+	-	`sha256:d59260c0f6caf25734027c8a6837a3b40d8e93a0e06ec02f1407a079db8d64d2`  
+		Last Modified: Mon, 28 Dec 2026 22:04:08 GMT  
+		Size: 4.5 MB (4471739 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cadfe219cb9ed0b38de61eb22bcc42cd52e39dedb29dc758096b2af3e2a1e5e8`  
-		Last Modified: Thu, 24 Dec 2026 22:23:48 GMT  
-		Size: 34.9 KB (34868 bytes)  
+	-	`sha256:cd85c9c9d5484bc41c9327922df62281eeceda6f8e2483721d1a238a7fbdf0d1`  
+		Last Modified: Mon, 28 Dec 2026 22:04:08 GMT  
+		Size: 34.9 KB (34870 bytes)  
 		MIME: application/vnd.in-toto+json
