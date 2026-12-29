@@ -1,11 +1,11 @@
 ## `golang:tip-20261225-alpine`
 
 ```console
-$ docker pull golang@sha256:a9600df8e77bc4b6fc7bd0b9e858a48d3fd71dd362ba418342272e9f37031b50
+$ docker pull golang@sha256:e5dd13f30c772fdb2c289576fe1ab068d4bdcef79159b741d50d0eec742f7e80
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -17,6 +17,8 @@ $ docker pull golang@sha256:a9600df8e77bc4b6fc7bd0b9e858a48d3fd71dd362ba41834227
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -488,6 +490,85 @@ $ docker pull golang@sha256:8d2999cde19ffefcbd48f0810395d1747404cd3c75075db8647a
 		MIME: application/vnd.in-toto+json
 	-	`sha256:d31226d62397f1f221780d356874e6369c3510a2c7760d191aae611d5a9d0155`  
 		Last Modified: Mon, 28 Dec 2026 19:30:01 GMT  
+		Size: 25.2 KB (25157 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `golang:tip-20261225-alpine` - linux; riscv64
+
+```console
+$ docker pull golang@sha256:9a194d94d90875fc4587e164f12e1122bece3decb84336a30a0d5eb5f527f8cf
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **110.9 MB (110863327 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:1fd596595ae80f9c12be023ba1684272249a59d723fc52dd792aea89caf287a8`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Wed, 16 Dec 2026 01:38:20 GMT
+ADD alpine-minirootfs-3.25.1-riscv64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:38:20 GMT
+CMD ["/bin/sh"]
+# Thu, 17 Dec 2026 18:36:04 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Tue, 29 Dec 2026 03:17:56 GMT
+ENV GOTOOLCHAIN=local
+# Tue, 29 Dec 2026 03:17:56 GMT
+ENV GOPATH=/go
+# Tue, 29 Dec 2026 03:17:56 GMT
+ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Tue, 29 Dec 2026 03:17:56 GMT
+COPY /target/ / # buildkit
+# Tue, 29 Dec 2026 07:28:27 GMT
+RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
+# Tue, 29 Dec 2026 07:28:27 GMT
+WORKDIR /go
+```
+
+-	Layers:
+	-	`sha256:b3ef933f454808f8384f7f8545aaaa8c27a19fbf1669cb69fcc6d314c5eb0d64`  
+		Last Modified: Wed, 16 Dec 2026 01:38:50 GMT  
+		Size: 3.6 MB (3599252 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:13433d34889277325989f25c0684c87146cda9db6a63775776db8a9abaae77a3`  
+		Last Modified: Thu, 17 Dec 2026 18:37:10 GMT  
+		Size: 244.9 KB (244883 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4301d1009dcc01a7a81c2cf7676246f55cf1bce48955f0676f2023ebe8fc0d4a`  
+		Last Modified: Tue, 29 Dec 2026 03:21:47 GMT  
+		Size: 107.0 MB (107019035 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2ba3d4bb04c2007211ead343a6dcbe8d998e8ce9191850136c9e79f97bce48cc`  
+		Last Modified: Tue, 29 Dec 2026 07:29:56 GMT  
+		Size: 125.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `golang:tip-20261225-alpine` - unknown; unknown
+
+```console
+$ docker pull golang@sha256:340bd4560c03bc5607f71047c8ea395a2c079a081ac3b89fa3ffb8cf024c5c21
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **234.3 KB (234350 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4cc88736888b1562e649a4fbf847de640c0316a1e6a4b68edab093195efeb5f8`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:60ed4a5fdfacb406d5541dc84d75ff98f10fd3e318ea84bd7779bec22eaa0431`  
+		Last Modified: Tue, 29 Dec 2026 07:29:56 GMT  
+		Size: 209.2 KB (209193 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:28211ec357077ccf9501d86b5fdf57653bdaada4cf306abdc0e23bc4774d8027`  
+		Last Modified: Tue, 29 Dec 2026 07:29:56 GMT  
 		Size: 25.2 KB (25157 bytes)  
 		MIME: application/vnd.in-toto+json
 
