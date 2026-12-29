@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:efd3547004a21f1c830e39917a31eb5af9c36688906bd71572d1301d9b872ff5`
-- Created: `2026-12-15T20:22:14.671725153Z`
-- Virtual Size: ~ 1.71 Gb  
+- Image ID: `sha256:5be41c87f80e51171f946cbd4a085a3f2fb2a8503a653507fdf9fd4c0885a73d`
+- Created: `2026-12-28T22:14:26.654196037Z`
+- Virtual Size: ~ 1.75 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -27,9 +27,9 @@
   - `LIBREOFFICE_SHA256_AMD64=8cd04a88396a9230264ff784ec89cc090cbfd0960c192483ba2b80fa53939416`
   - `LIBREOFFICE_SHA256_ARM64=d871da75fe387f9dab5acb7569d46d1098835c25b53695c89152f5194ad34411`
   - `LIBREOFFICE_URL_PREFIX=https://download.documentfoundation.org/libreoffice/stable/26.2.7/deb`
-  - `XWIKI_VERSION=18.10.1`
-  - `XWIKI_URL_PREFIX=https://maven.xwiki.org/releases/org/xwiki/platform/xwiki-platform-distribution-war/18.10.1`
-  - `XWIKI_DOWNLOAD_SHA256=fb3930561487e3bf456c969858ae874608fa2362ac58ae40be606841b24a7f8e`
+  - `XWIKI_VERSION=18.10.2`
+  - `XWIKI_URL_PREFIX=https://maven.xwiki.org/releases/org/xwiki/platform/xwiki-platform-distribution-war/18.10.2`
+  - `XWIKI_DOWNLOAD_SHA256=e7f65c6c8f5128686b21daa5866f17ea06a2d085b635f7be217cb3e01dc3ad0a`
   - `POSTGRES_JDBC_VERSION=42.7.15`
   - `POSTGRES_JDBC_SHA256=9776fca62dfc84f312d5c1aff9791f6f3cf56d518a8eca4a3a8dca7a95ef8881`
   - `POSTGRES_JDBC_PREFIX=https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.15`
@@ -184,13 +184,13 @@ $ apt-get source -qq --print-uris audit=1:4.1.2-1ubuntu0.1
 'http://archive.ubuntu.com/ubuntu/pool/main/a/audit/audit_4.1.2-1ubuntu0.1.dsc' audit_4.1.2-1ubuntu0.1.dsc 3032 SHA512:f376230aa543b89c0c4ceae06625005ad3be522b73cf7403304e8e4503b315058d1ff33e4591f4eaa115791a461da00d5470d07d437d7acccc8be5c9536a4059
 ```
 
-### `dpkg` source package: `avahi=0.8-18ubuntu1.1`
+### `dpkg` source package: `avahi=0.8-18ubuntu1.1.26.04.1`
 
 Binary Packages:
 
-- `libavahi-client3:amd64=0.8-18ubuntu1.1`
-- `libavahi-common-data:amd64=0.8-18ubuntu1.1`
-- `libavahi-common3:amd64=0.8-18ubuntu1.1`
+- `libavahi-client3:amd64=0.8-18ubuntu1.1.26.04.1`
+- `libavahi-common-data:amd64=0.8-18ubuntu1.1.26.04.1`
+- `libavahi-common3:amd64=0.8-18ubuntu1.1.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libavahi-client3/copyright`, `/usr/share/doc/libavahi-common-data/copyright`, `/usr/share/doc/libavahi-common3/copyright`)
 
@@ -198,9 +198,14 @@ Licenses: (parsed from: `/usr/share/doc/libavahi-client3/copyright`, `/usr/share
 - `GPL-2`
 - `LGPL-2.1`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris avahi=0.8-18ubuntu1.1.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8.orig.tar.gz' avahi_0.8.orig.tar.gz 1591458 SHA512:c6ba76feb6e92f70289f94b3bf12e5f5c66c11628ce0aeb3cadfb72c13a5d1a9bd56d71bdf3072627a76cd103b9b056d9131aa49ffe11fa334c24ab3b596c7de
+'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-18ubuntu1.1.26.04.1.debian.tar.xz' avahi_0.8-18ubuntu1.1.26.04.1.debian.tar.xz 65776 SHA512:0ee230d15bb7cbf26af062072d0fa127e6ff950e7e4f78ef2e6f8961545e433ef9566bb3c8a5caa6f20847c5c8b12ff720fe11174cda604adb9c3d79f08fa1c1
+'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-18ubuntu1.1.26.04.1.dsc' avahi_0.8-18ubuntu1.1.26.04.1.dsc 4386 SHA512:82ab0ab22c962bc30c13281946c82868891acc9a4c28f5655158c379cd2bfaaebbe09bfb6c87c1c1308b48413a8d7545decad36dfbc855abcf418fae85fe9c6f
+```
 
 ### `dpkg` source package: `base-files=14ubuntu6.3`
 
@@ -433,12 +438,12 @@ $ apt-get source -qq --print-uris cups=2.4.16-1ubuntu1.6
 'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu1.6.dsc' cups_2.4.16-1ubuntu1.6.dsc 3447 SHA512:f9997116782b55464d5f20f3945ab579c376fc5c7c3e2aab7ccc38df1c62e780e1b24c426ea553502ce249db8d0a3b17de4ab85a9661ad8476db0a7497c88a9b
 ```
 
-### `dpkg` source package: `curl=8.18.0-1ubuntu2.8`
+### `dpkg` source package: `curl=8.18.0-1ubuntu2.9`
 
 Binary Packages:
 
-- `curl=8.18.0-1ubuntu2.8`
-- `libcurl4t64:amd64=8.18.0-1ubuntu2.8`
+- `curl=8.18.0-1ubuntu2.9`
+- `libcurl4t64:amd64=8.18.0-1ubuntu2.9`
 
 Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl4t64/copyright`)
 
@@ -454,9 +459,15 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris curl=8.18.0-1ubuntu2.9
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0.orig.tar.gz' curl_8.18.0.orig.tar.gz 4182005 SHA512:84f193f28369ccb7fba0d8933cfc24f5fbb282b046e7e8c2c1a0da35db8ec13d17e6407c240ce3a12cf4dccac62e5919bd98f3add77065408c6259cfe1071575
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0.orig.tar.gz.asc' curl_8.18.0.orig.tar.gz.asc 488 SHA512:fd31f4ff1dcb6c13f200cc67639b3760e6c47bead73f53f8700d3387792b57c8abe60e23f27d15d3ff9197490aa549e5c9910b271294cc3f75f4b37dc3c9af0c
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.9.debian.tar.xz' curl_8.18.0-1ubuntu2.9.debian.tar.xz 132488 SHA512:3c8a787cc37bcd2ba1b6705c8e360da8538a0550d0df6b4b5eb5558729e264a9185c04d16230ddb479364bb735c7bf7f24afe518291a2f30c58d4b7f5264a7fa
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.18.0-1ubuntu2.9.dsc' curl_8.18.0-1ubuntu2.9.dsc 3270 SHA512:afa0843efa548fb187c84afd437a00f22162ec1cf920b4aece0ddadfece90ca8854a0057d7636ed33bad61d8dc45fe121d2aa6466d1570f81a005a8eafb5b707
+```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-9ubuntu3.1`
 
@@ -939,16 +950,16 @@ $ apt-get source -qq --print-uris glib2.0=2.88.0-1ubuntu0.1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/glib2.0/glib2.0_2.88.0-1ubuntu0.1.dsc' glib2.0_2.88.0-1ubuntu0.1.dsc 4936 SHA512:c195c8d769868d46f91f29e3a0af17d833be2fc2007d4bade31276bb80cb895d015dd74824c9e20b03b83a38d322472aa0f4fa4df9cc8e5851b8b04462a4158b
 ```
 
-### `dpkg` source package: `glibc=2.43-2ubuntu2.8`
+### `dpkg` source package: `glibc=2.43-2ubuntu2.9`
 
 Binary Packages:
 
-- `libc-bin=2.43-2ubuntu2.8`
-- `libc-dev-bin=2.43-2ubuntu2.8`
-- `libc-gconv-modules-extra:amd64=2.43-2ubuntu2.8`
-- `libc6:amd64=2.43-2ubuntu2.8`
-- `libc6-dev:amd64=2.43-2ubuntu2.8`
-- `locales=2.43-2ubuntu2.8`
+- `libc-bin=2.43-2ubuntu2.9`
+- `libc-dev-bin=2.43-2ubuntu2.9`
+- `libc-gconv-modules-extra:amd64=2.43-2ubuntu2.9`
+- `libc6:amd64=2.43-2ubuntu2.9`
+- `libc6-dev:amd64=2.43-2ubuntu2.9`
+- `locales=2.43-2ubuntu2.9`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc-dev-bin/copyright`, `/usr/share/doc/libc-gconv-modules-extra/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/libc6-dev/copyright`, `/usr/share/doc/locales/copyright`)
 
@@ -986,9 +997,15 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `Univ-Coimbra`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris glibc=2.43-2ubuntu2.9
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz' glibc_2.43.orig.tar.xz 20297012 SHA512:25765f86bf54a22fc69dd13023ec9be59bd7e1f9d6ea1630cf21851898df2043bb8a01538c4b5fdd06495d0163289362b0768b391b0617f709b89a777168291c
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz.asc' glibc_2.43.orig.tar.xz.asc 1018 SHA512:6e26f0edee146710bcb73c3890c455e8b479009f99d284c43ea695b73bfe45e4ba47d1460300ce8c7496689b0c21a1c77e6359e005957973648b86755160c8f5
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.9.debian.tar.xz' glibc_2.43-2ubuntu2.9.debian.tar.xz 561288 SHA512:59f52a6b455c635d76cf41c67aefd6d80f1711eff951b28d4ee4a84a5c1257a398dbc4485a315120f7900e2a4beb69b32d9881458c055d41cd2aa0957f9223c3
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.9.dsc' glibc_2.43-2ubuntu2.9.dsc 9078 SHA512:ead58a9cb72fd7a5ff9dfca2902dbcad74d66112e58a88cd3912ff7f52f30fe0db9acbab552ec0a33f8125397322222bb3e59eb79817fb83c4ea58db4a66b059
+```
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-5ubuntu2`
 
@@ -1206,22 +1223,27 @@ $ apt-get source -qq --print-uris keyutils=1.6.3-6ubuntu3
 'http://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/keyutils_1.6.3-6ubuntu3.dsc' keyutils_1.6.3-6ubuntu3.dsc 2186 SHA256:ba44d62a5bcf68a8cbd872d8cabe7570b54a3b17101ea5ff260adf33de5c4302
 ```
 
-### `dpkg` source package: `krb5=1.22.1-2ubuntu4.3`
+### `dpkg` source package: `krb5=1.22.1-2ubuntu4.4`
 
 Binary Packages:
 
-- `libgssapi-krb5-2:amd64=1.22.1-2ubuntu4.3`
-- `libk5crypto3:amd64=1.22.1-2ubuntu4.3`
-- `libkrb5-3:amd64=1.22.1-2ubuntu4.3`
-- `libkrb5support0:amd64=1.22.1-2ubuntu4.3`
+- `libgssapi-krb5-2:amd64=1.22.1-2ubuntu4.4`
+- `libk5crypto3:amd64=1.22.1-2ubuntu4.4`
+- `libkrb5-3:amd64=1.22.1-2ubuntu4.4`
+- `libkrb5support0:amd64=1.22.1-2ubuntu4.4`
 
 Licenses: (parsed from: `/usr/share/doc/libgssapi-krb5-2/copyright`, `/usr/share/doc/libk5crypto3/copyright`, `/usr/share/doc/libkrb5-3/copyright`, `/usr/share/doc/libkrb5support0/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris krb5=1.22.1-2ubuntu4.4
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1.orig.tar.gz' krb5_1.22.1.orig.tar.gz 8747101 SHA512:c33bfada5e0c035133436031d9818ad97b0ff08578691c832b743c55751a2cf9460501d3cc658ab79655ed7a0f9f4795ba94b363d6b616795d9bdca668825c52
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.4.debian.tar.xz' krb5_1.22.1-2ubuntu4.4.debian.tar.xz 136248 SHA512:8647794240c23d409134f081ae419b9091f57278f1ab17c115aa77fccf2647875d55c35f986741b366ad593eeae1cfc02a8601aa3b969e5690a295f5f0d4096a
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.4.dsc' krb5_1.22.1-2ubuntu4.4.dsc 3920 SHA512:806936f8fcf9490a67fd49ba4a3650a07bac0712f0edd94074a39b5e49ce037e1f76bce9871c0b839ea25053cb27b17beeddfc6f552c775764343aefa176382c
+```
 
 ### `dpkg` source package: `libbsd=0.12.2-2build2`
 
@@ -2521,11 +2543,11 @@ $ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-3ubuntu0.1
 'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-3ubuntu0.1.dsc' libzstd_1.5.7+dfsg-3ubuntu0.1.dsc 2524 SHA512:1a80a08211460ece4e28a200e1112cf5d26423ca34aa436473bd91dd50da1df14c484024f166f9b6565c7a083af0aa974dc2c39480363e50eb5d9cbb30e1142c
 ```
 
-### `dpkg` source package: `linux=7.0.0-48.48`
+### `dpkg` source package: `linux=7.0.0-56.56`
 
 Binary Packages:
 
-- `linux-libc-dev:amd64=7.0.0-48.48`
+- `linux-libc-dev:amd64=7.0.0-56.56`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
@@ -2534,10 +2556,10 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris linux=7.0.0-48.48
-'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0.orig.tar.gz' linux_7.0.0.orig.tar.gz 254937830 SHA512:d7906686b560bf771c919278f44285e0d646baf20e7a794b17a1759b49c122d373bdfe2069fbe0baa5b57fe49d5b7eb534939cd3cce4ca71d975d1ed1551587a
-'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-48.48.diff.gz' linux_7.0.0-48.48.diff.gz 7511720 SHA512:0401097468261acc7c4557d48c2fb31a07b276d6208f50251a474247c0ee060bf372d13e451699c3b73ab6e99a9e937ce00bdb0b48ca53dccd4e123d8011066f
-'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-48.48.dsc' linux_7.0.0-48.48.dsc 7845 SHA512:c6dc9c67f24453787e0870cffa701ef19e56990e5fdcdbcad4001e31904966577ae81553220a24988fcac88324123ef721c8c8552289a75b2abfa95711da4110
+$ apt-get source -qq --print-uris linux=7.0.0-56.56
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0.orig.tar.gz' linux_7.0.0.orig.tar.gz 254937830 SHA512:d7906686b560bf771c919278f44285e0d646baf20e7a794b17a1759b49c122d373bdfe2069fbe0baa5b57fe49d5b7eb534939cd3cce4ca71d975d1ed1551587a
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-56.56.diff.gz' linux_7.0.0-56.56.diff.gz 7727149 SHA512:ba3d7e46ba7137e13678425c135db133f32adfbb206206414c8c018e0dba4c856c865a8479cf142fb10181434399c9424a6d168484da82cc82ab571612e05081
+'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-56.56.dsc' linux_7.0.0-56.56.dsc 7845 SHA512:fecf59eab67fbf4d775a13238d8b7a17aa0e2b398c934298fa430358d1ce5237d9676da44995a1059b38eea324106ef5ab470d4ecd1a7da924dea24faa5896f8
 ```
 
 ### `dpkg` source package: `lz4=1.10.0-8`
