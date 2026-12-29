@@ -1,10 +1,10 @@
-# `monica:6.0.0-preview.2-apache-trixie`
+# `monica:6.0.0-preview.3-apache-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:b9797025a4d6a61dbb2859773482b74f8da4413a2c43959020a31713699f5080`
-- Created: `2026-12-19T03:40:12.637117007Z`
-- Virtual Size: ~ 743.23 Mb  
+- Image ID: `sha256:2e3b40582bc90e66b3d4b56e8d483eaa0d7db380465322e65762db60b4078bc9`
+- Created: `2026-12-26T22:57:21.03833831Z`
+- Virtual Size: ~ 940.18 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["entrypoint.sh"]`
@@ -30,16 +30,16 @@
   - `PHP_MEMORY_LIMIT=512M`
   - `PHP_UPLOAD_LIMIT=512M`
   - `APACHE_BODY_LIMIT=1073741824`
-  - `MONICA_VERSION=v6.0.0-preview.2`
+  - `MONICA_VERSION=v6.0.0-preview.3`
 - Labels:
   - `org.opencontainers.image.authors=Alexis Saettler <alexis@saettler.org>`
   - `org.opencontainers.image.description=This is MonicaHQ, your personal memory! MonicaHQ is like a CRM but for the friends, family, and acquaintances around you.`
-  - `org.opencontainers.image.revision=1ee9cabc506de8192280ed9bd4e738955c49aa8f`
+  - `org.opencontainers.image.revision=30ba3fba668a0ffcf184dbbdc113ad9a4f997f23`
   - `org.opencontainers.image.source=https://github.com/monicahq/docker`
   - `org.opencontainers.image.title=MonicaHQ, the Personal Relationship Manager`
   - `org.opencontainers.image.url=https://monicahq.com`
   - `org.opencontainers.image.vendor=Monica`
-  - `org.opencontainers.image.version=v6.0.0-preview.2`
+  - `org.opencontainers.image.version=v6.0.0-preview.3`
 
 ## `dpkg` (`.deb`-based packages)
 

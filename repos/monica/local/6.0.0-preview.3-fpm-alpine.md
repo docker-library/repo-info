@@ -1,10 +1,10 @@
-# `monica:6.0.0-preview.2-fpm-alpine3.25`
+# `monica:6.0.0-preview.3-fpm-alpine3.25`
 
 ## Docker Metadata
 
-- Image ID: `sha256:cc7f648633d5dee2bc7a109c4191c1de90824094970df7cd8b8531838f37578f`
-- Created: `2026-12-17T15:30:44.680225569Z`
-- Virtual Size: ~ 300.3 Mb  
+- Image ID: `sha256:02d8c5d8222a2e97b7e312042aa59aceadaeac99fa5b865054f48126fa09595e`
+- Created: `2026-12-26T22:57:20.756984592Z`
+- Virtual Size: ~ 497.22 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["entrypoint.sh"]`
@@ -27,16 +27,16 @@
   - `PHP_OPCACHE_MAX_WASTED_PERCENTAGE=10`
   - `PHP_MEMORY_LIMIT=512M`
   - `PHP_UPLOAD_LIMIT=512M`
-  - `MONICA_VERSION=v6.0.0-preview.2`
+  - `MONICA_VERSION=v6.0.0-preview.3`
 - Labels:
   - `org.opencontainers.image.authors=Alexis Saettler <alexis@saettler.org>`
   - `org.opencontainers.image.description=This is MonicaHQ, your personal memory! MonicaHQ is like a CRM but for the friends, family, and acquaintances around you.`
-  - `org.opencontainers.image.revision=1ee9cabc506de8192280ed9bd4e738955c49aa8f`
+  - `org.opencontainers.image.revision=30ba3fba668a0ffcf184dbbdc113ad9a4f997f23`
   - `org.opencontainers.image.source=https://github.com/monicahq/docker`
   - `org.opencontainers.image.title=MonicaHQ, the Personal Relationship Manager`
   - `org.opencontainers.image.url=https://monicahq.com`
   - `org.opencontainers.image.vendor=Monica`
-  - `org.opencontainers.image.version=v6.0.0-preview.2`
+  - `org.opencontainers.image.version=v6.0.0-preview.3`
 
 ## `apk` (`.apk`-based packages)
 
