@@ -1,10 +1,10 @@
-# `crate:6.5.3`
+# `crate:6.5.4`
 
 ## Docker Metadata
 
-- Image ID: `sha256:fb77b642d706ecfbaa2ea89464dc4dae89e414647bc4c1b7e186e83187e4a499`
-- Created: `2026-12-14T19:36:50.530916274Z`
-- Virtual Size: ~ 638.39 Mb  
+- Image ID: `sha256:99e355f2898df05da582b83cb99125e252493bfd498e2d04a745ae9d2fc2bf0f`
+- Created: `2026-12-28T22:02:42.38068008Z`
+- Virtual Size: ~ 639.71 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
@@ -14,13 +14,13 @@
   - `CRATE_HEAP_SIZE=512M`
 - Labels:
   - `maintainer=Crate.io <office@crate.io>`
-  - `org.opencontainers.image.created=2026-12-09T12:10:09.918077+00:00`
+  - `org.opencontainers.image.created=2026-12-23T11:06:46.180832+00:00`
   - `org.opencontainers.image.description=CrateDB is a distributed SQL database that handles massive amounts of machine data in real-time.`
   - `org.opencontainers.image.source=https://github.com/crate/docker-crate`
   - `org.opencontainers.image.title=crate`
   - `org.opencontainers.image.url=https://crate.io/products/cratedb/`
   - `org.opencontainers.image.vendor=Crate.io`
-  - `org.opencontainers.image.version=6.5.3`
+  - `org.opencontainers.image.version=6.5.4`
 
 ## `rpm` (`.rpm`-based packages)
 
