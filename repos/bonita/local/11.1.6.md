@@ -1,10 +1,10 @@
-# `bonita:2026.2-u5`
+# `bonita:2026.2-u6`
 
 ## Docker Metadata
 
-- Image ID: `sha256:54de319dd6326d51b9a71f95fbb7ffd15f3afc2f251873b98fd0f0706d180e3b`
-- Created: `2026-12-04T23:04:56.153997782Z`
-- Virtual Size: ~ 346.29 Mb  
+- Image ID: `sha256:b914bf57757778937bcf003f027e4662ac15d036f231fb84720584075b0e1b67`
+- Created: `2026-12-26T22:59:45.10986758Z`
+- Virtual Size: ~ 346.49 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh","/opt/files/startup.sh"]`
@@ -16,12 +16,12 @@
   - `LANGUAGE=en_US:en`
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk-21.0.13.1+2`
-  - `BONITA_VERSION=11.1.5`
-  - `BRANDING_VERSION=2026.2-u5`
-  - `BONITA_SHA256=11e18563753b236ae3d179c250c0451542ec52bf28157430a8f3dfb18939dabf`
-  - `ZIP_FILE=BonitaCommunity-2026.2-u5.zip`
+  - `BONITA_VERSION=11.1.6`
+  - `BRANDING_VERSION=2026.2-u6`
+  - `BONITA_SHA256=343cd3fcf37d62b518dcbca15eb5a8255169369df39753e1488e224bd06725b1`
+  - `ZIP_FILE=BonitaCommunity-2026.2-u6.zip`
   - `BASE_URL=https://search.maven.org/remotecontent?filepath=org/bonitasoft/distrib/bundle-tomcat`
-  - `BONITA_URL=https://search.maven.org/remotecontent?filepath=org/bonitasoft/distrib/bundle-tomcat/11.1.5/bundle-tomcat-11.1.5.zip`
+  - `BONITA_URL=https://search.maven.org/remotecontent?filepath=org/bonitasoft/distrib/bundle-tomcat/11.1.6/bundle-tomcat-11.1.6.zip`
   - `HTTP_API=false`
   - `HTTP_API_USERNAME=http-api`
   - `HTTP_API_PASSWORD=`
