@@ -331,14 +331,9 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris curl=8.5.0-2ubuntu10.17
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0.orig.tar.gz' curl_8.5.0.orig.tar.gz 4372979 SHA512:1ff70e8fd5f233b373dea2a031d46698c03ed35f384c2eacbe9368f9daed65e91d7f45ade350c3ac3dd3d662c913b17cdc8702a0c23879b0c78fbd396fd0b926
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17.debian.tar.xz' curl_8.5.0-2ubuntu10.17.debian.tar.xz 100140 SHA512:6b56c2180238786409f1f3348fcc25708decce414eefbedccfe665c65a27fa9c4eb78a6569ad7fc7db68b91146ccb6a22d744253419d55f7fefc51fda66c8790
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17.dsc' curl_8.5.0-2ubuntu10.17.dsc 3058 SHA512:6efd32ba948e045b62b65cd3a877fd7cd79367a1a2aadffc87746c5616852c2dfd210cb1563dccb1f13f10996be5a61b68d82334003c7092592ba321410340ca
-```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-5ubuntu3.2`
 
