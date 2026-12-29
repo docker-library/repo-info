@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:af3b78b573af1f61bd42227631ccc7b7aff8bf87b46546c8c6b81e92f9abdf67`
-- Created: `2026-12-18T21:44:29.751810254Z`
-- Virtual Size: ~ 724.96 Mb  
+- Image ID: `sha256:46081f2dd85ce5ceab68e47d08feea1e69555ccbe2f13dabf4ab37ba53d41b2e`
+- Created: `2026-12-28T22:06:34.445855449Z`
+- Virtual Size: ~ 726.08 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -21,7 +21,7 @@
   - `GRADLE_VERSION=9.9.4`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-17T08:46:21Z`
+  - `build-date=2026-12-22T11:28:40Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -29,19 +29,19 @@
   - `distribution-scope=public`
   - `io.buildah.stage.base=scratch`
   - `io.buildah.stage.name=1`
-  - `io.buildah.version=1.45.0`
+  - `io.buildah.version=1.46.1`
   - `io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `io.k8s.display-name=Red Hat Universal Base Image 10 Minimal`
   - `io.openshift.expose-services=`
   - `io.openshift.tags=minimal rhel10`
   - `maintainer=Red Hat, Inc.`
   - `name=ubi10/ubi-minimal`
-  - `org.opencontainers.image.created=2026-12-17T08:46:21Z`
-  - `org.opencontainers.image.revision=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
-  - `release=1797496997`
+  - `org.opencontainers.image.created=2026-12-22T11:28:40Z`
+  - `org.opencontainers.image.revision=5a479c9bdc31d6812b32721760f37d09c9f2c696`
+  - `release=1797938795`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 10.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
+  - `vcs-ref=5a479c9bdc31d6812b32721760f37d09c9f2c696`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=10.3`
