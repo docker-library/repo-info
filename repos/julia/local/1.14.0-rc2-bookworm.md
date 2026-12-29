@@ -1,10 +1,10 @@
-# `julia:1.14.0-beta2-bookworm`
+# `julia:1.14.0-rc2-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:3c4aa1e59b905673a4eeb98170b9b3e8d8b7fe0987864716ec358dcacfc142ce`
-- Created: `2026-12-19T02:17:10.697481421Z`
-- Virtual Size: ~ 768.5 Mb  
+- Image ID: `sha256:03bf1a544a35a8883d2c69f371d73101863fc624b272132b9198d3b2e19a80d7`
+- Created: `2026-12-28T19:48:03.779068084Z`
+- Virtual Size: ~ 769.38 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -13,7 +13,7 @@
   - `PATH=/usr/local/julia/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `JULIA_PATH=/usr/local/julia`
   - `JULIA_GPG=64B779A570972FFF7BFC2B54EAD471E1A1F2C10A`
-  - `JULIA_VERSION=1.14.0-beta2`
+  - `JULIA_VERSION=1.14.0-rc2`
 
 ## `dpkg` (`.deb`-based packages)
 

@@ -1,10 +1,10 @@
-# `julia:1.14.0-beta2-trixie`
+# `julia:1.14.0-rc2-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:de789be4e39d92dd3af349d3fe9654914435a7f173f8b5e4e32690e44d1c3c6e`
-- Created: `2026-12-19T02:16:52.946690433Z`
-- Virtual Size: ~ 775.3 Mb  
+- Image ID: `sha256:1eae85016c04a2cd21019e3c94946f83bf0da08fe75595f6457a33b24621b597`
+- Created: `2026-12-28T19:47:10.433504295Z`
+- Virtual Size: ~ 776.18 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -13,7 +13,7 @@
   - `PATH=/usr/local/julia/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `JULIA_PATH=/usr/local/julia`
   - `JULIA_GPG=64B779A570972FFF7BFC2B54EAD471E1A1F2C10A`
-  - `JULIA_VERSION=1.14.0-beta2`
+  - `JULIA_VERSION=1.14.0-rc2`
 
 ## `dpkg` (`.deb`-based packages)
 
