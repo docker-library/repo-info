@@ -1,7 +1,7 @@
 ## `crate:latest`
 
 ```console
-$ docker pull crate@sha256:a12f2f611533df936fb8deb4ae24891716eee6f9c4dba3d707cada6365d4dd16
+$ docker pull crate@sha256:7cdd9c4134db19e51ef846d8fb064b0b942663859d92ccb8ec618e1be209fda8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -126,13 +126,13 @@ $ docker pull crate@sha256:1ada2f119483ada29415eda6ec4d8b0dd01965fae7bc2f4e20326
 ### `crate:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull crate@sha256:31945d2973e384b244908e142704700037c76b58d275a921dbf4207789a19036
+$ docker pull crate@sha256:811c9dec611f9e9c984763c12370a7add215a01619022f136a14a9b1d90c0a97
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.4 MB (263415734 bytes)**  
+-	Total Size: **263.6 MB (263610818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c50a34f238b53610220543dff9b0d16487d368a73a50e90d3da0732736476dc9`
+-	Image ID: `sha256:9c6f2df63d1c7c8e6a20906953811ead10422efcf462cf738fda453eabcaaf37`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["crate"]`
 
@@ -141,35 +141,35 @@ $ docker pull crate@sha256:31945d2973e384b244908e142704700037c76b58d275a921dbf42
 ADD almalinux-10-kitten-default-arm64.tar.xz / # buildkit
 # Mon, 16 Nov 2026 17:36:53 GMT
 CMD ["/bin/bash"]
-# Mon, 14 Dec 2026 19:37:06 GMT
+# Mon, 28 Dec 2026 22:05:39 GMT
 RUN dnf install --nodocs --assumeyes gzip python3 python3-pip shadow-utils tar util-linux gnupg     && dnf clean all     && rm -rf /var/cache/yum # buildkit
-# Mon, 14 Dec 2026 19:37:21 GMT
-RUN groupadd crate     && useradd -u 1000 -g crate -d /crate crate     && export PLATFORM="$(         case $(uname --m) in             x86_64)  echo x64_linux ;;             aarch64) echo aarch64_linux ;;         esac)"     && export CRATE_URL=https://cdn.crate.io/downloads/releases/cratedb/${PLATFORM}/crate-6.5.3.tar.gz     && curl -fSL -O ${CRATE_URL}     && curl -fSL -O ${CRATE_URL}.asc     && export GNUPGHOME="$(mktemp -d)"     && gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 90C23FC6585BC0717F8FBFC37FAAE51A06F6EAEB     && gpg --batch --verify crate-6.5.3.tar.gz.asc crate-6.5.3.tar.gz     && rm -rf "$GNUPGHOME" crate-6.5.3.tar.gz.asc     && tar -xf crate-6.5.3.tar.gz -C /crate --strip-components=1     && rm crate-6.5.3.tar.gz # buildkit
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:45 GMT
+RUN groupadd crate     && useradd -u 1000 -g crate -d /crate crate     && export PLATFORM="$(         case $(uname --m) in             x86_64)  echo x64_linux ;;             aarch64) echo aarch64_linux ;;         esac)"     && export CRATE_URL=https://cdn.crate.io/downloads/releases/cratedb/${PLATFORM}/crate-6.5.4.tar.gz     && curl -fSL -O ${CRATE_URL}     && curl -fSL -O ${CRATE_URL}.asc     && export GNUPGHOME="$(mktemp -d)"     && gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 90C23FC6585BC0717F8FBFC37FAAE51A06F6EAEB     && gpg --batch --verify crate-6.5.4.tar.gz.asc crate-6.5.4.tar.gz     && rm -rf "$GNUPGHOME" crate-6.5.4.tar.gz.asc     && tar -xf crate-6.5.4.tar.gz -C /crate --strip-components=1     && rm crate-6.5.4.tar.gz # buildkit
+# Mon, 28 Dec 2026 22:05:48 GMT
 RUN python3 -m pip install 'crash==0.32.0' # buildkit
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:48 GMT
 ENV PATH=/crate/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:48 GMT
 ENV CRATE_HEAP_SIZE=512M
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:48 GMT
 RUN mkdir -p /data/data /data/log # buildkit
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:48 GMT
 VOLUME [/data]
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:49 GMT
 WORKDIR /data
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:49 GMT
 EXPOSE map[4200/tcp:{} 4300/tcp:{} 5432/tcp:{}]
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:49 GMT
 COPY --chown=1000:0 config/crate.yml /crate/config/crate.yml # buildkit
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:49 GMT
 COPY --chown=1000:0 config/log4j2.properties /crate/config/log4j2.properties # buildkit
-# Mon, 14 Dec 2026 19:37:24 GMT
-LABEL maintainer=Crate.io <office@crate.io> org.opencontainers.image.created=2026-12-09T12:10:09.918077+00:00 org.opencontainers.image.title=crate org.opencontainers.image.description=CrateDB is a distributed SQL database that handles massive amounts of machine data in real-time. org.opencontainers.image.url=https://crate.io/products/cratedb/ org.opencontainers.image.source=https://github.com/crate/docker-crate org.opencontainers.image.vendor=Crate.io org.opencontainers.image.version=6.5.3
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:49 GMT
+LABEL maintainer=Crate.io <office@crate.io> org.opencontainers.image.created=2026-12-23T11:06:46.180832+00:00 org.opencontainers.image.title=crate org.opencontainers.image.description=CrateDB is a distributed SQL database that handles massive amounts of machine data in real-time. org.opencontainers.image.url=https://crate.io/products/cratedb/ org.opencontainers.image.source=https://github.com/crate/docker-crate org.opencontainers.image.vendor=Crate.io org.opencontainers.image.version=6.5.4
+# Mon, 28 Dec 2026 22:05:49 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:49 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Mon, 14 Dec 2026 19:37:24 GMT
+# Mon, 28 Dec 2026 22:05:49 GMT
 CMD ["crate"]
 ```
 
@@ -178,59 +178,59 @@ CMD ["crate"]
 		Last Modified: Mon, 16 Nov 2026 17:37:10 GMT  
 		Size: 68.0 MB (67970468 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f73a32622ee879cdb55b414410b50a48891b362888cebb3761e29f0fab2a382`  
-		Last Modified: Mon, 14 Dec 2026 19:37:46 GMT  
-		Size: 33.9 MB (33854456 bytes)  
+	-	`sha256:b75a46df49d1311a6417c07bbd65f8b9321776f75d38bec3880d3e676825d5e6`  
+		Last Modified: Mon, 28 Dec 2026 22:06:41 GMT  
+		Size: 34.6 MB (34580718 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ec17360df3c09e22ec55cbb4e4ed1cf5694fd85665b6a85615911bafa7b91de`  
-		Last Modified: Mon, 14 Dec 2026 19:37:49 GMT  
-		Size: 151.5 MB (151525971 bytes)  
+	-	`sha256:74301653c524c1cbe699b8ae704470a346f65e50740e9ef7f983c7deb365dfcd`  
+		Last Modified: Mon, 28 Dec 2026 22:06:43 GMT  
+		Size: 151.5 MB (151531111 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4f0713e02e6ace75173028a3f32e82d30ed56086d512bc8e0e5c479a69e3d49`  
-		Last Modified: Mon, 14 Dec 2026 19:37:45 GMT  
-		Size: 10.1 MB (10062959 bytes)  
+	-	`sha256:f2633e9e35777058f860d087a97dbac21ec670aaaee228c6a1678e31b9efdb59`  
+		Last Modified: Mon, 28 Dec 2026 22:06:40 GMT  
+		Size: 9.5 MB (9526642 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:04b6af4d5d42e994a99647dbbf9a2fa2efb64a82382ee6b2ea26682447b9b65c`  
-		Last Modified: Mon, 14 Dec 2026 19:37:45 GMT  
-		Size: 127.0 B  
+	-	`sha256:1784f71def7f5e99173cc8714563562ee8843452530cb3f7a90808ce6a7291ec`  
+		Last Modified: Mon, 28 Dec 2026 22:06:39 GMT  
+		Size: 125.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:09dbff01feb66e1af3610e619289ac02b78cb0820bc8dd28be7c6d9abbc7cbc8`  
-		Last Modified: Mon, 14 Dec 2026 19:37:46 GMT  
+	-	`sha256:bd740f84e5bd7c8d3bf741886793969b70c183773603516b356f5af5afc5bdcb`  
+		Last Modified: Mon, 28 Dec 2026 22:06:40 GMT  
 		Size: 263.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1eb59518029cb38f86266970dee8349acd3032624812cbda136906fb14227c51`  
-		Last Modified: Mon, 14 Dec 2026 19:37:47 GMT  
+	-	`sha256:06b8e2e738160301a274de301114648cc25a9aa5343822e7594e17b19c3a914f`  
+		Last Modified: Mon, 28 Dec 2026 22:06:41 GMT  
 		Size: 953.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32fdf86891ea6edcf0e18289152422c3f8ee343ac47f8b1b4963ecd47374548b`  
-		Last Modified: Mon, 14 Dec 2026 19:37:47 GMT  
-		Size: 505.0 B  
+	-	`sha256:3f7ed49e0eba14b0933b71b92420daabe52f31bf2a001f3e23e57f5b4d921205`  
+		Last Modified: Mon, 28 Dec 2026 22:06:42 GMT  
+		Size: 506.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `crate:latest` - unknown; unknown
 
 ```console
-$ docker pull crate@sha256:704f755a592ce21bc37f610370b17b2bed47c82ea05ca696a6f2362105bc57d8
+$ docker pull crate@sha256:d9720516134ddf77e69b97b0f4a660ccbc888a22ec8113c627585dcaaaeae961
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6611385 bytes)**  
+-	Total Size: **6.8 MB (6751966 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:35b5af3aa7678cf67d27d7de5a4aa288648c181fe34f6411ea152906aa357653`
+-	Image ID: `sha256:9486608ca4c640e9637f37eadd49d4a5b8e251fd1d82d0692c5f1aa49b335524`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5e56b43c51541b049179ec538fb2bb47c10918cd3fbef349771f0603bb399fac`  
-		Last Modified: Mon, 14 Dec 2026 19:37:45 GMT  
-		Size: 6.6 MB (6589602 bytes)  
+	-	`sha256:51e60c2675acc7866734d27a454d826336290613aa620bab7dfdc651d64db87a`  
+		Last Modified: Mon, 28 Dec 2026 22:06:39 GMT  
+		Size: 6.7 MB (6730189 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:00d634b6cf8a0e6637b104fbef819bb7741121ab551c077ed01e326c119326c6`  
-		Last Modified: Mon, 14 Dec 2026 19:37:45 GMT  
-		Size: 21.8 KB (21783 bytes)  
+	-	`sha256:5d21af8d094e0617c024c5f0d27b88d841acd1d6952f73831d31d94b0ac85684`  
+		Last Modified: Mon, 28 Dec 2026 22:06:39 GMT  
+		Size: 21.8 KB (21777 bytes)  
 		MIME: application/vnd.in-toto+json
