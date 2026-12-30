@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:dceaa1c931864a9749c34c6bdb40778aa938a75215906be3e77c80d9c8347129`
-- Created: `2026-12-27T01:10:23.822746468Z`
-- Virtual Size: ~ 534.95 Mb  
+- Image ID: `sha256:18611c5552fba66ab08ef8d0ef03b0fcf657ba2ae76c14cef54a7096733db396`
+- Created: `2026-12-28T23:48:10.278916955Z`
+- Virtual Size: ~ 533.4 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -17,7 +17,7 @@
   - `MARIADB_VERSION=12.3.4`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-17T08:46:21Z`
+  - `build-date=2026-12-22T11:28:40Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -25,7 +25,7 @@
   - `distribution-scope=public`
   - `io.buildah.stage.base=scratch`
   - `io.buildah.stage.name=1`
-  - `io.buildah.version=1.45.0`
+  - `io.buildah.version=1.46.1`
   - `io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `io.k8s.display-name=Red Hat Universal Base Image 10 Minimal`
   - `io.openshift.expose-services=`
@@ -34,11 +34,11 @@
   - `name=MariaDB Server`
   - `org.opencontainers.image.authors=MariaDB Community`
   - `org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal`
-  - `org.opencontainers.image.created=2026-12-17T08:46:21Z`
+  - `org.opencontainers.image.created=2026-12-22T11:28:40Z`
   - `org.opencontainers.image.description=MariaDB Database for relational SQL`
   - `org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/`
   - `org.opencontainers.image.licenses=GPL-2.0`
-  - `org.opencontainers.image.revision=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
+  - `org.opencontainers.image.revision=5a479c9bdc31d6812b32721760f37d09c9f2c696`
   - `org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker`
   - `org.opencontainers.image.title=MariaDB Database`
   - `org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker`
@@ -47,7 +47,7 @@
   - `release=Refer to Annotations org.opencontainers.image.{revision,source}`
   - `summary=MariaDB Database`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
+  - `vcs-ref=5a479c9bdc31d6812b32721760f37d09c9f2c696`
   - `vcs-type=git`
   - `vendor=MariaDB Community`
   - `version=12.3.4`
