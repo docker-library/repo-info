@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:0b6b9a654b48e6e08cff01656a00e4639912405e329351500fd1c30cebd0df82`
-- Created: `2026-12-18T21:28:02.471603459Z`
-- Virtual Size: ~ 454.19 Mb  
+- Image ID: `sha256:afe42c023db5476a062c52fa6a09b44f6cd36f93c2f842c0285d64dff411702f`
+- Created: `2026-12-28T21:49:13.293676945Z`
+- Virtual Size: ~ 416.11 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -19,7 +19,7 @@
   - `JAVA_VERSION=jdk-11.0.33.1+1`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-17T08:46:21Z`
+  - `build-date=2026-12-22T11:28:40Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -27,19 +27,19 @@
   - `distribution-scope=public`
   - `io.buildah.stage.base=scratch`
   - `io.buildah.stage.name=1`
-  - `io.buildah.version=1.45.0`
+  - `io.buildah.version=1.46.1`
   - `io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `io.k8s.display-name=Red Hat Universal Base Image 10 Minimal`
   - `io.openshift.expose-services=`
   - `io.openshift.tags=minimal rhel10`
   - `maintainer=Red Hat, Inc.`
   - `name=ubi10/ubi-minimal`
-  - `org.opencontainers.image.created=2026-12-17T08:46:21Z`
-  - `org.opencontainers.image.revision=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
-  - `release=1797496997`
+  - `org.opencontainers.image.created=2026-12-22T11:28:40Z`
+  - `org.opencontainers.image.revision=5a479c9bdc31d6812b32721760f37d09c9f2c696`
+  - `release=1797938795`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 10.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
+  - `vcs-ref=5a479c9bdc31d6812b32721760f37d09c9f2c696`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=10.3`
