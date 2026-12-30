@@ -1,10 +1,10 @@
-# `golang:tip-20261212-bookworm`
+# `golang:tip-20261225-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:33a6e54e8130096558676b48f687f2c5ef5c2b918823b5897062a63fe1e55feb`
-- Created: `2026-12-19T05:17:23.751244048Z`
-- Virtual Size: ~ 896.78 Mb  
+- Image ID: `sha256:b7111f2c1082b902a0929a6997953505e3a009d335f0925834c018444168e2ac`
+- Created: `2026-12-28T19:26:00.882458578Z`
+- Virtual Size: ~ 897.04 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
