@@ -353,14 +353,9 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris curl=8.5.0-2ubuntu10.17
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0.orig.tar.gz' curl_8.5.0.orig.tar.gz 4372979 SHA512:1ff70e8fd5f233b373dea2a031d46698c03ed35f384c2eacbe9368f9daed65e91d7f45ade350c3ac3dd3d662c913b17cdc8702a0c23879b0c78fbd396fd0b926
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17.debian.tar.xz' curl_8.5.0-2ubuntu10.17.debian.tar.xz 100140 SHA512:6b56c2180238786409f1f3348fcc25708decce414eefbedccfe665c65a27fa9c4eb78a6569ad7fc7db68b91146ccb6a22d744253419d55f7fefc51fda66c8790
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17.dsc' curl_8.5.0-2ubuntu10.17.dsc 3058 SHA512:6efd32ba948e045b62b65cd3a877fd7cd79367a1a2aadffc87746c5616852c2dfd210cb1563dccb1f13f10996be5a61b68d82334003c7092592ba321410340ca
-```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-5ubuntu3.2`
 
@@ -2461,15 +2456,9 @@ Licenses: (parsed from: `/usr/share/doc/libsqlite3-0/copyright`)
 - `GPL-2+`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sqlite3=3.45.1-1ubuntu2.12
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.45.1.orig-www.tar.xz' sqlite3_3.45.1.orig-www.tar.xz 5693812 SHA512:dbbf32bad3912dca4d1d3366053c66dc53745d4e5c6892c10470b7452f338de03eee1406cb6c5a972c9890bd71a7b30563e4863f27bf0f2813a92ffdfd95832f
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.45.1.orig.tar.xz' sqlite3_3.45.1.orig.tar.xz 8257884 SHA512:8ea4a50fe730b072271978bbeee074d567bc8cbaa3bb4a8b8802e012d470fd482d800532eedea48a54fd64785f3b02aab7b033c8e2767a5e8b9f02a9cc844b80
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.45.1-1ubuntu2.12.debian.tar.xz' sqlite3_3.45.1-1ubuntu2.12.debian.tar.xz 48664 SHA512:8ea42188cc12d77ccce6b5e79b8c4ba960490f795dd44c349d67c1341529e0ec184cbabd70cb98660cd4ee09c216cd8323479fe443d7b34b148cca5dc2529f75
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.45.1-1ubuntu2.12.dsc' sqlite3_3.45.1-1ubuntu2.12.dsc 2605 SHA512:77e97454b6ede95892a655949a3e1732c0b237ac949735f98d9ddbd51e333c491374be66d690355f47d04ad31392b9bcd72eaa00744623e49b08cce11526f98c
-```
 
 ### `dpkg` source package: `systemd=255.4-1ubuntu8.19`
 
