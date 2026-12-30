@@ -587,15 +587,9 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `other`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris curl=7.81.0-1ubuntu1.32
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0.orig.tar.gz' curl_7.81.0.orig.tar.gz 4188040 SHA512:e3084f0fa083f7f93eac923edbfdddb5fd0a372b94673ba9d4427a2b95508898c15ecdf63b99a1c1f6cf3215e27b06cbaa2b7073df038d43b362e586f92495d3
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0.orig.tar.gz.asc' curl_7.81.0.orig.tar.gz.asc 488 SHA512:92bc5ede831551285d67b03abe8400c609ad31c9d33e324ee5c41b92dd5c2a0245a09a396bd76807b3e44bcfef944b1e16ac266264f7b85d27cc1c072a6e82bd
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.32.debian.tar.xz' curl_7.81.0-1ubuntu1.32.debian.tar.xz 119148 SHA512:b2437ad10bbd89c3e61da2b8ad6a8928a6e2ee8761a2298aa78a343b0cf2c1f9783791088f450244ec29267d01df6d1f1acf2cdf3f579e05322ab2c131f11716
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.32.dsc' curl_7.81.0-1ubuntu1.32.dsc 3172 SHA512:6639947c1a9440d586d59bfb8c05e109fb9bbab58586dea6c6d0b7325183ad2036c3ad85e915d83922e4f64319a1b89120722d30d378afabeeb6e7c9f5a4e573
-```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.27+dfsg2-3ubuntu1.4`
 
@@ -6180,15 +6174,9 @@ Licenses: (parsed from: `/usr/share/doc/libsqlite3-0/copyright`)
 - `GPL-2+`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sqlite3=3.37.2-2ubuntu0.10
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2.orig-www.tar.xz' sqlite3_3.37.2.orig-www.tar.xz 5694016 SHA512:577e34b4ae18a3c73be6d955a2e2321e993f61decefbcca5112170072ea556eca93dcf55f3059fbcd96147124442b368150de7f68c603e84b80cbe0228ae78f8
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2.orig.tar.xz' sqlite3_3.37.2.orig.tar.xz 7623768 SHA512:dfa51b0a32ab0597cd00ae7abdb53bb255102f397ff8409f3fdbefaad17bc7d5a25f53db90bed47feb1bf4a9a1a4707bc40440c6c5303f3ef5c49ded61558fed
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2-2ubuntu0.10.debian.tar.xz' sqlite3_3.37.2-2ubuntu0.10.debian.tar.xz 43780 SHA512:bfea3f3074448b8d4414b859a9c621c1efd3ac7b06871dbb1ae6140a08bbbf983fcf42cd1a52296302aedcee68fccbb58090a2256af792135d4519d433089979
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.37.2-2ubuntu0.10.dsc' sqlite3_3.37.2-2ubuntu0.10.dsc 2606 SHA512:0dc935317cbe69bcdbba48052d81d12ee7e3904168ed3575307d4bec07641179fab1bfa04c753590e357386ee8694c24dc2342ad66e76ea563b3acda4f4d7271
-```
 
 ### `dpkg` source package: `sratom=0.6.8-1`
 
@@ -6547,14 +6535,9 @@ Licenses: (parsed from: `/usr/share/doc/vim/copyright`, `/usr/share/doc/vim-comm
 - `XPM`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris vim=2:8.2.3995-1ubuntu2.37
-'http://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_8.2.3995.orig.tar.xz' vim_8.2.3995.orig.tar.xz 10377164 SHA512:2326b3484858c92f55076bcd2336290cc292b35c9a8963e3b14e7140dd1fe36179fe8431d71b0121f8345dac3627c80cd016899aa6120f3354fa882144a28b07
-'http://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_8.2.3995-1ubuntu2.37.debian.tar.xz' vim_8.2.3995-1ubuntu2.37.debian.tar.xz 333344 SHA512:72d3172791608938cbb48ac8d5ce3b20ddd5e53cb61a29cce41f3259357a9d1104dde0e607362af226595ee9a9dcb85b74a26b83aba663aaefd07e6569835389
-'http://archive.ubuntu.com/ubuntu/pool/main/v/vim/vim_8.2.3995-1ubuntu2.37.dsc' vim_8.2.3995-1ubuntu2.37.dsc 3033 SHA512:694614a69331acbe86e43e783493942fe7304cfb06d932b902c2f52150ece3b8a8bd5d2fdcc5ff6f9537e378a213a97d2e9557a77a69f0705a855abc928d79a1
-```
 
 ### `dpkg` source package: `wayland=1.20.0-1ubuntu0.1`
 
