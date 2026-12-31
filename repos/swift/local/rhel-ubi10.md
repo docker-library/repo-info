@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:5078187fd443cbb89435dfff3a31bafc6828ebd360f8fa5755b6315ec5c3e5f8`
-- Created: `2026-12-18T21:32:32.567115954Z`
+- Image ID: `sha256:a74b0c956d8cca1ccec1619ff36ad0e73cd8684d3c090d5017ca1b93ed0e04b4`
+- Created: `2026-12-28T21:54:23.086952063Z`
 - Virtual Size: ~ 4.35 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -18,7 +18,7 @@
   - `SWIFT_WEBROOT=https://download.swift.org`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-17T08:46:03Z`
+  - `build-date=2026-12-22T05:11:23Z`
   - `com.redhat.component=ubi10-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -26,19 +26,19 @@
   - `distribution-scope=public`
   - `io.buildah.stage.base=scratch`
   - `io.buildah.stage.name=1`
-  - `io.buildah.version=1.45.0`
+  - `io.buildah.version=1.46.1`
   - `io.k8s.description=The Universal Base Image is designed and engineered to be the base layer for all of your containerized applications, middleware and utilities. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `io.k8s.display-name=Red Hat Universal Base Image 10`
   - `io.openshift.expose-services=`
   - `io.openshift.tags=base rhel10`
   - `maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>`
   - `name=ubi10/ubi`
-  - `org.opencontainers.image.created=2026-12-17T08:46:03Z`
-  - `org.opencontainers.image.revision=d77ad518c9cb74890a7ba94efe7fd205805d00c0`
-  - `release=1797496979`
+  - `org.opencontainers.image.created=2026-12-22T05:11:23Z`
+  - `org.opencontainers.image.revision=342964ff51d709a121711ea9b5f920f3212b573a`
+  - `release=1797916092`
   - `summary=Provides the latest release of Red Hat Universal Base Image 10.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=d77ad518c9cb74890a7ba94efe7fd205805d00c0`
+  - `vcs-ref=342964ff51d709a121711ea9b5f920f3212b573a`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=10.3`

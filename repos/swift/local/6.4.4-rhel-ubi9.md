@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:f8d02c3b5b73ebc0b9f20971621817da5dcde8fd8cbb9e1fc06fd1b9713f1882`
-- Created: `2026-12-18T21:32:09.820013669Z`
+- Image ID: `sha256:489b07357c71be319da78832f1a4fe3c84b860fefac21949ac1bd969bdc59b3a`
+- Created: `2026-12-28T21:54:06.784725161Z`
 - Virtual Size: ~ 4.23 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -18,7 +18,7 @@
   - `SWIFT_WEBROOT=https://download.swift.org`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-17T08:29:46Z`
+  - `build-date=2026-12-23T11:36:00Z`
   - `com.redhat.component=ubi9-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/a:redhat:enterprise_linux:9::appstream`
@@ -26,19 +26,19 @@
   - `distribution-scope=public`
   - `io.buildah.stage.base=scratch`
   - `io.buildah.stage.name=1`
-  - `io.buildah.version=1.45.0`
+  - `io.buildah.version=1.46.1`
   - `io.k8s.description=The Universal Base Image is designed and engineered to be the base layer for all of your containerized applications, middleware and utilities. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `io.k8s.display-name=Red Hat Universal Base Image 9`
   - `io.openshift.expose-services=`
   - `io.openshift.tags=base rhel9`
   - `maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>`
   - `name=ubi9/ubi`
-  - `org.opencontainers.image.created=2026-12-17T08:29:46Z`
-  - `org.opencontainers.image.revision=e1f818f2d60b33ff4f6a972da7551a1214200bc9`
-  - `release=1797496107`
+  - `org.opencontainers.image.created=2026-12-23T11:36:00Z`
+  - `org.opencontainers.image.revision=0ed8e0270bf86ccfdef911456632863a712f141f`
+  - `release=1798025677`
   - `summary=Provides the latest release of Red Hat Universal Base Image 9.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=e1f818f2d60b33ff4f6a972da7551a1214200bc9`
+  - `vcs-ref=0ed8e0270bf86ccfdef911456632863a712f141f`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=9.9`
@@ -617,11 +617,16 @@ $ dnf --quiet download --source --url gnupg2-2.3.3-6.el9_9
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-6.el9_9.src.rpm
 ```
 
-### `rpm` package: `gnutls-3.8.10-9.el9_8.x86_64`
+### `rpm` package: `gnutls-3.8.10-10.el9_9.x86_64`
 
 Licenses (from `rpm --query`): GPLv3+ and LGPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url gnutls-3.8.10-10.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-10.el9_9.src.rpm
+```
 
 ### `rpm` package: `gobject-introspection-1.68.0-11.el9.x86_64`
 
@@ -734,7 +739,7 @@ $ dnf --quiet download --source --url json-glib-1.6.6-1.el9_9.1
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/j/json-glib-1.6.6-1.el9_9.1.src.rpm
 ```
 
-### `rpm` package: `kernel-headers-5.14.0-741.37.1.el9_9.x86_64`
+### `rpm` package: `kernel-headers-5.14.0-741.38.1.el9_9.x86_64`
 
 Licenses (from `rpm --query`): ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-2-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND ((GPL-2.0-only WITH Linux-syscall-note) OR MIT) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR BSD-3-Clause) AND ((GPL-2.0-or-later WITH Linux-syscall-note) OR MIT) AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-3-Clause-Clear AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later OR BSD-3-Clause) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR Apache-2.0) AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0-only OR BSD-3-Clause) AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.1-no-invariants-or-later) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR BSD-2-Clause) AND (GPL-2.0-or-later OR BSD-3-Clause) AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later OR BSD-2-Clause) AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only OR BSD-2-Clause) AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MIT OR GPL-2.0-only) AND (MIT OR GPL-2.0-or-later) AND (MIT OR LGPL-2.1-only) AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
 
@@ -2995,29 +3000,49 @@ $ dnf --quiet download --source --url setup-2.13.7-10.el9.noarch
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/setup-2.13.7-10.el9.src.rpm
 ```
 
-### `rpm` package: `shadow-utils-4.9-17.el9.x86_64`
+### `rpm` package: `shadow-utils-4.9-17.el9_9.1.x86_64`
 
 Licenses (from `rpm --query`): BSD and GPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `sqlite-3.34.1-12.el9_9.x86_64`
+```console
+$ dnf --quiet download --source --url shadow-utils-4.9-17.el9_9.1
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/shadow-utils-4.9-17.el9_9.1.src.rpm
+```
 
-Licenses (from `rpm --query`): Public Domain
-
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
-
-### `rpm` package: `sqlite-devel-3.34.1-12.el9_9.x86_64`
-
-Licenses (from `rpm --query`): Public Domain
-
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
-
-### `rpm` package: `sqlite-libs-3.34.1-12.el9_9.x86_64`
+### `rpm` package: `sqlite-3.34.1-13.el9_9.x86_64`
 
 Licenses (from `rpm --query`): Public Domain
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url sqlite-3.34.1-13.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-13.el9_9.src.rpm
+```
+
+### `rpm` package: `sqlite-devel-3.34.1-13.el9_9.x86_64`
+
+Licenses (from `rpm --query`): Public Domain
+
+Source:
+
+```console
+$ dnf --quiet download --source --url sqlite-devel-3.34.1-13.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-13.el9_9.src.rpm
+```
+
+### `rpm` package: `sqlite-libs-3.34.1-13.el9_9.x86_64`
+
+Licenses (from `rpm --query`): Public Domain
+
+Source:
+
+```console
+$ dnf --quiet download --source --url sqlite-libs-3.34.1-13.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-13.el9_9.src.rpm
+```
 
 ### `rpm` package: `subscription-manager-1.29.55-1.el9.x86_64`
 
@@ -3041,29 +3066,49 @@ $ dnf --quiet download --source --url subscription-manager-rhsm-certificates-202
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/subscription-manager-rhsm-certificates-20220623-1.el9.src.rpm
 ```
 
-### `rpm` package: `systemd-252-79.el9_9.1.x86_64`
+### `rpm` package: `systemd-252-79.el9_9.4.x86_64`
 
 Licenses (from `rpm --query`): LGPLv2+ and MIT and GPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `systemd-libs-252-79.el9_9.1.x86_64`
+```console
+$ dnf --quiet download --source --url systemd-252-79.el9_9.4
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
+```
+
+### `rpm` package: `systemd-libs-252-79.el9_9.4.x86_64`
 
 Licenses (from `rpm --query`): LGPLv2+ and MIT
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `systemd-pam-252-79.el9_9.1.x86_64`
+```console
+$ dnf --quiet download --source --url systemd-libs-252-79.el9_9.4
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
+```
+
+### `rpm` package: `systemd-pam-252-79.el9_9.4.x86_64`
 
 Licenses (from `rpm --query`): LGPLv2+ and MIT and GPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `systemd-rpm-macros-252-79.el9_9.1.noarch`
+```console
+$ dnf --quiet download --source --url systemd-pam-252-79.el9_9.4
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
+```
+
+### `rpm` package: `systemd-rpm-macros-252-79.el9_9.4.noarch`
 
 Licenses (from `rpm --query`): LGPLv2+ and MIT and GPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url systemd-rpm-macros-252-79.el9_9.4.noarch
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
+```
 
 ### `rpm` package: `tar-1.34-13.el9_8.x86_64`
 
