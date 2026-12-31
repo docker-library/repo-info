@@ -3629,14 +3629,9 @@ Licenses: (parsed from: `/usr/share/doc/libjxl-dev/copyright`, `/usr/share/doc/l
 - `BSD-3-clause-Google`
 - `ISC-License`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris jpeg-xl=0.11.1-6ubuntu4.4
-'http://archive.ubuntu.com/ubuntu/pool/main/j/jpeg-xl/jpeg-xl_0.11.1.orig.tar.gz' jpeg-xl_0.11.1.orig.tar.gz 1876134 SHA512:0cfd81d9d3b783f96bd04f244d73ffbc12186c89993d46064a2751bef0a446a5e86be05add5c10f60d4482d39333d9bf3f9a866d6eb84f8fa0d4e8b5828fd74c
-'http://archive.ubuntu.com/ubuntu/pool/main/j/jpeg-xl/jpeg-xl_0.11.1-6ubuntu4.4.debian.tar.xz' jpeg-xl_0.11.1-6ubuntu4.4.debian.tar.xz 27268 SHA512:4054498c0c099872244ec8d23c15057d031ee43c851a654b23736be59f92a70c1e4cee1f00f570a824e0daa1772bfc88ed901ef25333e2b2e2bd6aad0934c9e4
-'http://archive.ubuntu.com/ubuntu/pool/main/j/jpeg-xl/jpeg-xl_0.11.1-6ubuntu4.4.dsc' jpeg-xl_0.11.1-6ubuntu4.4.dsc 3324 SHA512:13d6de29e787f2eb7b6b3ef3823c6c47027d1ddc22bc24f47fb779562663b16a72cfb498329340d28c88b22fee0cfc23cd0b33467cc3cb6bd1a36b314735b7e4
-```
 
 ### `dpkg` source package: `jqueryui=1.13.2+dfsg-1build1`
 
@@ -13722,15 +13717,9 @@ Licenses: (parsed from: `/usr/share/doc/libsqlite3-0/copyright`, `/usr/share/doc
 - `GPL-2+`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sqlite3=3.46.1-9ubuntu0.5
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.46.1.orig-www.tar.xz' sqlite3_3.46.1.orig-www.tar.xz 5861820 SHA512:a5ec0f57d014b2f33d679cfbae0ca1935eb84871376b29216ffcc286a92a363a823ca0ec729a000d702054ee90b2fcc1887c1fb4bebfabcd14894f8ef91b7ad6
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.46.1.orig.tar.xz' sqlite3_3.46.1.orig.tar.xz 8456776 SHA512:47d3c900d95641c89d5d807881e20e97f3b7889cf44c76d48715066ba5c1860defcd17498440d79bcc49b15c2ea28e81ed4b5b159f9e947941e5c1ee27de06ba
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.46.1-9ubuntu0.5.debian.tar.xz' sqlite3_3.46.1-9ubuntu0.5.debian.tar.xz 51480 SHA512:8f2c72c2df45ce3902ffc6689e0de8d4a413de89fbee05fd4f8ce3a65ba97322fb65af5602960dd69129d2a5fda537991929c2292f5b6987226b53874e943019
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sqlite3/sqlite3_3.46.1-9ubuntu0.5.dsc' sqlite3_3.46.1-9ubuntu0.5.dsc 2756 SHA512:fa0c80864e10585210a1f670fec032713bb41b62d04f5dc18228635ede5f7c17fb0ce3aa7651b013cb6d7b65d8cb20e5dbbc54325d9a7d8526b480d18c3bacdd
-```
 
 ### `dpkg` source package: `srt=1.5.4-3`
 
