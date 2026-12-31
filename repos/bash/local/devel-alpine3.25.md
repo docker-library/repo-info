@@ -1,18 +1,18 @@
-# `bash:devel-20261211`
+# `bash:devel-20261221`
 
 ## Docker Metadata
 
-- Image ID: `sha256:12b3ba503f0f345803df2fd30a5c2ecc5429820b464457cccff43e429c67a7af`
-- Created: `2026-12-16T02:12:37.381205928Z`
-- Virtual Size: ~ 15.93 Mb  
+- Image ID: `sha256:b325895128480cb38ba72388ac69e7aefb324b12ce4181f3e16b506a54120d1f`
+- Created: `2026-12-28T21:40:04.971991296Z`
+- Virtual Size: ~ 15.94 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["bash"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `_BASH_COMMIT=2fa8a809d29bbef275a5fc9a6fccd6bcf575b50e`
-  - `_BASH_VERSION=devel-20261211`
+  - `_BASH_COMMIT=fbf370326daee095c7564cd4dca5150e0fb4b08c`
+  - `_BASH_VERSION=devel-20261221`
 
 ## `apk` (`.apk`-based packages)
 
