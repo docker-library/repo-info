@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:809db2b8da0f8f77bd195e06d9414cd56a6937f6f75e2ec5dd57c358963308e6`
-- Created: `2026-12-18T21:27:18.620543406Z`
-- Virtual Size: ~ 830.58 Mb  
+- Image ID: `sha256:3b6dd25fd707643e91f6535f6d655fc8e7ab6adcdddab25af8d29d8b7265b6c4`
+- Created: `2026-12-28T21:49:24.507318279Z`
+- Virtual Size: ~ 830.62 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/entrypoint.sh"]`
@@ -23,7 +23,7 @@
   - `CALL_HOME_OPTIONAL_PARAMS= -s el9`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-17T08:28:39Z`
+  - `build-date=2026-12-23T07:30:59Z`
   - `com.redhat.component=ubi9-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/a:redhat:enterprise_linux:9::appstream`
@@ -31,7 +31,7 @@
   - `distribution-scope=public`
   - `io.buildah.stage.base=scratch`
   - `io.buildah.stage.name=1`
-  - `io.buildah.version=1.45.0`
+  - `io.buildah.version=1.46.1`
   - `io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `io.k8s.display-name=Red Hat Universal Base Image 9 Minimal`
   - `io.openshift.expose-services=`
@@ -39,12 +39,12 @@
   - `maintainer=Red Hat, Inc.`
   - `name=ubi9/ubi-minimal`
   - `org.opencontainers.image.authors=info@percona.com`
-  - `org.opencontainers.image.created=2026-12-17T08:28:39Z`
-  - `org.opencontainers.image.revision=9e33f8325fe013d44b5eebee8c592a2d91eae524`
-  - `release=1797496055`
+  - `org.opencontainers.image.created=2026-12-23T07:30:59Z`
+  - `org.opencontainers.image.revision=3f788d77853060ef9f1c955b923535369c85d5cb`
+  - `release=1798010985`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 9.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=9e33f8325fe013d44b5eebee8c592a2d91eae524`
+  - `vcs-ref=3f788d77853060ef9f1c955b923535369c85d5cb`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=9.9`
@@ -425,11 +425,16 @@ $ dnf --quiet download --source --url gnupg2-2.3.3-6.el9_9
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-6.el9_9.src.rpm
 ```
 
-### `rpm` package: `gnutls-3.8.10-9.el9_8.x86_64`
+### `rpm` package: `gnutls-3.8.10-10.el9_9.x86_64`
 
 Licenses (from `rpm --query`): GPLv3+ and LGPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url gnutls-3.8.10-10.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-10.el9_9.src.rpm
+```
 
 ### `rpm` package: `gobject-introspection-1.68.0-11.el9.x86_64`
 
@@ -1537,41 +1542,71 @@ $ dnf --quiet download --source --url setup-2.13.7-10.el9.noarch
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/setup-2.13.7-10.el9.src.rpm
 ```
 
-### `rpm` package: `shadow-utils-4.9-17.el9.x86_64`
+### `rpm` package: `shadow-utils-4.9-17.el9_9.1.x86_64`
 
 Licenses (from `rpm --query`): BSD and GPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `sqlite-libs-3.34.1-12.el9_9.x86_64`
+```console
+$ dnf --quiet download --source --url shadow-utils-4.9-17.el9_9.1
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/shadow-utils-4.9-17.el9_9.1.src.rpm
+```
+
+### `rpm` package: `sqlite-libs-3.34.1-13.el9_9.x86_64`
 
 Licenses (from `rpm --query`): Public Domain
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `systemd-252-79.el9_9.1.x86_64`
+```console
+$ dnf --quiet download --source --url sqlite-libs-3.34.1-13.el9_9
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-13.el9_9.src.rpm
+```
+
+### `rpm` package: `systemd-252-79.el9_9.4.x86_64`
 
 Licenses (from `rpm --query`): LGPLv2+ and MIT and GPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `systemd-libs-252-79.el9_9.1.x86_64`
+```console
+$ dnf --quiet download --source --url systemd-252-79.el9_9.4
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
+```
+
+### `rpm` package: `systemd-libs-252-79.el9_9.4.x86_64`
 
 Licenses (from `rpm --query`): LGPLv2+ and MIT
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `systemd-pam-252-79.el9_9.1.x86_64`
+```console
+$ dnf --quiet download --source --url systemd-libs-252-79.el9_9.4
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
+```
+
+### `rpm` package: `systemd-pam-252-79.el9_9.4.x86_64`
 
 Licenses (from `rpm --query`): LGPLv2+ and MIT and GPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `systemd-rpm-macros-252-79.el9_9.1.noarch`
+```console
+$ dnf --quiet download --source --url systemd-pam-252-79.el9_9.4
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
+```
+
+### `rpm` package: `systemd-rpm-macros-252-79.el9_9.4.noarch`
 
 Licenses (from `rpm --query`): LGPLv2+ and MIT and GPLv2+
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url systemd-rpm-macros-252-79.el9_9.4.noarch
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.4.src.rpm
+```
 
 ### `rpm` package: `tar-1.34-13.el9_8.x86_64`
 
