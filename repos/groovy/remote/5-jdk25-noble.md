@@ -1,7 +1,7 @@
 ## `groovy:5-jdk25-noble`
 
 ```console
-$ docker pull groovy@sha256:37b35d72060f7fa370a3ae88d75d809214819bc33960927166c4448744d1eeaa
+$ docker pull groovy@sha256:4171818f8c8adad1e5a56a77d7a3dd0b813594d9417d779abf1c4ae33e52004d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20,13 +20,13 @@ $ docker pull groovy@sha256:37b35d72060f7fa370a3ae88d75d809214819bc33960927166c4
 ### `groovy:5-jdk25-noble` - linux; amd64
 
 ```console
-$ docker pull groovy@sha256:48f8d7a670e749ad0fd78d2b73d3737356a8f36c101639b9f719e9252f4d253d
+$ docker pull groovy@sha256:998d6c28554dc33dbf74b9c08d725608183f71154c3842436828d5db9eaba1d4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **178.8 MB (178847965 bytes)**  
+-	Total Size: **178.9 MB (178909847 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8c67501c127d23402a95b1511e668ae78212733ba2f5ed51b1072be111cd3475`
+-	Image ID: `sha256:b7baf38c02fe484a8abd8c92bd400ee782a89a21d92776380b5e669bbad4bb95`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["groovysh"]`
 
@@ -61,25 +61,25 @@ COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 # Wed, 16 Dec 2026 02:34:34 GMT
 CMD ["jshell"]
-# Wed, 16 Dec 2026 03:32:03 GMT
+# Sat, 02 Jan 2027 07:19:15 GMT
 CMD ["groovysh"]
-# Wed, 16 Dec 2026 03:32:03 GMT
+# Sat, 02 Jan 2027 07:19:15 GMT
 ENV GROOVY_HOME=/opt/groovy
-# Wed, 16 Dec 2026 03:32:03 GMT
+# Sat, 02 Jan 2027 07:19:15 GMT
 RUN set -o errexit -o nounset     && echo "Renaming ubuntu user and group to groovy"     && groupmod --new-name groovy ubuntu     && mkdir /home/groovy     && usermod --login groovy --home /home/groovy --groups groovy ubuntu     && chown groovy /home/groovy     && mkdir --parents /home/groovy/.groovy/grapes     && chown --recursive groovy:groovy /home/groovy     && chmod --recursive 1777 /home/groovy         && echo "Symlinking root .groovy to groovy .groovy"     && ln --symbolic /home/groovy/.groovy /root/.groovy # buildkit
-# Wed, 16 Dec 2026 03:32:03 GMT
+# Sat, 02 Jan 2027 07:19:15 GMT
 VOLUME [/home/groovy/.groovy/grapes]
-# Wed, 16 Dec 2026 03:32:03 GMT
+# Sat, 02 Jan 2027 07:19:15 GMT
 WORKDIR /home/groovy
-# Wed, 16 Dec 2026 03:32:07 GMT
+# Sat, 02 Jan 2027 07:19:20 GMT
 RUN set -o errexit -o nounset     && apt-get update     && echo "Installing build dependencies"     && apt-get install --yes --no-install-recommends         dirmngr         gnupg         unzip         wget     && rm --recursive --force /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 03:32:07 GMT
-ENV GROOVY_VERSION=5.1.3
-# Wed, 16 Dec 2026 03:32:14 GMT
+# Sat, 02 Jan 2027 07:19:20 GMT
+ENV GROOVY_VERSION=5.1.5
+# Sat, 02 Jan 2027 07:19:28 GMT
 RUN set -o errexit -o nounset     && echo "Downloading Groovy"     && wget --no-verbose --output-document=groovy.zip "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip"         && echo "Importing keys listed in http://www.apache.org/dist/groovy/KEYS from key server"     && export GNUPGHOME="$(mktemp -d)"     && gpg --batch --no-tty --keyserver keyserver.ubuntu.com --recv-keys         7FAA0F2206DE228F0DB01AD741321490758AAD6F         331224E1D7BE883D16E8A685825C06C827AF6B66         34441E504A937F43EB0DAEF96A65176A0FB1CD0B         9A810E3B766E089FFB27C70F11B595CEDC4AEBB5         81CABC23EECA0790E8989B361FF96E10F0E13706         && echo "Checking download signature"     && wget --no-verbose --output-document=groovy.zip.asc "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip.asc"     && gpg --batch --no-tty --verify groovy.zip.asc groovy.zip     && rm --recursive --force "${GNUPGHOME}"     && rm groovy.zip.asc         && echo "Installing Groovy"     && unzip groovy.zip     && rm groovy.zip     && mv "groovy-${GROOVY_VERSION}" "${GROOVY_HOME}/"     && rm --force "${GROOVY_HOME}/lib/groovy-raw-${GROOVY_VERSION}-raw.jar"     && ln --symbolic "${GROOVY_HOME}/bin/grape" /usr/bin/grape     && ln --symbolic "${GROOVY_HOME}/bin/groovy" /usr/bin/groovy     && ln --symbolic "${GROOVY_HOME}/bin/groovyc" /usr/bin/groovyc     && ln --symbolic "${GROOVY_HOME}/bin/groovyConsole" /usr/bin/groovyConsole     && ln --symbolic "${GROOVY_HOME}/bin/groovydoc" /usr/bin/groovydoc     && ln --symbolic "${GROOVY_HOME}/bin/groovysh" /usr/bin/groovysh     && ln --symbolic "${GROOVY_HOME}/bin/java2groovy" /usr/bin/java2groovy         && echo "Editing startGroovy to include java.xml.bind module"     && sed --in-place 's|startGroovy ( ) {|startGroovy ( ) {\n    JAVA_OPTS="$JAVA_OPTS --add-modules=ALL-SYSTEM"|' "${GROOVY_HOME}/bin/startGroovy" # buildkit
-# Wed, 16 Dec 2026 03:32:14 GMT
+# Sat, 02 Jan 2027 07:19:28 GMT
 USER 1000:1000
-# Wed, 16 Dec 2026 03:32:15 GMT
+# Sat, 02 Jan 2027 07:19:28 GMT
 RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && groovy --version # buildkit
 ```
 
@@ -104,61 +104,61 @@ RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && g
 		Last Modified: Wed, 16 Dec 2026 02:35:24 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:affb35dc2355990ecf0b72d0124fc7fd60e326868d787a6a894406faa8a5b2ca`  
-		Last Modified: Wed, 16 Dec 2026 03:32:53 GMT  
-		Size: 1.3 KB (1308 bytes)  
+	-	`sha256:5cc90ecd05c005f2ac9f1cfb0021451541b1c94c35f119ff6ed2553de15e3d50`  
+		Last Modified: Sat, 02 Jan 2027 07:20:00 GMT  
+		Size: 1.3 KB (1307 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ccdb3707e24e7f637494fd9a938573db4fa31b46c835cfa06f114fc844169e2`  
-		Last Modified: Wed, 16 Dec 2026 03:32:54 GMT  
-		Size: 4.1 MB (4053163 bytes)  
+	-	`sha256:fa4f77bceb8dabab9c155e74dd01d7bb883f627098c71fef300afc3657887a55`  
+		Last Modified: Sat, 02 Jan 2027 07:20:01 GMT  
+		Size: 4.1 MB (4055192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e68ccddb45a5504b0f660526d6bdc2d6cadd563c2b4bbd9be54ed626a731cde`  
-		Last Modified: Wed, 16 Dec 2026 03:32:55 GMT  
-		Size: 34.8 MB (34815701 bytes)  
+	-	`sha256:c4d937d85a53fefa1ef2fdab1a07133376b28bb62c30347677d9ea38c7872dd0`  
+		Last Modified: Sat, 02 Jan 2027 07:20:01 GMT  
+		Size: 34.9 MB (34875555 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7ab0c21fe3953db694a353e0af2319e10386b0e3180f8797e950394132d2ea90`  
-		Last Modified: Wed, 16 Dec 2026 03:32:54 GMT  
+	-	`sha256:1d1956c04d4317f028082f22586ddccece7694656da6b30547cd35e636b11022`  
+		Last Modified: Sat, 02 Jan 2027 07:20:00 GMT  
 		Size: 135.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `groovy:5-jdk25-noble` - unknown; unknown
 
 ```console
-$ docker pull groovy@sha256:3403e1fd823ef6a3b8b80a707c9d219cd3ea3486e348d202888c6abeac70160f
+$ docker pull groovy@sha256:f13810051bb0a2a9b0f9354d2c1127a77559abe6b95def40794bd114acf80e0a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3648117 bytes)**  
+-	Total Size: **3.6 MB (3648115 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a26d840265d6929599b7cfd5dd7fc4d47c109b37845905aae9eb0126ebcf446`
+-	Image ID: `sha256:dfe68276c2d21795409a5617be65dd856895746004256ce440687e7709e6ffcf`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aa563cab67bd1b5a44a813f9e126efa37a7389a5ada853752c046a295f977c23`  
-		Last Modified: Wed, 16 Dec 2026 03:32:54 GMT  
+	-	`sha256:6c1d85e7f81b37fc7216e0a878f725200caa942b210aba7b4aa36a6b845ac8e2`  
+		Last Modified: Sat, 02 Jan 2027 07:20:00 GMT  
 		Size: 3.6 MB (3622301 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:094fb0ed13626f334bbda5ddf4dd1a73d64685d58aeeaa58c656efcb54977960`  
-		Last Modified: Wed, 16 Dec 2026 03:32:53 GMT  
-		Size: 25.8 KB (25816 bytes)  
+	-	`sha256:875b469c8d3959bec7056be7db3b2cbbe155bffed52c2022af38ed2dbecd63de`  
+		Last Modified: Sat, 02 Jan 2027 07:20:00 GMT  
+		Size: 25.8 KB (25814 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `groovy:5-jdk25-noble` - linux; arm64 variant v8
 
 ```console
-$ docker pull groovy@sha256:d08c1dc5875fa6e00dca0b21575b9c89682e9983b6204b22d93c85f7ceb86d1d
+$ docker pull groovy@sha256:02371d684b0032636e5d3b01bedac719c94abc568a89c588708181016b5894c9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **178.1 MB (178146894 bytes)**  
+-	Total Size: **178.2 MB (178207569 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22dfdb75b33050f6ca579d105731abdbd2f4c90d53751c74554c23b6e3d8d269`
+-	Image ID: `sha256:a19fa83f1eeb7d1e40d14a011272124bd5e8a3cbadaaa215e32caa45e81118b0`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["groovysh"]`
 
@@ -193,25 +193,25 @@ COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 # Wed, 16 Dec 2026 02:35:59 GMT
 CMD ["jshell"]
-# Wed, 16 Dec 2026 04:00:46 GMT
+# Sat, 02 Jan 2027 07:18:42 GMT
 CMD ["groovysh"]
-# Wed, 16 Dec 2026 04:00:46 GMT
+# Sat, 02 Jan 2027 07:18:42 GMT
 ENV GROOVY_HOME=/opt/groovy
-# Wed, 16 Dec 2026 04:00:46 GMT
+# Sat, 02 Jan 2027 07:18:42 GMT
 RUN set -o errexit -o nounset     && echo "Renaming ubuntu user and group to groovy"     && groupmod --new-name groovy ubuntu     && mkdir /home/groovy     && usermod --login groovy --home /home/groovy --groups groovy ubuntu     && chown groovy /home/groovy     && mkdir --parents /home/groovy/.groovy/grapes     && chown --recursive groovy:groovy /home/groovy     && chmod --recursive 1777 /home/groovy         && echo "Symlinking root .groovy to groovy .groovy"     && ln --symbolic /home/groovy/.groovy /root/.groovy # buildkit
-# Wed, 16 Dec 2026 04:00:46 GMT
+# Sat, 02 Jan 2027 07:18:42 GMT
 VOLUME [/home/groovy/.groovy/grapes]
-# Wed, 16 Dec 2026 04:00:46 GMT
+# Sat, 02 Jan 2027 07:18:42 GMT
 WORKDIR /home/groovy
-# Wed, 16 Dec 2026 04:00:51 GMT
+# Sat, 02 Jan 2027 07:18:48 GMT
 RUN set -o errexit -o nounset     && apt-get update     && echo "Installing build dependencies"     && apt-get install --yes --no-install-recommends         dirmngr         gnupg         unzip         wget     && rm --recursive --force /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 04:00:51 GMT
-ENV GROOVY_VERSION=5.1.3
-# Wed, 16 Dec 2026 04:01:06 GMT
+# Sat, 02 Jan 2027 07:18:48 GMT
+ENV GROOVY_VERSION=5.1.5
+# Sat, 02 Jan 2027 07:18:55 GMT
 RUN set -o errexit -o nounset     && echo "Downloading Groovy"     && wget --no-verbose --output-document=groovy.zip "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip"         && echo "Importing keys listed in http://www.apache.org/dist/groovy/KEYS from key server"     && export GNUPGHOME="$(mktemp -d)"     && gpg --batch --no-tty --keyserver keyserver.ubuntu.com --recv-keys         7FAA0F2206DE228F0DB01AD741321490758AAD6F         331224E1D7BE883D16E8A685825C06C827AF6B66         34441E504A937F43EB0DAEF96A65176A0FB1CD0B         9A810E3B766E089FFB27C70F11B595CEDC4AEBB5         81CABC23EECA0790E8989B361FF96E10F0E13706         && echo "Checking download signature"     && wget --no-verbose --output-document=groovy.zip.asc "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip.asc"     && gpg --batch --no-tty --verify groovy.zip.asc groovy.zip     && rm --recursive --force "${GNUPGHOME}"     && rm groovy.zip.asc         && echo "Installing Groovy"     && unzip groovy.zip     && rm groovy.zip     && mv "groovy-${GROOVY_VERSION}" "${GROOVY_HOME}/"     && rm --force "${GROOVY_HOME}/lib/groovy-raw-${GROOVY_VERSION}-raw.jar"     && ln --symbolic "${GROOVY_HOME}/bin/grape" /usr/bin/grape     && ln --symbolic "${GROOVY_HOME}/bin/groovy" /usr/bin/groovy     && ln --symbolic "${GROOVY_HOME}/bin/groovyc" /usr/bin/groovyc     && ln --symbolic "${GROOVY_HOME}/bin/groovyConsole" /usr/bin/groovyConsole     && ln --symbolic "${GROOVY_HOME}/bin/groovydoc" /usr/bin/groovydoc     && ln --symbolic "${GROOVY_HOME}/bin/groovysh" /usr/bin/groovysh     && ln --symbolic "${GROOVY_HOME}/bin/java2groovy" /usr/bin/java2groovy         && echo "Editing startGroovy to include java.xml.bind module"     && sed --in-place 's|startGroovy ( ) {|startGroovy ( ) {\n    JAVA_OPTS="$JAVA_OPTS --add-modules=ALL-SYSTEM"|' "${GROOVY_HOME}/bin/startGroovy" # buildkit
-# Wed, 16 Dec 2026 04:01:06 GMT
+# Sat, 02 Jan 2027 07:18:55 GMT
 USER 1000:1000
-# Wed, 16 Dec 2026 04:01:06 GMT
+# Sat, 02 Jan 2027 07:18:56 GMT
 RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && groovy --version # buildkit
 ```
 
@@ -236,61 +236,61 @@ RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && g
 		Last Modified: Wed, 16 Dec 2026 02:36:47 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59abd11f3c7d13c6699ff37feee53a11d7f15da42b906a8a2e79d0ca1963a4f8`  
-		Last Modified: Wed, 16 Dec 2026 04:01:43 GMT  
-		Size: 1.3 KB (1306 bytes)  
+	-	`sha256:7548708069d118fbc1df709b671d6c834d9af2fdc2f462d8854fea6703355225`  
+		Last Modified: Sat, 02 Jan 2027 07:19:31 GMT  
+		Size: 1.3 KB (1309 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5065fa1883ae1938a134b7ff88d26a79f104dc776386d2e19008856b25c42f0d`  
-		Last Modified: Wed, 16 Dec 2026 04:01:43 GMT  
-		Size: 4.1 MB (4052047 bytes)  
+	-	`sha256:7f6f9a75be233756e91702d53c452b958fd11cd15f6f10460b43cd2e37ae8bc3`  
+		Last Modified: Sat, 02 Jan 2027 07:19:31 GMT  
+		Size: 4.1 MB (4052822 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61400cfe57904bec7597c5445c8eaff30e3216cadd746b57f938aaef198d8c1e`  
-		Last Modified: Wed, 16 Dec 2026 04:01:44 GMT  
-		Size: 34.8 MB (34815679 bytes)  
+	-	`sha256:c154561390d27e66ccd1f14cb9077eb78a54a7a30e0a52b5657671108fe58c5f`  
+		Last Modified: Sat, 02 Jan 2027 07:19:32 GMT  
+		Size: 34.9 MB (34875573 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0bb28a1094b681ee1680d83f22cdb2d00e047eda9b3f6748389b64620b922f8b`  
-		Last Modified: Wed, 16 Dec 2026 04:01:43 GMT  
-		Size: 137.0 B  
+	-	`sha256:c0076ab4bedbac48798e66afd2f24bbfcd84a1324978f99bcf3b9cc78d092be0`  
+		Last Modified: Sat, 02 Jan 2027 07:19:31 GMT  
+		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `groovy:5-jdk25-noble` - unknown; unknown
 
 ```console
-$ docker pull groovy@sha256:cbc2ae0bbf3902c0ada8953b42d680357efbb98bf7303c7699cb8532a4ea3ae8
+$ docker pull groovy@sha256:94a117ec0a5ca8cd218b80fb0068eb8731467997aaf9d70489cdd42c982836ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.8 MB (3779822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed0f332ef9002657295c748c8b492ecbc0e01a81a56aa6cfad79f43068b64d3e`
+-	Image ID: `sha256:18fe694518ca03989ea1edcde107def137d2e56ad50d783622be6a7f18ef53e4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:04a546aba0d9223a7bae1cc1fd641aabd7b1e210f17fa0a2fe47ef9d4540d0b7`  
-		Last Modified: Wed, 16 Dec 2026 04:01:43 GMT  
+	-	`sha256:789bcce13e2a77ae1d7a5b84938e37cccaf20123c28e5b7cc09e8b54e93876f9`  
+		Last Modified: Sat, 02 Jan 2027 07:19:31 GMT  
 		Size: 3.8 MB (3753833 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3804cb3c7586e6a79f60930c098749a00f4bcd8da0e31fb11fe7d85e4c5f3146`  
-		Last Modified: Wed, 16 Dec 2026 04:01:43 GMT  
+	-	`sha256:771c6ef698a95a48fadf4fbe4faf051dcb2d693f2aff89906437f5a9779722e4`  
+		Last Modified: Sat, 02 Jan 2027 07:19:31 GMT  
 		Size: 26.0 KB (25989 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `groovy:5-jdk25-noble` - linux; ppc64le
 
 ```console
-$ docker pull groovy@sha256:e9255b1e9846d7e1c822eef5b5e7ff1f1c936da83d074e871f01b6430c759031
+$ docker pull groovy@sha256:8dc353829b5d015b6c3d56c7b176cf9e7d3cc087059867888ba17b22e63fac09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **181.7 MB (181710947 bytes)**  
+-	Total Size: **181.8 MB (181771873 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f1b61f6225e4056630f88be833077a53d86f0473f1cfacc77fa06c7699aaa9b`
+-	Image ID: `sha256:732213835ec487ab85d06dac927dc5a9a65994b8428651d925802e6b22f47872`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["groovysh"]`
 
@@ -325,25 +325,25 @@ COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 # Wed, 16 Dec 2026 04:15:48 GMT
 CMD ["jshell"]
-# Wed, 16 Dec 2026 07:44:26 GMT
+# Sat, 02 Jan 2027 07:18:25 GMT
 CMD ["groovysh"]
-# Wed, 16 Dec 2026 07:44:26 GMT
+# Sat, 02 Jan 2027 07:18:25 GMT
 ENV GROOVY_HOME=/opt/groovy
-# Wed, 16 Dec 2026 07:44:26 GMT
+# Sat, 02 Jan 2027 07:18:25 GMT
 RUN set -o errexit -o nounset     && echo "Renaming ubuntu user and group to groovy"     && groupmod --new-name groovy ubuntu     && mkdir /home/groovy     && usermod --login groovy --home /home/groovy --groups groovy ubuntu     && chown groovy /home/groovy     && mkdir --parents /home/groovy/.groovy/grapes     && chown --recursive groovy:groovy /home/groovy     && chmod --recursive 1777 /home/groovy         && echo "Symlinking root .groovy to groovy .groovy"     && ln --symbolic /home/groovy/.groovy /root/.groovy # buildkit
-# Wed, 16 Dec 2026 07:44:26 GMT
+# Sat, 02 Jan 2027 07:18:25 GMT
 VOLUME [/home/groovy/.groovy/grapes]
-# Wed, 16 Dec 2026 07:44:26 GMT
+# Sat, 02 Jan 2027 07:18:25 GMT
 WORKDIR /home/groovy
-# Wed, 16 Dec 2026 07:44:39 GMT
+# Sat, 02 Jan 2027 07:18:42 GMT
 RUN set -o errexit -o nounset     && apt-get update     && echo "Installing build dependencies"     && apt-get install --yes --no-install-recommends         dirmngr         gnupg         unzip         wget     && rm --recursive --force /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 07:44:39 GMT
-ENV GROOVY_VERSION=5.1.3
-# Wed, 16 Dec 2026 07:47:12 GMT
+# Sat, 02 Jan 2027 07:18:42 GMT
+ENV GROOVY_VERSION=5.1.5
+# Sat, 02 Jan 2027 07:23:11 GMT
 RUN set -o errexit -o nounset     && echo "Downloading Groovy"     && wget --no-verbose --output-document=groovy.zip "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip"         && echo "Importing keys listed in http://www.apache.org/dist/groovy/KEYS from key server"     && export GNUPGHOME="$(mktemp -d)"     && gpg --batch --no-tty --keyserver keyserver.ubuntu.com --recv-keys         7FAA0F2206DE228F0DB01AD741321490758AAD6F         331224E1D7BE883D16E8A685825C06C827AF6B66         34441E504A937F43EB0DAEF96A65176A0FB1CD0B         9A810E3B766E089FFB27C70F11B595CEDC4AEBB5         81CABC23EECA0790E8989B361FF96E10F0E13706         && echo "Checking download signature"     && wget --no-verbose --output-document=groovy.zip.asc "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip.asc"     && gpg --batch --no-tty --verify groovy.zip.asc groovy.zip     && rm --recursive --force "${GNUPGHOME}"     && rm groovy.zip.asc         && echo "Installing Groovy"     && unzip groovy.zip     && rm groovy.zip     && mv "groovy-${GROOVY_VERSION}" "${GROOVY_HOME}/"     && rm --force "${GROOVY_HOME}/lib/groovy-raw-${GROOVY_VERSION}-raw.jar"     && ln --symbolic "${GROOVY_HOME}/bin/grape" /usr/bin/grape     && ln --symbolic "${GROOVY_HOME}/bin/groovy" /usr/bin/groovy     && ln --symbolic "${GROOVY_HOME}/bin/groovyc" /usr/bin/groovyc     && ln --symbolic "${GROOVY_HOME}/bin/groovyConsole" /usr/bin/groovyConsole     && ln --symbolic "${GROOVY_HOME}/bin/groovydoc" /usr/bin/groovydoc     && ln --symbolic "${GROOVY_HOME}/bin/groovysh" /usr/bin/groovysh     && ln --symbolic "${GROOVY_HOME}/bin/java2groovy" /usr/bin/java2groovy         && echo "Editing startGroovy to include java.xml.bind module"     && sed --in-place 's|startGroovy ( ) {|startGroovy ( ) {\n    JAVA_OPTS="$JAVA_OPTS --add-modules=ALL-SYSTEM"|' "${GROOVY_HOME}/bin/startGroovy" # buildkit
-# Wed, 16 Dec 2026 07:47:12 GMT
+# Sat, 02 Jan 2027 07:23:11 GMT
 USER 1000:1000
-# Wed, 16 Dec 2026 07:47:14 GMT
+# Sat, 02 Jan 2027 07:23:14 GMT
 RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && groovy --version # buildkit
 ```
 
@@ -368,61 +368,61 @@ RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && g
 		Last Modified: Wed, 16 Dec 2026 04:17:26 GMT  
 		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef13358ecfea4461ae2b42d37047ec5b69e2ef091beec45f6f2a21393acf4c0b`  
-		Last Modified: Wed, 16 Dec 2026 07:46:21 GMT  
-		Size: 1.3 KB (1308 bytes)  
+	-	`sha256:3f332625e3ecb3dfd53e0eb5e3cff52525ff5ebaafeaa17fd2da693156b6af15`  
+		Last Modified: Sat, 02 Jan 2027 07:19:54 GMT  
+		Size: 1.3 KB (1307 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2345e3331c108ef537ec0da2e759ff6fe71dcbdc74d4f5afe95c570a0c742fbe`  
-		Last Modified: Wed, 16 Dec 2026 07:46:21 GMT  
-		Size: 4.9 MB (4938769 bytes)  
+	-	`sha256:d72c411c1fae7403995015bf1235b095789f12160094d783b85af0e109c6d721`  
+		Last Modified: Sat, 02 Jan 2027 07:19:54 GMT  
+		Size: 4.9 MB (4939771 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a1d6c9aa71ee6a75a81beea33024bf068a2239e9939522bbedcf13c9947d17a5`  
-		Last Modified: Wed, 16 Dec 2026 07:48:01 GMT  
-		Size: 34.8 MB (34815648 bytes)  
+	-	`sha256:f5daf61afad1c6f6b9c5ce58e1650b70faff65fa41cf237632110581d9e52c61`  
+		Last Modified: Sat, 02 Jan 2027 07:24:04 GMT  
+		Size: 34.9 MB (34875574 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a2e51dd6285607281f2dc02b2a31d145f5712b8c6f20077f5b3d96347d9c69d`  
-		Last Modified: Wed, 16 Dec 2026 07:48:00 GMT  
-		Size: 140.0 B  
+	-	`sha256:fc253ae4e7bf4a754d7791f08991ef01574fe7096864650b4a9ecf9e78607a3c`  
+		Last Modified: Sat, 02 Jan 2027 07:24:03 GMT  
+		Size: 139.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `groovy:5-jdk25-noble` - unknown; unknown
 
 ```console
-$ docker pull groovy@sha256:69e80c6adcc8e27c3361c5a89ad864cc4ea5d3d2268021dd8bd850866bf8715a
+$ docker pull groovy@sha256:1adbf401d9792a54a41de40a19b29ae39ac0ae312484a80cd2378535de9893fe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.7 MB (3675755 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd8ac793c45efb4f21f28f65637acd4161da549b21ddb77f4f331bbe629f8d12`
+-	Image ID: `sha256:91bb5883ddaadb974ec5a947ef6db6294c13faeaf31dd18b908ce9d5bd6d0195`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0d65dafe6674202a430f2941eda90f752e692d4c80bdf5996547c5ff84b843af`  
-		Last Modified: Wed, 16 Dec 2026 07:48:00 GMT  
+	-	`sha256:74e849e621ec9c3f47f7dfedc7f2c453899637582f0cb13edcc0d126a628ce33`  
+		Last Modified: Sat, 02 Jan 2027 07:24:04 GMT  
 		Size: 3.6 MB (3649877 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d187a6ab1f5f3abe478e6ee2fe2b5d6d97fbc68c8670dec8ffc58b22050cc023`  
-		Last Modified: Wed, 16 Dec 2026 07:48:00 GMT  
+	-	`sha256:b566b7119bcc70d98dbf41ab81ae0f4c8eadfc38f46f9bfb9c289e1f5cdd200c`  
+		Last Modified: Sat, 02 Jan 2027 07:24:03 GMT  
 		Size: 25.9 KB (25878 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `groovy:5-jdk25-noble` - linux; riscv64
 
 ```console
-$ docker pull groovy@sha256:1567f4d62d9b42ecbd16c936a5f53262aeaf2282ccfddc62440df8928dcac9ed
+$ docker pull groovy@sha256:9884b11c71bdf216561aca9c78f948faf0774e3ddd0758a5be9306092c17a5c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **175.6 MB (175633306 bytes)**  
+-	Total Size: **175.7 MB (175693208 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ad039a562fa788dca5d9dda499f81167fb055ff9e815a28f3968f77da2e02876`
+-	Image ID: `sha256:70fd47dd3a3fb0eb82c5d57653c1799e88b9c3dc432eda4e32f06bf74065eb0d`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["groovysh"]`
 
@@ -470,12 +470,12 @@ WORKDIR /home/groovy
 # Wed, 23 Dec 2026 05:30:51 GMT
 RUN set -o errexit -o nounset     && apt-get update     && echo "Installing build dependencies"     && apt-get install --yes --no-install-recommends         dirmngr         gnupg         unzip         wget     && rm --recursive --force /var/lib/apt/lists/* # buildkit
 # Wed, 23 Dec 2026 05:30:51 GMT
-ENV GROOVY_VERSION=5.1.3
-# Wed, 23 Dec 2026 05:56:26 GMT
+ENV GROOVY_VERSION=5.1.5
+# Sat, 02 Jan 2027 08:17:17 GMT
 RUN set -o errexit -o nounset     && echo "Downloading Groovy"     && wget --no-verbose --output-document=groovy.zip "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip"         && echo "Importing keys listed in http://www.apache.org/dist/groovy/KEYS from key server"     && export GNUPGHOME="$(mktemp -d)"     && gpg --batch --no-tty --keyserver keyserver.ubuntu.com --recv-keys         7FAA0F2206DE228F0DB01AD741321490758AAD6F         331224E1D7BE883D16E8A685825C06C827AF6B66         34441E504A937F43EB0DAEF96A65176A0FB1CD0B         9A810E3B766E089FFB27C70F11B595CEDC4AEBB5         81CABC23EECA0790E8989B361FF96E10F0E13706         && echo "Checking download signature"     && wget --no-verbose --output-document=groovy.zip.asc "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip.asc"     && gpg --batch --no-tty --verify groovy.zip.asc groovy.zip     && rm --recursive --force "${GNUPGHOME}"     && rm groovy.zip.asc         && echo "Installing Groovy"     && unzip groovy.zip     && rm groovy.zip     && mv "groovy-${GROOVY_VERSION}" "${GROOVY_HOME}/"     && rm --force "${GROOVY_HOME}/lib/groovy-raw-${GROOVY_VERSION}-raw.jar"     && ln --symbolic "${GROOVY_HOME}/bin/grape" /usr/bin/grape     && ln --symbolic "${GROOVY_HOME}/bin/groovy" /usr/bin/groovy     && ln --symbolic "${GROOVY_HOME}/bin/groovyc" /usr/bin/groovyc     && ln --symbolic "${GROOVY_HOME}/bin/groovyConsole" /usr/bin/groovyConsole     && ln --symbolic "${GROOVY_HOME}/bin/groovydoc" /usr/bin/groovydoc     && ln --symbolic "${GROOVY_HOME}/bin/groovysh" /usr/bin/groovysh     && ln --symbolic "${GROOVY_HOME}/bin/java2groovy" /usr/bin/java2groovy         && echo "Editing startGroovy to include java.xml.bind module"     && sed --in-place 's|startGroovy ( ) {|startGroovy ( ) {\n    JAVA_OPTS="$JAVA_OPTS --add-modules=ALL-SYSTEM"|' "${GROOVY_HOME}/bin/startGroovy" # buildkit
-# Wed, 23 Dec 2026 05:56:26 GMT
+# Sat, 02 Jan 2027 08:17:17 GMT
 USER 1000:1000
-# Wed, 23 Dec 2026 05:56:32 GMT
+# Sat, 02 Jan 2027 08:17:23 GMT
 RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && groovy --version # buildkit
 ```
 
@@ -512,49 +512,49 @@ RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && g
 		Last Modified: Wed, 23 Dec 2026 05:38:59 GMT  
 		Size: 4.7 MB (4742367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:28311b2d418e210da4bed0c862b9a976c45118ec93219820c76014e7b22948e3`  
-		Last Modified: Wed, 23 Dec 2026 06:03:58 GMT  
-		Size: 34.8 MB (34815679 bytes)  
+	-	`sha256:b3c83767885c94340098d6710e787dd7779efec0bbba4e361b6d4742927d375c`  
+		Last Modified: Sat, 02 Jan 2027 08:24:32 GMT  
+		Size: 34.9 MB (34875579 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ff973263bca84c361e0f861267510905578abccd53d102d8f2345f3132a4d69`  
-		Last Modified: Wed, 23 Dec 2026 06:03:52 GMT  
-		Size: 138.0 B  
+	-	`sha256:c6fb0d5fe682961866bc82d3822b4b7513bec8d4518db83d45ffb59883c506c0`  
+		Last Modified: Sat, 02 Jan 2027 08:24:26 GMT  
+		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `groovy:5-jdk25-noble` - unknown; unknown
 
 ```console
-$ docker pull groovy@sha256:e0c630b0ad7d585ff3377bc2cacccbf46cb830caa5a60af3e1e2e8acf1ae55d2
+$ docker pull groovy@sha256:4a0132624768aab28b9680f5ed4a4078415780c59572cb65a23e3dfbd73ce10d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.7 MB (3735515 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:82cfdf262098b40cc9f35eea9cb527fa2cbcd05de67fb64ee9ecccfd7780e88c`
+-	Image ID: `sha256:6b4bb8ee4f97827876795459f84bc210098fddc477faa39ba74698cc3c3755a4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2c1d8e06aa3dbb825545f48e606fe09b478ed93f7cb8d0357d5617ada4bb6fb3`  
-		Last Modified: Wed, 23 Dec 2026 06:03:53 GMT  
+	-	`sha256:668f896546fd67dc82124329defc19bf5727973ce3e4624c392757b8f0e773db`  
+		Last Modified: Sat, 02 Jan 2027 08:24:27 GMT  
 		Size: 3.7 MB (3709637 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e4e6eb3c9e0d89e38cd994075245e511f773a4dfd367701c14f82af40daf567c`  
-		Last Modified: Wed, 23 Dec 2026 06:03:52 GMT  
+	-	`sha256:5fdf4eabfe969c735184610236bf1260b40a5c3db9548c65622bfc6be1966123`  
+		Last Modified: Sat, 02 Jan 2027 08:24:26 GMT  
 		Size: 25.9 KB (25878 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `groovy:5-jdk25-noble` - linux; s390x
 
 ```console
-$ docker pull groovy@sha256:3d89576dbb1b10ea3cbd00a352ddaa7b07aab23d378d5c21c7074ff8655cfc0f
+$ docker pull groovy@sha256:5446957ce5b06f253bdddfdff7836028b932336299176659f5c3b0752e27f5fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **173.6 MB (173579322 bytes)**  
+-	Total Size: **173.6 MB (173639606 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ee889ab358c4db148bfb5eead8a052aa902d3a63ebf25e788afe5eaf38857f25`
+-	Image ID: `sha256:3cf878e630cac52751c92e6eb805ec6cff5272273831da30e019825b3fe58d5e`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["groovysh"]`
 
@@ -589,25 +589,25 @@ COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 # Wed, 16 Dec 2026 04:05:11 GMT
 CMD ["jshell"]
-# Wed, 16 Dec 2026 05:32:36 GMT
+# Sat, 02 Jan 2027 07:17:43 GMT
 CMD ["groovysh"]
-# Wed, 16 Dec 2026 05:32:36 GMT
+# Sat, 02 Jan 2027 07:17:43 GMT
 ENV GROOVY_HOME=/opt/groovy
-# Wed, 16 Dec 2026 05:32:36 GMT
+# Sat, 02 Jan 2027 07:17:43 GMT
 RUN set -o errexit -o nounset     && echo "Renaming ubuntu user and group to groovy"     && groupmod --new-name groovy ubuntu     && mkdir /home/groovy     && usermod --login groovy --home /home/groovy --groups groovy ubuntu     && chown groovy /home/groovy     && mkdir --parents /home/groovy/.groovy/grapes     && chown --recursive groovy:groovy /home/groovy     && chmod --recursive 1777 /home/groovy         && echo "Symlinking root .groovy to groovy .groovy"     && ln --symbolic /home/groovy/.groovy /root/.groovy # buildkit
-# Wed, 16 Dec 2026 05:32:36 GMT
+# Sat, 02 Jan 2027 07:17:43 GMT
 VOLUME [/home/groovy/.groovy/grapes]
-# Wed, 16 Dec 2026 05:32:36 GMT
+# Sat, 02 Jan 2027 07:17:43 GMT
 WORKDIR /home/groovy
-# Wed, 16 Dec 2026 05:32:41 GMT
+# Sat, 02 Jan 2027 07:17:52 GMT
 RUN set -o errexit -o nounset     && apt-get update     && echo "Installing build dependencies"     && apt-get install --yes --no-install-recommends         dirmngr         gnupg         unzip         wget     && rm --recursive --force /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 05:32:41 GMT
-ENV GROOVY_VERSION=5.1.3
-# Wed, 16 Dec 2026 05:34:01 GMT
+# Sat, 02 Jan 2027 07:17:52 GMT
+ENV GROOVY_VERSION=5.1.5
+# Sat, 02 Jan 2027 07:19:23 GMT
 RUN set -o errexit -o nounset     && echo "Downloading Groovy"     && wget --no-verbose --output-document=groovy.zip "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip"         && echo "Importing keys listed in http://www.apache.org/dist/groovy/KEYS from key server"     && export GNUPGHOME="$(mktemp -d)"     && gpg --batch --no-tty --keyserver keyserver.ubuntu.com --recv-keys         7FAA0F2206DE228F0DB01AD741321490758AAD6F         331224E1D7BE883D16E8A685825C06C827AF6B66         34441E504A937F43EB0DAEF96A65176A0FB1CD0B         9A810E3B766E089FFB27C70F11B595CEDC4AEBB5         81CABC23EECA0790E8989B361FF96E10F0E13706         && echo "Checking download signature"     && wget --no-verbose --output-document=groovy.zip.asc "https://archive.apache.org/dist/groovy/${GROOVY_VERSION}/distribution/apache-groovy-binary-${GROOVY_VERSION}.zip.asc"     && gpg --batch --no-tty --verify groovy.zip.asc groovy.zip     && rm --recursive --force "${GNUPGHOME}"     && rm groovy.zip.asc         && echo "Installing Groovy"     && unzip groovy.zip     && rm groovy.zip     && mv "groovy-${GROOVY_VERSION}" "${GROOVY_HOME}/"     && rm --force "${GROOVY_HOME}/lib/groovy-raw-${GROOVY_VERSION}-raw.jar"     && ln --symbolic "${GROOVY_HOME}/bin/grape" /usr/bin/grape     && ln --symbolic "${GROOVY_HOME}/bin/groovy" /usr/bin/groovy     && ln --symbolic "${GROOVY_HOME}/bin/groovyc" /usr/bin/groovyc     && ln --symbolic "${GROOVY_HOME}/bin/groovyConsole" /usr/bin/groovyConsole     && ln --symbolic "${GROOVY_HOME}/bin/groovydoc" /usr/bin/groovydoc     && ln --symbolic "${GROOVY_HOME}/bin/groovysh" /usr/bin/groovysh     && ln --symbolic "${GROOVY_HOME}/bin/java2groovy" /usr/bin/java2groovy         && echo "Editing startGroovy to include java.xml.bind module"     && sed --in-place 's|startGroovy ( ) {|startGroovy ( ) {\n    JAVA_OPTS="$JAVA_OPTS --add-modules=ALL-SYSTEM"|' "${GROOVY_HOME}/bin/startGroovy" # buildkit
-# Wed, 16 Dec 2026 05:34:01 GMT
+# Sat, 02 Jan 2027 07:19:23 GMT
 USER 1000:1000
-# Wed, 16 Dec 2026 05:34:01 GMT
+# Sat, 02 Jan 2027 07:19:24 GMT
 RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && groovy --version # buildkit
 ```
 
@@ -632,47 +632,47 @@ RUN set -o errexit -o nounset     && echo "Testing Groovy installation"     && g
 		Last Modified: Wed, 16 Dec 2026 04:06:03 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e315eb66a58a1c80fbe9791ebf65e0a725aebf2c8000dc60bdc0b8c1dc68af64`  
-		Last Modified: Wed, 16 Dec 2026 05:33:30 GMT  
-		Size: 1.3 KB (1308 bytes)  
+	-	`sha256:ce4c53d020847478172f346386769bcb3be1cdddd54de193c8c774de895929a9`  
+		Last Modified: Sat, 02 Jan 2027 07:18:54 GMT  
+		Size: 1.3 KB (1307 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e4fc0775ef4d29d23362693a92df40cfac2ff8931d1aef8b5588551d8edc300`  
-		Last Modified: Wed, 16 Dec 2026 05:33:30 GMT  
-		Size: 4.3 MB (4305209 bytes)  
+	-	`sha256:b805357cd178f41e952df17a4ce07a8f3bbba29a795de752e866d3e6f977f290`  
+		Last Modified: Sat, 02 Jan 2027 07:18:54 GMT  
+		Size: 4.3 MB (4305619 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cccce4f7a9972392098b2535e36554d8a9dbe5470d6889a255e7276f18d80e5`  
-		Last Modified: Wed, 16 Dec 2026 05:34:44 GMT  
-		Size: 34.8 MB (34815700 bytes)  
+	-	`sha256:476ab3c82251363b131a931a89a5448f7783c4e05d8322c6e932eb9d388d4ef4`  
+		Last Modified: Sat, 02 Jan 2027 07:20:13 GMT  
+		Size: 34.9 MB (34875573 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7bd24589d05ba6f273f674d92a33d6d9ffcaff400fe9eec4ccdb09429685c755`  
-		Last Modified: Wed, 16 Dec 2026 05:34:43 GMT  
-		Size: 137.0 B  
+	-	`sha256:890d7ab1e7497a633a91255d6aa97480964773f503627efb7c26a9b954aac331`  
+		Last Modified: Sat, 02 Jan 2027 07:20:13 GMT  
+		Size: 139.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `groovy:5-jdk25-noble` - unknown; unknown
 
 ```console
-$ docker pull groovy@sha256:6e6fc4c1e5a29cd39e389f0248fde61319acf8505014f075f1eb67380f386a41
+$ docker pull groovy@sha256:228d60cffc25f568c6ed3d105021ebe26760216bab8f2b9a8c4853bf423107e3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.6 MB (3575066 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e824d07a26702a9aabe5dc65761a6c64a67ba6ffb2d48b4192a563c5ba22770e`
+-	Image ID: `sha256:a897141cfb5d3af1676c937833bbdd1534d12f6d723021cd1ab9142a02e5e6c4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8c805d1c0325be5ab714cf260c824fbf7e0ea7922c494ffb4ee86e8b5d4b307a`  
-		Last Modified: Wed, 16 Dec 2026 05:34:43 GMT  
+	-	`sha256:b0fad52b68bd8292d98725f1313e2a30ed07e38e4fc289c72c01c6058562037f`  
+		Last Modified: Sat, 02 Jan 2027 07:20:13 GMT  
 		Size: 3.5 MB (3549250 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:69f6f27dd65ffa120cedf9dc3b4286d0efbded541dd100f735c42ecff9b77a6a`  
-		Last Modified: Wed, 16 Dec 2026 05:34:43 GMT  
+	-	`sha256:394f04b6d9904b17cecc203520f65efb2ba6d20377a06c49a5826e6c62c94ed0`  
+		Last Modified: Sat, 02 Jan 2027 07:20:13 GMT  
 		Size: 25.8 KB (25816 bytes)  
 		MIME: application/vnd.in-toto+json
